@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+medisoko.db
+medisoko.db-shm
+medisoko.db-wal
+*.log

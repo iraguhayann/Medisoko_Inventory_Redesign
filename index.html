@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medisoko — Pharmacy requisitions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1F4FD8; --blue-d:#173DB0; --blue-l:#E6EDFF; --bg:#F3F5FA; --card:#fff;
+  --text:#0F1B3D; --muted:#6B7385; --line:#E7EAF1;
+  --green:#0B8A5E; --green-l:#E3F6EE; --amber:#B45F06; --amber-l:#FFF2DE;
+  --red:#C62828; --red-l:#FDECEC; --violet:#6A3FD1; --violet-l:#EFE9FF;
+  --r:18px; --shadow:0 1px 2px rgba(15,27,61,.04),0 4px 14px rgba(15,27,61,.05);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:Figtree,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+input,select,textarea{font:inherit;color:inherit}
+a{color:var(--blue)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+#app{min-height:100vh;padding-bottom:170px}
+
+/* header */
+.hero{background:var(--blue);color:#fff;border-radius:0 0 28px 28px;padding:22px 0 70px}
+.hero .chip{background:rgba(255,255,255,.18);color:#fff}
+.hero h1{margin:10px 0 2px;font-size:30px;font-weight:700}
+.hero p{margin:0;opacity:.85}
+.hero-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.lift{margin-top:-52px}
+.page-h{display:flex;align-items:center;gap:12px;padding:22px 0 14px}
+.page-h h1{margin:0;font-size:28px;font-weight:700;flex:1}
+.page-h .sub{color:var(--muted);font-size:14px;margin-top:2px}
+
+/* cards */
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:20px;margin-bottom:16px}
+.card.tight{padding:0;overflow:hidden}
+.card h2{margin:0 0 4px;font-size:19px}
+.card h3{margin:0 0 8px;font-size:16px}
+.section-l{font-size:13px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:26px 4px 10px;display:flex;justify-content:space-between;align-items:center}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.xs{font-size:12.5px}
+.b{font-weight:700}
+.row{display:flex;align-items:center;gap:12px}
+.between{justify-content:space-between}
+.wrapf{flex-wrap:wrap}
+.grow{flex:1;min-width:0}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:760px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3,.g2{grid-template-columns:1fr}.hero h1{font-size:25px}}
+
+/* stats */
+.stat{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:18px 20px;text-align:left;width:100%}
+.stat .n{font-size:30px;font-weight:700;line-height:1.1}
+.stat .l{color:var(--muted);margin-top:4px;font-size:15px}
+.stat.click:hover{outline:2px solid var(--blue-l)}
+.n.blue{color:var(--blue)}.n.green{color:var(--green)}.n.amber{color:var(--amber)}.n.red{color:var(--red)}
+
+/* chips & badges */
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 13px;border-radius:99px;font-size:14px;font-weight:600;background:var(--blue-l);color:var(--blue)}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:99px;font-size:13px;font-weight:600;white-space:nowrap}
+.badge.gray{background:#EEF0F5;color:#4B5468}
+.badge.blue{background:var(--blue-l);color:var(--blue)}
+.badge.green{background:var(--green-l);color:var(--green)}
+.badge.amber{background:var(--amber-l);color:var(--amber)}
+.badge.red{background:var(--red-l);color:var(--red)}
+.badge.violet{background:var(--violet-l);color:var(--violet)}
+.filters{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.fchip{padding:10px 18px;border-radius:99px;background:#fff;font-weight:600;white-space:nowrap;box-shadow:var(--shadow)}
+.fchip.on{background:var(--blue);color:#fff}
+.fchip .cnt{opacity:.7;margin-left:4px}
+
+/* list items */
+.li{display:flex;align-items:center;gap:14px;padding:16px 20px;border-bottom:1px solid var(--line);width:100%;text-align:left;background:#fff}
+.li:last-child{border-bottom:0}
+button.li:hover{background:#FAFBFE}
+.ico{width:46px;height:46px;border-radius:14px;background:#F1F3F8;display:grid;place-items:center;flex:none;color:#4B5468}
+.av{width:46px;height:46px;border-radius:50%;background:var(--blue-l);color:var(--blue);display:grid;place-items:center;font-weight:700;flex:none}
+.av.lg{width:72px;height:72px;font-size:24px}
+.li .t{font-size:17px;font-weight:600}
+.li .s{color:var(--muted);font-size:14.5px;margin-top:3px}
+.empty{padding:40px 20px;text-align:center;color:var(--muted)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:14px;font-weight:600;background:var(--blue);color:#fff;white-space:nowrap}
+.btn:hover{background:var(--blue-d)}
+.btn.sec{background:var(--blue-l);color:var(--blue)}
+.btn.ghost{background:#fff;color:var(--text);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.out{background:#fff;color:var(--blue);box-shadow:inset 0 0 0 1.5px var(--blue)}
+.btn.green{background:var(--green)}
+.btn.red{background:#fff;color:var(--red);box-shadow:inset 0 0 0 1.5px #F3C5C5}
+.btn.sm{padding:8px 14px;border-radius:11px;font-size:14.5px}
+.btn.block{width:100%}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.iconbtn{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#fff;box-shadow:var(--shadow)}
+.hero .iconbtn{background:rgba(255,255,255,.16);box-shadow:none;color:#fff}
+.fab{position:fixed;right:max(20px,calc((100vw - 1180px)/2 + 20px));bottom:100px;z-index:20;padding:16px 26px;font-size:18px;border-radius:18px;box-shadow:0 8px 24px rgba(31,79,216,.35)}
+
+/* bottom nav */
+.nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);z-index:30}
+.nav .in{max-width:1180px;margin:0 auto;display:flex}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:11px 0 13px;color:#8A90A0;font-size:14px;font-weight:500;position:relative}
+.nav button.on{color:var(--blue);font-weight:600}
+.nav .dot{position:absolute;top:6px;left:calc(50% + 8px);background:var(--red);color:#fff;font-size:11px;font-weight:700;border-radius:99px;padding:1px 6px}
+
+/* forms */
+label.f{display:block;font-size:14px;font-weight:600;margin:0 0 6px;color:#3A4459}
+.inp{width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;outline:none}
+.inp:focus{border-color:var(--blue)}
+.inp.sm{padding:8px 10px;border-radius:10px}
+.search{position:relative}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.search .inp{padding-left:42px}
+.field{margin-bottom:14px}
+.toggle{width:46px;height:28px;border-radius:99px;background:#CDD2DE;position:relative;flex:none;transition:.15s}
+.toggle::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.15s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.toggle.on{background:var(--green)}
+.toggle.on::after{left:21px}
+.check{width:24px;height:24px;border-radius:7px;border:2px solid #C5CBDA;display:grid;place-items:center;flex:none;color:#fff}
+.check.on{background:var(--blue);border-color:var(--blue)}
+.stepper{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.stepper button{width:38px;height:38px;font-size:20px;color:var(--blue)}
+.stepper input{width:54px;text-align:center;border:0;outline:none;font-weight:700;height:38px}
+
+/* table */
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.cmp{border-collapse:separate;border-spacing:0;width:100%;min-width:640px}
+.cmp th,.cmp td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.cmp thead th{font-size:14px;color:var(--muted);font-weight:600;background:#FAFBFE;position:sticky;top:0}
+.cmp th.item, .cmp td.item{position:sticky;left:0;background:#fff;z-index:1;min-width:210px;box-shadow:1px 0 0 var(--line)}
+.cmp thead th.item{background:#FAFBFE;z-index:2}
+.cmp td.cell{min-width:150px;cursor:pointer}
+.cellbox{border-radius:12px;padding:8px 10px;border:2px solid transparent;transition:.1s}
+.cellbox:hover{background:#F5F7FC}
+.cellbox.sel{border-color:var(--blue);background:var(--blue-l)}
+.cellbox .p{font-weight:700;font-size:16px}
+.cellbox .tag{font-size:11.5px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.04em}
+.cellbox.na{color:#A3A9B7;cursor:default;font-size:14px}
+.cmp tfoot td{font-weight:700;background:#FAFBFE;border-bottom:0}
+.cmp tfoot td.item{background:#FAFBFE}
+.whead{display:flex;flex-direction:column;gap:6px}
+.whead .nm{color:var(--text);font-size:15px}
+
+/* timeline */
+.steps{display:flex;gap:6px;margin:6px 0 2px}
+.steps .st{flex:1}
+.steps .bar{height:6px;border-radius:9px;background:#E4E8F1}
+.steps .st.done .bar{background:var(--blue)}
+.steps .st.now .bar{background:linear-gradient(90deg,var(--blue) 50%,#E4E8F1 50%)}
+.steps .lbl{font-size:12.5px;color:var(--muted);margin-top:6px}
+.steps .st.done .lbl,.steps .st.now .lbl{color:var(--text);font-weight:600}
+.hist{margin:0;padding:0;list-style:none}
+.hist li{display:flex;gap:12px;padding:8px 0;font-size:14.5px}
+.hist .d{width:10px;height:10px;border-radius:50%;background:var(--blue);margin-top:6px;flex:none}
+.hist .when{color:var(--muted);font-size:13px}
+
+/* bars */
+.meter{height:8px;border-radius:9px;background:#EEF1F7;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--blue);border-radius:9px}
+
+/* sticky summary */
+.sumbar{position:sticky;bottom:84px;z-index:15;background:var(--text);color:#fff;border-radius:18px;padding:16px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;box-shadow:0 10px 30px rgba(15,27,61,.25)}
+.sumbar .big{font-size:24px;font-weight:700}
+.sumbar .lab{font-size:13px;opacity:.7}
+.sumbar .save{color:#7EE2B8}
+
+/* modal & toast */
+.ov{position:fixed;inset:0;background:rgba(15,27,61,.45);z-index:50;display:grid;place-items:center;padding:20px}
+.modal{background:#fff;border-radius:22px;width:min(560px,100%);max-height:88vh;overflow:auto;padding:24px}
+.modal h2{margin:0 0 6px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);top:44px;background:var(--text);color:#fff;padding:12px 20px;border-radius:14px;z-index:60;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.2);max-width:90vw}
+
+/* login */
+.login{min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(160deg,var(--blue) 0 42%,var(--bg) 42%)}
+.login .box{background:#fff;border-radius:26px;box-shadow:0 20px 50px rgba(15,27,61,.15);width:min(560px,100%);padding:30px}
+.logo{display:flex;align-items:center;gap:12px;font-size:26px;font-weight:700}
+.logo .m{width:46px;height:46px;border-radius:14px;background:var(--blue);color:#fff;display:grid;place-items:center}
+.demo-strip{background:var(--amber-l);color:var(--amber);font-size:13px;font-weight:600;text-align:center;padding:6px 10px}
+.kv{display:grid;grid-template-columns:170px 1fr;gap:0}
+.kv>div{padding:14px 20px;border-bottom:1px solid var(--line)}
+.kv>div:nth-child(odd){color:var(--muted)}
+.kv>div:nth-last-child(-n+2){border-bottom:0}
+@media (max-width:560px){.kv{grid-template-columns:1fr}.kv>div:nth-child(odd){padding-bottom:0;border:0;font-size:13px}}
+.qline{display:grid;grid-template-columns:minmax(0,2.2fr) 90px 150px 150px 120px;gap:12px;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line)}
+.qline.head{font-size:13px;color:var(--muted);font-weight:600;background:#FAFBFE;padding:10px 20px}
+@media (max-width:820px){.qline{grid-template-columns:1fr 1fr}.qline.head{display:none}.qline .nm{grid-column:1/-1}}
+.pill-tabs{display:inline-flex;background:#E9ECF4;border-radius:14px;padding:4px;gap:4px}
+.pill-tabs button{padding:8px 16px;border-radius:11px;font-weight:600;color:#4B5468}
+.pill-tabs button.on{background:#fff;color:var(--blue);box-shadow:var(--shadow)}
+.note{background:var(--blue-l);color:#203A87;border-radius:14px;padding:12px 16px;font-size:14.5px}
+.note.amber{background:var(--amber-l);color:#7A4305}
+.note.green{background:var(--green-l);color:#075E40}
+.note.red{background:#FCE8E8;color:#8F1D1D;border:1px solid #F3C5C5}
+.addbtn{width:36px;height:36px;border-radius:10px;background:var(--blue-l);color:var(--blue);display:grid;place-items:center;flex:none}
+.addbtn.on{background:var(--green);color:#fff}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:900px){.two{grid-template-columns:1fr}}
+.scroll-list{max-height:520px;overflow:auto}
+@media (max-width:560px){.li .ico{display:none}.li>svg:last-child{display:none}.li{padding:14px 16px;gap:10px}.wrap{padding:0 14px}.fab{padding:13px 20px;font-size:16px;bottom:92px}.sumbar .big{font-size:20px}}
+
+/* Inventory module */
+.inventory-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:10px 0 18px}
+.inventory-stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.inventory-stat .v{font-size:25px;font-weight:700;line-height:1.15}
+.inventory-stat .k{font-size:13px;color:var(--muted);margin-top:5px}
+.inventory-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.inventory-controls .search{flex:1;min-width:220px}
+.inventory-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.inventory-card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:var(--shadow);min-width:0}
+.inventory-top{display:flex;align-items:flex-start;gap:12px;margin-bottom:15px}
+.inventory-symbol{width:42px;height:42px;border-radius:13px;background:var(--blue-l);color:var(--blue);display:grid;place-items:center;flex:none}
+.inventory-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.inventory-field label{display:block;color:var(--muted);font-size:12px;font-weight:600;margin:0 0 5px}
+.inventory-field .inp{padding:9px 10px;min-width:0}
+.inventory-field .suffix{font-size:11px;color:var(--muted);margin-top:4px;min-height:14px}
+.inventory-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);margin-top:14px;padding-top:13px;flex-wrap:wrap}
+.inventory-toggle{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600}
+.inventory-toggle .toggle{transform:scale(.88);transform-origin:left center;margin-right:-4px}
+.inventory-summary{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:5px}
+.inventory-summary .dot{width:6px;height:6px;border-radius:50%;background:#A3A9B7;display:inline-block}
+.inventory-empty{grid-column:1/-1;background:#fff;border:1px dashed #C9D0DE;border-radius:17px;padding:36px 20px;text-align:center;color:var(--muted)}
+@media(max-width:900px){.inventory-list{grid-template-columns:1fr}}
+@media(max-width:760px){.inventory-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.inventory-card{padding:14px}.inventory-fields{gap:9px}}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="layer"></div>
+<script>
+/* ===================== Utilities ===================== */
+const DAY = 86400000, HOUR = 3600000;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = n => Math.round(n||0).toLocaleString('en-US') + ' RWF';
+const fdate = ts => new Date(ts).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const fdt = ts => new Date(ts).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const isoDate = ts => new Date(ts).toISOString().slice(0,10);
+function ago(ts){const m=Math.round((Date.now()-ts)/60000); if(m<1)return 'just now'; if(m<60)return m+' min ago'; const h=Math.round(m/60); if(h<24)return h+' h ago'; const d=Math.round(h/24); return d===1?'yesterday':d+' days ago';}
+function dur(ms){const h=ms/HOUR; if(h<1)return Math.max(1,Math.round(ms/60000))+' min'; if(h<48)return (Math.round(h*10)/10)+' h'; return Math.round(h/24)+' days';}
+function hash(s){let h=2166136261; for(const c of s){h^=c.charCodeAt(0); h=Math.imul(h,16777619);} return Math.abs(h);}
+const plural = (n,w,p) => n+' '+(n===1?w:(p||w+'s'));
+const deliveryLabel = n => (+n===0 ? 'same day' : plural(+n,'day'));
+const initials = s => s.split(/\s+/).filter(w=>/^[A-Za-z]/.test(w)).slice(0,2).map(w=>w[0].toUpperCase()).join('');
+
+const I = {
+  home:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>',
+  orders:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>',
+  store:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l2-5h14l2 5"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/><path d="M10 20v-5h4v5"/></svg>',
+  user:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
+  tag:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>',
+  inbox:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v7a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-7z"/></svg>',
+  plus:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  back:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
+  chev:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A3A9B7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>',
+  search:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
+  check:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>',
+  star:'<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>',
+  starO:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>',
+  share:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M7 8l5-5 5 5"/><path d="M5 13v7h14v-7"/></svg>',
+  truck:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 5h13v11H1zM14 9h4l3 3v4h-7"/><circle cx="5.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></svg>',
+  x:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+  swap:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg>',
+  bolt:'<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
+  pill:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="8" width="19" height="8" rx="4" transform="rotate(-45 12 12)"/><path d="M8.5 8.5l7 7"/></svg>',
+};
+
+/* ===================== Seed data ===================== */
+const CATALOG = [
+  ['paracetamol-500','Paracetamol','500 mg','Tablet','Box of 100',2500],
+  ['amoxicillin-500','Amoxicillin','500 mg','Capsule','Box of 100',6500],
+  ['amoxiclav-625','Amoxicillin + Clavulanic acid','625 mg','Tablet','Box of 14',5200],
+  ['galvusmet-50-1000','Galvus Met (Vildagliptin + Metformin)','50/1000 mg','Tablet','Box of 60',28000],
+  ['metformin-500','Metformin','500 mg','Tablet','Box of 100',3500],
+  ['amlodipine-5','Amlodipine','5 mg','Tablet','Box of 30',2200],
+  ['losartan-50','Losartan','50 mg','Tablet','Box of 30',3800],
+  ['hctz-25','Hydrochlorothiazide','25 mg','Tablet','Box of 100',2100],
+  ['ibuprofen-400','Ibuprofen','400 mg','Tablet','Box of 100',3000],
+  ['diclofenac-50','Diclofenac sodium','50 mg','Tablet','Box of 100',2600],
+  ['al-20-120','Artemether + Lumefantrine','20/120 mg','Tablet','Pack of 24',1800],
+  ['omeprazole-20','Omeprazole','20 mg','Capsule','Box of 28',2400],
+  ['ciprofloxacin-500','Ciprofloxacin','500 mg','Tablet','Box of 10',1500],
+  ['metronidazole-250','Metronidazole','250 mg','Tablet','Box of 100',2800],
+  ['cotrimoxazole-960','Cotrimoxazole','960 mg','Tablet','Box of 100',4500],
+  ['azithromycin-500','Azithromycin','500 mg','Tablet','Box of 3',1500],
+  ['ceftriaxone-1g','Ceftriaxone','1 g','Injection (vial)','1 vial',900],
+  ['cetirizine-10','Cetirizine','10 mg','Tablet','Box of 100',2400],
+  ['salbutamol-inh','Salbutamol inhaler','100 mcg/dose','Inhaler','200 doses',3500],
+  ['ors-zinc','ORS + Zinc co-pack','—','Sachet + tablets','1 co-pack',1200],
+  ['insulin-mix','Insulin Mixtard 30/70','100 IU/ml','Injection (vial)','10 ml vial',9500],
+  ['glibenclamide-5','Glibenclamide','5 mg','Tablet','Box of 100',1500],
+  ['prednisolone-5','Prednisolone','5 mg','Tablet','Box of 100',2000],
+  ['fluconazole-150','Fluconazole','150 mg','Capsule','1 capsule',600],
+  ['folic-5','Folic acid','5 mg','Tablet','Box of 100',1200],
+  ['ferrous-folic','Ferrous sulfate + Folic acid','200/0.4 mg','Tablet','Box of 100',1800],
+  ['vitc-500','Vitamin C','500 mg','Tablet','Box of 100',3000],
+  ['ns-500','Sodium chloride 0.9%','500 ml','IV infusion','1 bottle',800],
+  ['gloves-m','Examination gloves (M)','—','Consumable','Box of 100',7000],
+  ['syringe-5','Syringes 5 ml with needle','—','Consumable','Box of 100',6000],
+].map(([id,name,strength,form,pack,base])=>({id,name,strength,form,pack,base}));
+
+const WHOLESALERS = [
+  {id:'w1',name:'Kigali Wholesale Ltd',district:'Nyarugenge, Kigali',phone:'+250 788 000 101',licence:'WH-0101 (sample)',fav:true},
+  {id:'w2',name:'Rwanda Medical Supplies',district:'Gasabo, Kigali',phone:'+250 788 000 202',licence:'WH-0202 (sample)',fav:true},
+  {id:'w3',name:'Umurinzi Pharma Distributors',district:'Kicukiro, Kigali',phone:'+250 788 000 303',licence:'WH-0303 (sample)',fav:false},
+  {id:'w4',name:'Isano Medical Wholesale',district:'Musanze',phone:'+250 788 000 404',licence:'WH-0404 (sample)',fav:false},
+];
+
+function itemFromCat(id,qty){
+  const c=CATALOG.find(x=>x.id===id);
+  const match=c.pack.match(/\b(?:box|pack) of (\d+)\b/i);
+  const unitsPerPack=match?+match[1]:1;
+  const form=c.form.toLowerCase();
+  const unitLabel=form.includes('tablet')?'tablets':form.includes('capsule')?'capsules':form.includes('glove')?'pairs':form.includes('syringe')?'syringes':'units';
+  return {key:c.id,name:c.name,detail:[c.strength,c.form,c.pack].filter(x=>x&&x!=='—').join(' · '),pack:c.pack,base:c.base,qty,
+    purchaseUnit:'pack',unitsPerPack,unitLabel};
+}
+function requestedQtyText(it){return it.purchaseUnit==='unit'?`${it.qty} ${it.unitLabel||'units'}`:`${it.qty} × ${it.pack||'pack'}`;}
+function wPrice(wid,key,base){ const f=0.86+(hash(wid+key)%29)/100; return Math.max(50,Math.round((base||2000)*f/50)*50); }
+function wAvail(wid,key){ return hash(key+':'+wid)%8!==0; }
+
+function genQuote(o,wid,at){
+  const lines={};
+  o.items.forEach(it=>{
+    const pl = S && S.priceLists && S.priceLists[wid] && S.priceLists[wid][it.key];
+    const avail = pl ? pl.inStock : wAvail(wid,it.key);
+    const price = pl ? pl.price : wPrice(wid,it.key,it.base);
+    lines[it.key]={avail, price: avail?price:null, expiry: avail? isoDate(at + (300 + hash(wid+it.key)%500)*DAY):''};
+  });
+  return {at, deliveryDays: 1+hash(wid+o.id)%2, validUntil: isoDate(at+7*DAY), note:'', lines};
+}
+function cheapestSel(o){
+  const sel={};
+  o.items.forEach(it=>{
+    let best=null,bw=null;
+    Object.entries(o.quotes).forEach(([w,q])=>{const l=q.lines[it.key]; if(l&&l.avail&&l.price!=null&&(best===null||l.price<best)){best=l.price;bw=w;}});
+    if(bw) sel[it.key]=bw;
+  });
+  return sel;
+}
+function seed(){
+  const now=Date.now();
+  const st={
+    v:1, session:null, nextNo:5,
+    pharmacy:{name:'GoodLife UTC',contact:'Gilbert Nzayituriki',email:'',phone:'',district:'Nyarugenge, Kigali',address:'Union Trade Centre (UTC), Kigali',licence:'',licenceExpiry:'',tin:'',pharmacist:'Gilbert Nzayituriki',notifyPrices:true,notifyDelivery:true,lang:'English'},
+    wholesalers: JSON.parse(JSON.stringify(WHOLESALERS)),
+    priceLists:{}, orders:[]
+  };
+  WHOLESALERS.forEach(w=>{ st.priceLists[w.id]={}; CATALOG.forEach(c=>{ st.priceLists[w.id][c.id]={price:wPrice(w.id,c.id,c.base),inStock:wAvail(w.id,c.id)}; }); });
+  window.S=st;
+  const mk=(no,daysAgo,items,wids)=>({id:'o'+no,no,createdAt:now-daysAgo*DAY,neededBy:isoDate(now-daysAgo*DAY+3*DAY),note:'',items,wids,quotes:{},declined:{},selection:null,po:{},cancelled:false,savings:0,history:[{at:now-daysAgo*DAY,text:`Request sent to ${wids.length} wholesalers`}]});
+  const o1=mk(1,24,[itemFromCat('paracetamol-500',10),itemFromCat('amoxicillin-500',5),itemFromCat('metformin-500',4),itemFromCat('amlodipine-5',6)],['w1','w2','w3']);
+  const o2=mk(2,6,[itemFromCat('galvusmet-50-1000',3),itemFromCat('losartan-50',5),itemFromCat('al-20-120',20),itemFromCat('omeprazole-20',6),itemFromCat('ceftriaxone-1g',30)],['w1','w2','w4']);
+  const o3=mk(3,1,[itemFromCat('amoxiclav-625',8),itemFromCat('ibuprofen-400',5),itemFromCat('cetirizine-10',4),itemFromCat('azithromycin-500',10),itemFromCat('salbutamol-inh',6),itemFromCat('ors-zinc',12)],['w1','w2','w3']);
+  const o4=mk(4,0.08,[itemFromCat('galvusmet-50-1000',2),itemFromCat('paracetamol-500',10),itemFromCat('insulin-mix',4),itemFromCat('gloves-m',3)],['w1','w2','w3']);
+  [o1,o2,o3].forEach(o=>{ o.wids.forEach((w,i)=>{ const at=o.createdAt+(1.5+i*2.2+hash(w)%3)*HOUR; o.quotes[w]=genQuote(o,w,at); o.history.push({at,text:`${wName(w)} sent prices`}); }); });
+  const place=(o,at)=>{ o.selection=cheapestSel(o); o.savings=calcSavings(o,o.selection); new Set(Object.values(o.selection)).forEach(w=>o.po[w]={status:'sent',paid:false,at:{sent:at}}); o.history.push({at,text:`Order placed with ${plural(Object.keys(o.po).length,'wholesaler')}`}); };
+  place(o1,o1.createdAt+DAY);
+  Object.entries(o1.po).forEach(([w,p],i)=>{p.status='delivered';p.paid=true;p.method='Mobile Money';p.at.confirmed=o1.createdAt+DAY+2*HOUR;p.at.dispatched=o1.createdAt+2*DAY;p.at.delivered=o1.createdAt+2*DAY+5*HOUR;p.at.paid=o1.createdAt+5*DAY;});
+  o1.history.push({at:o1.createdAt+2*DAY+5*HOUR,text:'All items delivered'},{at:o1.createdAt+5*DAY,text:'Marked as paid'});
+  place(o2,o2.createdAt+DAY);
+  const ws2=Object.keys(o2.po); ws2.forEach((w,i)=>{const p=o2.po[w]; p.status='confirmed'; p.at.confirmed=o2.createdAt+DAY+3*HOUR; if(i===0){p.status='dispatched';p.at.dispatched=now-5*HOUR;}});
+  o2.history.push({at:o2.createdAt+DAY+3*HOUR,text:'Wholesalers confirmed the order'});
+  st.orders=[o4,o3,o2,o1];
+  st.orders.forEach(o=>o.history.sort((a,b)=>a.at-b.at));
+  return st;
+}
+
+/* ===================== State ===================== */
+const KEY='medisoko-demo-v1';
+let S=null;
+try{ const raw=localStorage.getItem(KEY); if(raw){ S=JSON.parse(raw); if(!S||S.v!==1) S=null; } }catch(e){ S=null; }
+if(!S) S=seed();
+window.S=S;
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
+
+let ui = {view:'home', id:null, filter:'all', q:'', modal:null, draft:null, cmpSel:null, qd:null, wtab:'new', priceQ:'', back:[]};
+
+/* ===================== Domain helpers ===================== */
+function wName(id){ const w=((S&&S.wholesalers)||WHOLESALERS).find(x=>x.id===id); return w?w.name:id; }
+function W(id){ return S.wholesalers.find(x=>x.id===id); }
+function O(id){ return S.orders.find(x=>x.id===id); }
+const ordNo = o => 'ORD-'+String(o.no).padStart(4,'0');
+function quotedCount(o){ return o.wids.filter(w=>o.quotes[w]).length; }
+function stage(o){
+  if(o.cancelled) return 'cancelled';
+  if(!o.selection){ return quotedCount(o)? 'to_choose':'awaiting'; }
+  const ws=Object.keys(o.po); const st=ws.map(w=>o.po[w].status);
+  if(ws.length && ws.every(w=>o.po[w].paid && o.po[w].status==='delivered')) return 'paid';
+  if(st.every(s=>s==='delivered')) return 'delivered';
+  if(st.some(s=>s==='dispatched'||s==='delivered')) return 'dispatched';
+  if(st.every(s=>s==='confirmed')) return 'confirmed';
+  return 'placed';
+}
+const STAGE = {
+  awaiting:['Awaiting prices','amber'], to_choose:['Ready to compare','blue'], placed:['Waiting for confirmation','violet'],
+  confirmed:['Confirmed','violet'], dispatched:['On the way','violet'], delivered:['Delivered · to pay','amber'], paid:['Completed','green'], cancelled:['Cancelled','gray']
+};
+const badge = s => `<span class="badge ${STAGE[s][1]}">${STAGE[s][0]}</span>`;
+const FILTERS = [['all','All',null],['awaiting','Awaiting prices',['awaiting']],['to_choose','To choose',['to_choose']],['progress','In progress',['placed','confirmed','dispatched','delivered']],['done','Completed',['paid']],['cancelled','Cancelled',['cancelled']]];
+function selTotal(o,sel){ let t=0; Object.entries(sel||{}).forEach(([k,w])=>{const it=o.items.find(i=>i.key===k); const l=o.quotes[w]&&o.quotes[w].lines[k]; if(it&&l&&l.price!=null) t+=l.price*it.qty;}); return t; }
+function calcSavings(o,sel){ let s=0; Object.entries(sel||{}).forEach(([k,w])=>{ const it=o.items.find(i=>i.key===k); const ps=Object.values(o.quotes).map(q=>q.lines[k]).filter(l=>l&&l.avail&&l.price!=null).map(l=>l.price); if(!it||!ps.length)return; s+=(Math.max(...ps)-o.quotes[w].lines[k].price)*it.qty; }); return s; }
+function orderTotal(o){ return o.selection? selTotal(o,o.selection) : null; }
+function poItems(o,w){ return o.items.filter(it=>o.selection && o.selection[it.key]===w); }
+function poTotal(o,w){ return poItems(o,w).reduce((t,it)=>t+o.quotes[w].lines[it.key].price*it.qty,0); }
+function addHist(o,text){ o.history.push({at:Date.now(),text}); }
+
+/* ===================== Rendering core ===================== */
+function render(){
+  const ae=document.activeElement; let fid=ae&&ae.id, ss=null, se=null;
+  try{ if(fid){ ss=ae.selectionStart; se=ae.selectionEnd; } }catch(e){}
+  $('#app').innerHTML = S.session ? shell() : loginView();
+  $('#layer').innerHTML = (ui.modal? modalView(): '') + (ui.toast? `<div class="toast">${esc(ui.toast)}</div>`:'');
+  if(fid){ const el=document.getElementById(fid); if(el){ el.focus(); try{ if(ss!=null) el.setSelectionRange(ss,se); }catch(e){} } }
+}
+let toastT=null;
+function toast(msg){ ui.toast=msg; render(); clearTimeout(toastT); toastT=setTimeout(()=>{ui.toast=null; render();},2600); }
+function go(view,id=null,opts={}){ if(!opts.noBack) ui.back.push([ui.view,ui.id]); ui.view=view; ui.id=id; ui.modal=null; if(view!=='compare') ui.cmpSel=null; render(); window.scrollTo(0,0); }
+function tab(view){ ui.back=[]; ui.view=view; ui.id=null; ui.modal=null; ui.cmpSel=null; render(); window.scrollTo(0,0); }
+function goBack(){ const b=ui.back.pop(); if(b){ ui.view=b[0]; ui.id=b[1]; } else { ui.view = S.session.role==='pharmacy'?'home':'whome'; ui.id=null; } ui.modal=null; ui.cmpSel=null; render(); window.scrollTo(0,0); }
+
+function shell(){
+  const r=S.session.role; let body='';
+  const views = r==='pharmacy'
+    ? {home:homeView, orders:ordersView, order:orderView, compare:compareView, new:newOrderView, wholesalers:wholesalersView, wholesaler:wholesalerView, profile:profileView}
+    : {whome:wHomeView, requests:wRequestsView, request:wRequestView, prices:wPricesView, wprofile:wProfileView};
+  body = (views[ui.view]||Object.values(views)[0])();
+  return `<div class="demo-strip">${esc(S.me?S.me.org_name:'')} · ${r==='pharmacy'?'Pharmacy':'Wholesaler'} — <button style="text-decoration:underline;font-weight:700;color:inherit" data-a="signout">sign out</button></div>` + body + navView();
+}
+function navView(){
+  const r=S.session.role;
+  const items = r==='pharmacy'
+    ? [['home','Home',I.home],['orders','Orders',I.orders],['wholesalers','Wholesalers',I.store],['profile','Profile',I.user]]
+    : [['whome','Home',I.home],['requests','Requests',I.inbox],['prices','Inventory',I.tag],['wprofile','Profile',I.user]];
+  const map={order:'orders',compare:'orders',new:'orders',wholesaler:'wholesalers',request:'requests'};
+  const cur=map[ui.view]||ui.view;
+  let dot={};
+  if(r==='pharmacy'){ const n=S.orders.filter(o=>stage(o)==='to_choose').length; if(n) dot.orders=n; }
+  else { const rr=wReqs(S.session.wid); const wid=S.session.wid; const n=rr.filter(x=>x.state==='new'||(x.state==='missed'&&!x.o.missedSeen?.[wid])).length; if(n) dot.requests=n; }
+  return `<nav class="nav"><div class="in">${items.map(([v,l,ic])=>`<button class="${cur===v?'on':''}" data-a="tab" data-v="${v}">${ic}<span>${l}</span>${dot[v]?`<span class="dot">${dot[v]}</span>`:''}</button>`).join('')}</div></nav>`;
+}
+function pageHead(title,sub='',right='',back=false){
+  return `<div class="page-h">${back?`<button class="iconbtn" data-a="back" aria-label="Back">${I.back}</button>`:''}<div class="grow"><h1>${title}</h1>${sub?`<div class="sub">${sub}</div>`:''}</div>${right}</div>`;
+}
+
+/* ===================== Login ===================== */
+function loginView(){
+  return `<div class="login"><div class="box">
+    <div class="logo"><div class="m">${I.pill}</div>Medisoko</div>
+    <p class="muted" style="margin:10px 0 22px">Send one requisition to several wholesalers, compare their prices side by side, and order from the best.</p>
+    <div class="section-l" style="margin-top:0">Sign in to a demo account</div>
+    <div class="card tight" style="box-shadow:inset 0 0 0 1.5px var(--line)">
+      <button class="li" data-a="login" data-role="pharmacy"><div class="av">GU</div><div class="grow"><div class="t">${esc(S.pharmacy.name)}</div><div class="s">Pharmacy · ${esc(S.pharmacy.contact)}</div></div><span class="chip">Pharmacy</span></button>
+      ${S.wholesalers.map(w=>`<button class="li" data-a="login" data-role="wholesaler" data-w="${w.id}"><div class="av" style="background:#EEF0F5;color:#4B5468">${initials(w.name)}</div><div class="grow"><div class="t">${esc(w.name)}</div><div class="s">${esc(w.district)}</div></div><span class="badge gray">Wholesaler</span></button>`).join('')}
+    </div>
+    <div class="row between" style="margin-top:14px"><span class="xs muted">Tip: place an order as the pharmacy, then sign in as a wholesaler to send prices.</span><button class="btn ghost sm" data-a="reset">Reset demo data</button></div>
+  </div></div>`;
+}
+
+/* ===================== Pharmacy: Home ===================== */
+function homeView(){
+  const P=S.pharmacy; const os=S.orders;
+  const cnt = k => os.filter(o=>stage(o)===k).length;
+  const inProg = os.filter(o=>['placed','confirmed','dispatched','delivered'].includes(stage(o))).length;
+  const monthStart=new Date(); monthStart.setDate(1); monthStart.setHours(0,0,0,0);
+  const placed = os.filter(o=>o.selection && !o.cancelled);
+  const month = placed.filter(o=>o.createdAt>=monthStart.getTime());
+  const spent = month.reduce((t,o)=>t+orderTotal(o),0);
+  const saved = month.reduce((t,o)=>t+(o.savings||0),0);
+  const allSaved = placed.reduce((t,o)=>t+(o.savings||0),0);
+  // most ordered
+  const agg={}; os.filter(o=>!o.cancelled).forEach(o=>o.items.forEach(it=>{ agg[it.key]=agg[it.key]||{name:it.name,detail:it.detail,pack:it.pack,qty:0,orders:0}; agg[it.key].qty+=it.qty; agg[it.key].orders++; }));
+  const top=Object.values(agg).sort((a,b)=>b.orders-a.orders||b.qty-a.qty).slice(0,5);
+  const action = os.filter(o=>['to_choose','delivered'].includes(stage(o)) || (stage(o)==='dispatched'));
+  const waiting = os.filter(o=>['awaiting','placed','confirmed'].includes(stage(o)));
+  const statBtn=(n,l,f,c)=>`<button class="stat click" data-a="filter" data-f="${f}"><div class="n ${c}">${n}</div><div class="l">${l}</div></button>`;
+  return `<div class="hero"><div class="wrap"><div class="hero-top"><span class="chip">Pharmacy · ${esc(P.name)}</span></div><h1>Hi, ${esc(P.contact.split(' ')[0])}</h1><p>${action.length? `You have ${plural(action.length,'order')} that need${action.length===1?'s':''} your attention.`:'Everything is up to date.'}</p></div></div>
+  <div class="wrap lift">
+    <div class="grid g4">${statBtn(cnt('awaiting'),'Awaiting prices','awaiting','amber')}${statBtn(cnt('to_choose'),'Ready to compare','to_choose','blue')}${statBtn(inProg,'In progress','progress','')}${statBtn(cnt('paid'),'Completed','done','green')}</div>
+
+    ${action.length?`<div class="section-l">Needs your action <span>${action.length}</span></div><div class="card tight">${action.map(orderRow).join('')}</div>`:''}
+
+    <div class="section-l">Insights</div>
+    <div class="grid g3">
+      <div class="card" style="margin:0"><div class="muted small">Ordered this month</div><div style="font-size:26px;font-weight:700;margin-top:6px">${money(spent)}</div><div class="xs muted" style="margin-top:4px">${plural(month.length,'order')} placed</div></div>
+      <div class="card" style="margin:0"><div class="muted small">Saved by comparing this month</div><div style="font-size:26px;font-weight:700;margin-top:6px;color:var(--green)">${money(saved)}</div><div class="xs muted" style="margin-top:4px">${money(allSaved)} in total, vs. the highest price quoted</div></div>
+      <div class="card" style="margin:0"><div class="muted small">Cheapest wholesaler most often</div>${(()=>{const st=S.wholesalers.map(w=>({w,...wStats(w.id)})).filter(x=>x.lines).sort((a,b)=>b.cheapRate-a.cheapRate)[0]; return st?`<div style="font-size:20px;font-weight:700;margin-top:6px">${esc(st.w.name)}</div><div class="xs muted" style="margin-top:4px">Lowest price on ${Math.round(st.cheapRate*100)}% of quoted items</div>`:'<div class="muted" style="margin-top:8px">No quotes yet</div>';})()}</div>
+    </div>
+
+    <div class="card" style="margin-top:16px"><h2>Most ordered products</h2><div class="muted small" style="margin-bottom:8px">Across all your requisitions</div>
+      ${top.map((t,i)=>`<div class="row" style="padding:12px 0;border-bottom:1px solid var(--line)"><span class="${i===0?'chip':'badge gray'}" style="width:30px;justify-content:center;padding:4px 0">${i+1}</span><div class="grow"><div class="b">${esc(t.name)}</div><div class="xs muted">${esc(t.detail)}</div></div><div style="text-align:right"><div class="b">${t.qty} × ${esc(t.pack.toLowerCase())}</div><div class="xs muted">in ${plural(t.orders,'order')}</div></div></div>`).join('')}
+    </div>
+
+    ${waiting.length?`<div class="section-l">Waiting on wholesalers <span>${waiting.length}</span></div><div class="card tight">${waiting.map(orderRow).join('')}</div>`:''}
+  </div>
+  <button class="btn fab" data-a="new">${I.plus} New order</button>`;
+}
+function orderRow(o){
+  const s=stage(o); const q=quotedCount(o);
+  let sub=`${fdate(o.createdAt)} · ${plural(o.items.length,'item')}`;
+  if(s==='awaiting'||s==='to_choose') sub+=` · ${q} of ${o.wids.length} wholesalers replied`;
+  else if(s!=='cancelled') sub+=` · ${money(orderTotal(o))} · ${Object.keys(o.po).map(wName).join(', ')}`;
+  return `<button class="li" data-a="open" data-id="${o.id}"><div class="ico">${I.orders}</div><div class="grow"><div class="t">${ordNo(o)}</div><div class="s">${esc(sub)}</div></div>${badge(s)}${I.chev}</button>`;
+}
+
+/* ===================== Pharmacy: Orders ===================== */
+function ordersView(){
+  const counts={}; FILTERS.forEach(([k,,st])=>counts[k]= st? S.orders.filter(o=>st.includes(stage(o))).length : S.orders.length);
+  const f=FILTERS.find(x=>x[0]===ui.filter)||FILTERS[0];
+  const q=ui.q.trim().toLowerCase();
+  const list=S.orders.filter(o=>!f[2]||f[2].includes(stage(o))).filter(o=>!q|| ordNo(o).toLowerCase().includes(q) || o.items.some(i=>i.name.toLowerCase().includes(q)) || o.wids.some(w=>wName(w).toLowerCase().includes(q)));
+  return `<div class="wrap">${pageHead('Orders',`${plural(S.orders.length,'requisition')} for ${esc(S.pharmacy.name)}`)}
+    <div class="search" style="margin-bottom:14px">${I.search}<input id="oq" class="inp" placeholder="Search by order number, medicine or wholesaler" value="${esc(ui.q)}" data-in="oq"></div>
+    <div class="filters" style="margin-bottom:16px">${FILTERS.filter(([k])=>k==='all'||counts[k]||k===ui.filter).map(([k,l])=>`<button class="fchip ${ui.filter===k?'on':''}" data-a="filter" data-f="${k}">${l}<span class="cnt">${counts[k]}</span></button>`).join('')}</div>
+    <div class="card tight">${list.length? list.map(orderRow).join('') : `<div class="empty">No orders here.</div>`}</div>
+  </div><button class="btn fab" data-a="new">${I.plus} New order</button>`;
+}
+
+/* ===================== Pharmacy: Order detail ===================== */
+function progressSteps(o){
+  const s=stage(o); const order=['awaiting','to_choose','placed','dispatched','delivered','paid'];
+  const labels=['Prices requested','Compare & choose','Order placed','On the way','Delivered','Paid'];
+  let idx = {awaiting:0,to_choose:1,placed:2,confirmed:2,dispatched:3,delivered:4,paid:5}[s];
+  return `<div class="steps">${labels.map((l,i)=>`<div class="st ${i<idx||s==='paid'?'done':i===idx?'now':''}"><div class="bar"></div><div class="lbl">${l}</div></div>`).join('')}</div>`;
+}
+function orderView(){
+  const o=O(ui.id); if(!o) return pageHead('Order not found','', '',true);
+  const s=stage(o);
+  const right=`<button class="iconbtn" data-a="share" data-id="${o.id}" aria-label="Share">${I.share}</button>`;
+  let main='';
+  if(s==='awaiting'||s==='to_choose'){
+    const q=quotedCount(o);
+    main+=`<div class="card"><div class="row between wrapf"><div><h2>Wholesaler replies</h2><div class="muted small">${q} of ${o.wids.length} have sent prices${o.quoteDeadline?` · quote responses close ${fdt(o.quoteDeadline)}`:''}${o.neededBy?` · needed by ${fdate(o.neededBy)}`:''}</div></div>
+      <div class="row wrapf">${q<o.wids.length?`<button class="btn ghost sm" data-a="simulate" data-id="${o.id}">${I.bolt} Demo: simulate replies</button>`:''}${q?`<button class="btn" data-a="compare" data-id="${o.id}">${I.swap} Compare prices</button>`:''}</div></div>
+      <div style="margin-top:12px">${o.wids.map(w=>{const qt=o.quotes[w]; const dec=o.declined[w]; const n=qt?o.items.filter(i=>qt.lines[i.key]&&qt.lines[i.key].avail).length:0;
+        const missed=o.missed&&o.missed[w]; const outcome=o.outcomes&&o.outcomes[w];
+        return `<div class="row" style="padding:12px 0;border-top:1px solid var(--line)"><div class="av">${initials(wName(w))}</div><div class="grow"><div class="b">${esc(wName(w))}</div><div class="xs muted">${qt?`Replied ${ago(qt.at)} · has ${n} of ${o.items.length} items · delivery ${deliveryLabel(qt.deliveryDays)}`:dec?'Declined this request':missed?'Missed the response deadline':'Not replied yet'}</div></div>${qt?(outcome==='lost'?`<span class="badge gray">Not selected</span>`:`<span class="badge green">${I.check} Quoted</span>`):dec?`<span class="badge gray">Declined</span>`:missed?`<span class="badge red">Missed</span>`:`<button class="btn ghost sm" data-a="remind" data-w="${w}">Remind</button>`}</div>`;}).join('')}</div></div>`;
+    main+=itemsCard(o,false);
+  } else if(s!=='cancelled'){
+    const ws=Object.keys(o.po);
+    main+=`<div class="card"><div class="row between wrapf"><div><h2>${money(orderTotal(o))}</h2><div class="muted small">${plural(ws.length,'delivery','deliveries')} · you saved <b style="color:var(--green)">${money(o.savings)}</b> by comparing</div></div>${o.selection?`<button class="btn ghost sm" data-a="compare" data-id="${o.id}">View comparison</button>`:''}</div></div>`;
+    ws.forEach(w=>{ const p=o.po[w]; const its=poItems(o,w);
+      const pst={sent:['Waiting for confirmation','violet'],confirmed:['Confirmed','violet'],dispatched:['On the way','violet'],delivered:[p.paid?'Delivered · paid':'Delivered · to pay',p.paid?'green':'amber']}[p.status];
+      main+=`<div class="card tight"><div class="li" style="cursor:default"><div class="av">${initials(wName(w))}</div><div class="grow"><div class="t">${esc(wName(w))}</div><div class="s">${plural(its.length,'item')} · ${money(poTotal(o,w))}${p.method?` · paid by ${esc(p.method)}`:''}</div></div><span class="badge ${pst[1]}">${pst[0]}</span></div>
+        ${its.map(it=>{const l=o.quotes[w].lines[it.key]; return `<div class="row" style="padding:10px 20px;border-top:1px solid var(--line)"><div class="grow"><div class="b small">${esc(it.name)}</div><div class="xs muted">${esc(it.detail)}${l.expiry?` · exp. ${esc(l.expiry.slice(0,7))}`:''}</div></div><div class="small" style="text-align:right">${esc(requestedQtyText(it))} × ${money(l.price)}<div class="b">${money(it.qty*l.price)}</div></div></div>`;}).join('')}
+        <div class="row wrapf" style="padding:14px 20px;border-top:1px solid var(--line);gap:10px">
+          ${p.status!=='delivered'?`<button class="btn sm ${p.status==='dispatched'?'':'ghost'}" data-a="received" data-id="${o.id}" data-w="${w}">${I.check} Mark as received</button>`:''}
+          ${p.status==='delivered'&&!p.paid?`<button class="btn sm green" data-a="paymodal" data-id="${o.id}" data-w="${w}">Mark as paid</button>`:''}
+          <span class="xs muted grow" style="text-align:right">${esc(W(w).phone)}</span>
+        </div></div>`;
+    });
+  } else {
+    main+=`<div class="note amber" style="margin-bottom:16px">This requisition was cancelled.</div>`+itemsCard(o,false);
+  }
+  return `<div class="wrap">${pageHead(ordNo(o),`Created ${fdt(o.createdAt)} · ${esc(S.pharmacy.name)}`,right,true)}
+    <div class="card"><div class="row between wrapf"><div class="b">Status</div>${badge(s)}</div>${s!=='cancelled'?progressSteps(o):''}</div>
+    <div class="two"><div>${main}</div><div>
+      ${o.note?`<div class="card"><h3>Note to wholesalers</h3><div class="muted">${esc(o.note)}</div></div>`:''}
+      <div class="card"><h3>History</h3><ul class="hist">${o.history.slice().reverse().map(h=>`<li><span class="d"></span><div><div>${esc(h.text)}</div><div class="when">${fdt(h.at)}</div></div></li>`).join('')}</ul></div>
+      <div class="row wrapf" style="gap:10px">
+        <button class="btn ghost" data-a="reorder" data-id="${o.id}">Order these items again</button>
+        ${['awaiting','to_choose'].includes(s)?`<button class="btn red" data-a="cancelmodal" data-id="${o.id}">Cancel request</button>`:''}
+      </div>
+    </div></div>
+  </div>`;
+}
+function itemsCard(o){
+  return `<div class="card tight"><div style="padding:16px 20px 6px"><h2>Requested items</h2></div>${o.items.map(it=>`<div class="row" style="padding:12px 20px;border-top:1px solid var(--line)"><div class="grow"><div class="b">${esc(it.name)}</div><div class="xs muted">${esc(it.detail)}</div></div><div class="b">${esc(requestedQtyText(it))}</div></div>`).join('')}</div>`;
+}
+
+/* ===================== Pharmacy: Compare ===================== */
+function compareView(){
+  const o=O(ui.id); if(!o) return '';
+  const locked=!!o.selection;
+  const ws=o.wids.filter(w=>o.quotes[w]);
+  if(!ui.cmpSel) ui.cmpSel = locked? {...o.selection} : cheapestSel(o);
+  const sel=ui.cmpSel;
+  const cheapest={}; o.items.forEach(it=>{ const ps=ws.map(w=>o.quotes[w].lines[it.key]).filter(l=>l&&l.avail&&l.price!=null).map(l=>l.price); cheapest[it.key]=ps.length?Math.min(...ps):null; });
+  const total=selTotal(o,sel), savings=calcSavings(o,sel); const nW=new Set(Object.values(sel)).size; const skipped=o.items.filter(i=>!sel[i.key]).length;
+  const wTot=w=>{ let t=0,n=0; o.items.forEach(it=>{const l=o.quotes[w].lines[it.key]; if(l&&l.avail&&l.price!=null){t+=l.price*it.qty;n++;}}); return {t,n}; };
+  const head=ws.map(w=>{const q=o.quotes[w]; const tt=wTot(w); return `<th><div class="whead"><span class="nm">${esc(wName(w))}</span><span class="xs">${tt.n}/${o.items.length} items · ${deliveryLabel(q.deliveryDays)} delivery</span>${locked?'':`<button class="btn sec sm" data-a="takeall" data-w="${w}">Choose all from here</button>`}</div></th>`;}).join('');
+  const rows=o.items.map(it=>`<tr><td class="item"><div class="b">${esc(it.name)}</div><div class="xs muted">${esc(it.detail)}</div><div class="xs" style="margin-top:3px"><b>Qty: ${esc(requestedQtyText(it))}</b></div></td>${ws.map(w=>{ const l=o.quotes[w].lines[it.key];
+      if(!l||!l.avail||l.price==null) return `<td class="cell"><div class="cellbox na">Not available</div></td>`;
+      const isSel=sel[it.key]===w; const isCheap=l.price===cheapest[it.key];
+      return `<td class="cell" ${locked?'':`data-a="pick" data-k="${esc(it.key)}" data-w="${w}"`}><div class="cellbox ${isSel?'sel':''}">${isCheap?'<div class="tag">Lowest</div>':''}<div class="p">${money(l.price)}</div><div class="xs muted">${money(l.price*it.qty)} total${l.expiry?` · exp ${esc(l.expiry.slice(0,7))}`:''}</div>${isSel?`<div class="xs b" style="color:var(--blue);margin-top:2px">✓ Selected</div>`:''}</div></td>`; }).join('')}</tr>`).join('');
+  const foot=`<tr><td class="item">If you buy everything available here</td>${ws.map(w=>`<td>${money(wTot(w).t)}</td>`).join('')}</tr>`;
+  return `<div class="wrap">${pageHead('Compare prices',`${ordNo(o)} · ${plural(ws.length,'quote')} received of ${o.wids.length}`,'',true)}
+    ${locked?`<div class="note" style="margin-bottom:16px">This order was already placed. The highlighted prices are what you chose.</div>`:
+    `<div class="card"><div class="row between wrapf"><div class="small muted">Tap a price to choose who supplies each item. Tap it again to leave the item out.</div><div class="pill-tabs"><button data-a="cheapest">Cheapest per item</button><button data-a="fewest">Fewest deliveries</button></div></div></div>`}
+    ${ws.length<o.wids.length&&!locked?`<div class="note amber" style="margin-bottom:16px">${o.wids.length-ws.length} wholesaler(s) haven't replied yet. You can wait, or choose from the prices you already have.</div>`:''}
+    <div class="card tight"><div class="tablewrap"><table class="cmp"><thead><tr><th class="item">Item</th>${head}</tr></thead><tbody>${rows}</tbody><tfoot>${foot}</tfoot></table></div></div>
+    <div class="sumbar">
+      <div><div class="lab">Your selection</div><div class="big">${money(total)}</div></div>
+      <div><div class="lab">You save</div><div class="big save">${money(savings)}</div></div>
+      <div><div class="lab">Deliveries</div><div class="big">${nW}</div></div>
+      ${skipped?`<div><div class="lab">Left out</div><div class="big" style="color:#FFC98A">${plural(skipped,'item')}</div></div>`:''}
+      <div class="grow"></div>
+      ${locked?'':`<button class="btn" ${total?'':'disabled'} data-a="placemodal" data-id="${o.id}">Place order</button>`}
+    </div>
+  </div>`;
+}
+function fewestSel(o){
+  const ws=o.wids.filter(w=>o.quotes[w]); const remaining=new Set(o.items.map(i=>i.key)); const sel={};
+  while(remaining.size){
+    let best=null,bc=0,bt=Infinity;
+    ws.forEach(w=>{ let c=0,t=0; remaining.forEach(k=>{const l=o.quotes[w].lines[k]; if(l&&l.avail&&l.price!=null){c++; t+=l.price*o.items.find(i=>i.key===k).qty;}}); if(c>bc||(c===bc&&c&&t<bt)){best=w;bc=c;bt=t;} });
+    if(!best) break;
+    [...remaining].forEach(k=>{const l=o.quotes[best].lines[k]; if(l&&l.avail&&l.price!=null){sel[k]=best; remaining.delete(k);}});
+  }
+  return sel;
+}
+
+/* ===================== Pharmacy: New order ===================== */
+function newDraft(items){ return {step:1,q:'',custom:'',items:items||[],wids:S.wholesalers.filter(w=>w.fav).map(w=>w.id),neededBy:isoDate(Date.now()+2*DAY),quoteWindowHours:24,note:''}; }
+function newOrderView(){
+  const d=ui.draft||(ui.draft=newDraft());
+  if(d.step===2) return newStep2(d);
+  const q=d.q.trim().toLowerCase();
+  const res=CATALOG.filter(c=>!q||(c.name+' '+c.strength+' '+c.form).toLowerCase().includes(q));
+  const inList=k=>d.items.some(i=>i.key===k);
+  const prev=S.orders.filter(o=>!o.cancelled).slice(0,3);
+  return `<div class="wrap">${pageHead('New requisition','Step 1 of 2 · Add the medicines you need','',true)}
+    <div class="two">
+      <div class="card tight">
+        <div style="padding:16px 20px"><div class="search">${I.search}<input id="cq" class="inp" placeholder="Search medicines (name, strength, form)" value="${esc(d.q)}" data-in="cq"></div></div>
+        <div class="scroll-list">${res.map(c=>`<div class="li"><div class="grow"><div class="b">${esc(c.name)} <span class="muted" style="font-weight:500">${esc(c.strength)}</span></div><div class="xs muted">${esc(c.form)} · ${esc(c.pack)}</div></div><button class="addbtn ${inList(c.id)?'on':''}" data-a="additem" data-k="${c.id}" aria-label="Add">${inList(c.id)?I.check:I.plus}</button></div>`).join('') || `<div class="empty">Not in the list? Add it as a custom item below.</div>`}</div>
+        <div style="padding:14px 20px;border-top:1px solid var(--line)"><label class="f">Item not in the list</label><div class="row"><input id="cust" class="inp" placeholder="e.g. Nifedipine 20 mg retard, box of 100" value="${esc(d.custom)}" data-in="cust"><button class="btn sec" data-a="addcustom">Add</button></div></div>
+      </div>
+      <div>
+        <div class="card tight"><div class="row between" style="padding:16px 20px"><h2>Your list</h2><span class="chip">${plural(d.items.length,'item')}</span></div>
+          ${d.items.length? d.items.map((it,ix)=>`<div style="padding:12px 20px;border-top:1px solid var(--line)"><div class="row"><div class="grow"><div class="b small">${esc(it.name)}</div><div class="xs muted">${esc(it.detail)}</div></div>
+            <div class="stepper"><button data-a="qty" data-i="${ix}" data-d="-1">−</button><input id="qty${ix}" type="number" min="1" value="${it.qty}" data-in="qty" data-i="${ix}"><button data-a="qty" data-i="${ix}" data-d="1">+</button></div>
+            <button class="iconbtn" style="box-shadow:none;width:34px;height:34px;color:var(--muted)" data-a="rmitem" data-i="${ix}" aria-label="Remove">${I.x}</button></div>
+            ${it.unitsPerPack>1?`<div style="max-width:250px;margin-top:9px"><label class="f" for="unit-${ix}">Purchase as</label><select id="unit-${ix}" class="inp sm" data-in="requnit" data-i="${ix}"><option value="pack" ${it.purchaseUnit!=='unit'?'selected':''}>Full pack · ${esc(it.pack)}</option><option value="unit" ${it.purchaseUnit==='unit'?'selected':''}>Loose ${esc(it.unitLabel||'units')}</option></select></div>`:`<div class="xs muted" style="margin-top:6px">Purchase unit: ${esc(it.pack||'pack')}</div>`}
+          </div>`).join('')
+          : `<div class="empty" style="border-top:1px solid var(--line)">Add medicines from the list.<br><span class="xs">Choose full packs or loose units where the wholesaler offers them.</span></div>`}
+        </div>
+        ${prev.length?`<div class="card"><h3>Copy from a previous order</h3><div class="row wrapf" style="gap:8px">${prev.map(o=>`<button class="btn ghost sm" data-a="copyfrom" data-id="${o.id}">${ordNo(o)} · ${plural(o.items.length,'item')}</button>`).join('')}</div></div>`:''}
+        <button class="btn block" style="padding:16px" ${d.items.length?'':'disabled'} data-a="step" data-s="2">Next: choose wholesalers</button>
+      </div>
+    </div></div>`;
+}
+function newStep2(d){
+  return `<div class="wrap">${pageHead('New requisition','Step 2 of 2 · Who should send you prices?','',false)}
+    <div class="two"><div>
+      <div class="card tight"><div style="padding:16px 20px"><h2>Wholesalers</h2><div class="muted small">Each one sees your list and replies with prices. They can't see each other's prices.</div></div>
+      ${S.wholesalers.map(w=>{const on=d.wids.includes(w.id); const st=wStats(w.id); return `<button class="li" data-a="togw" data-w="${w.id}"><span class="check ${on?'on':''}">${on?I.check:''}</span><div class="av">${initials(w.name)}</div><div class="grow"><div class="t">${esc(w.name)} ${w.fav?'<span style="color:#F2A100">★</span>':''}</div><div class="s">${esc(w.district)}${st.quotes?` · replies in ~${dur(st.avgResp)}`:''}</div></div></button>`;}).join('')}
+      <div style="padding:12px 20px;border-top:1px solid var(--line)"><button class="btn ghost sm" data-a="allw">Select all</button></div></div>
+    </div><div>
+      <div class="card">
+        <div class="field"><label class="f" for="nb">Needed by (delivery date)</label><input id="nb" type="date" class="inp" value="${esc(d.neededBy)}" data-in="nb"></div>
+        <div class="field"><label class="f" for="qh">Quotation response deadline</label><select id="qh" class="inp" data-in="qh">${[6,12,24,48].map(h=>`<option value="${h}" ${+d.quoteWindowHours===h?'selected':''}>${h===24?'24 hours (1 day)':h===48?'48 hours (2 days)':h+' hours'}</option>`).join('')}</select><div class="xs muted" style="margin-top:5px">Wholesalers must submit prices before this deadline. Late quotations are closed and recorded as missed.</div></div>
+        <div class="field"><label class="f" for="nt">Note to wholesalers (optional)</label><textarea id="nt" class="inp" rows="3" placeholder="e.g. Deliver before 10:00. Expiry at least 12 months." data-in="nt">${esc(d.note)}</textarea></div>
+        <div class="note">${plural(d.items.length,'item')} will be sent to <b>${plural(d.wids.length,'wholesaler')}</b>. Quotations are due within <b>${d.quoteWindowHours} hours</b>. The delivery date above is separate.</div>
+      </div>
+      <div class="row" style="gap:10px"><button class="btn ghost" data-a="step" data-s="1">Back</button><button class="btn grow" style="padding:16px" ${d.wids.length?'':'disabled'} data-a="send">Send request</button></div>
+    </div></div></div>`;
+}
+
+/* ===================== Pharmacy: Wholesalers ===================== */
+function wStats(wid){
+  const rec=S.orders.filter(o=>o.wids.includes(wid));
+  const quoted=rec.filter(o=>o.quotes[wid]);
+  const decidedQuotes=rec.filter(o=>o.outcomes && ['won','lost'].includes(o.outcomes[wid]));
+  const missed=rec.filter(o=>(o.missed && o.missed[wid]) || (o.outcomes && o.outcomes[wid]==='missed'));
+  const decided=decidedQuotes.length+missed.length;
+  const won=decidedQuotes.filter(o=>o.outcomes[wid]==='won');
+  const losses=Math.max(0,decided-won.length);
+  let lines=0,cheap=0,avail=0,asked=0;
+  quoted.forEach(o=>o.items.forEach(it=>{ asked++; const l=o.quotes[wid].lines[it.key]; if(!l||!l.avail||l.price==null) return; avail++; lines++;
+    const ps=Object.values(o.quotes).map(q=>q.lines[it.key]).filter(x=>x&&x.avail&&x.price!=null).map(x=>x.price); if(l.price===Math.min(...ps)) cheap++; }));
+  const avgResp = quoted.length? quoted.reduce((t,o)=>t+(o.quotes[wid].at-o.createdAt),0)/quoted.length : 0;
+  const sales = won.reduce((t,o)=>t+poTotal(o,wid),0);
+  return {received:rec.length, quotes:quoted.length, decided, won:won.length, losses, missed:missed.length, winRate: decided? won.length/decided:0, cheapRate: lines? cheap/lines:0, coverage: asked? avail/asked:0, avgResp, lines, sales};
+}
+function wholesalersView(){
+  return `<div class="wrap">${pageHead('Wholesalers','★ Favourites are selected automatically for new orders')}
+    <div class="card tight">${S.wholesalers.map(w=>{const st=wStats(w.id); return `<button class="li" data-a="openw" data-w="${w.id}"><div class="av">${initials(w.name)}</div><div class="grow"><div class="t">${esc(w.name)} ${w.fav?'<span style="color:#F2A100">★</span>':''}</div><div class="s">${st.quotes? `${plural(st.quotes,'quote')} · chosen ${st.won} of ${st.decided} times · lowest price on ${Math.round(st.cheapRate*100)}% of items` : 'No quotes yet'}</div></div>${I.chev}</button>`;}).join('')}</div>
+  </div>`;
+}
+function wholesalerView(){
+  const w=W(ui.id); if(!w) return ''; const st=wStats(w.id);
+  const recent=S.orders.filter(o=>o.wids.includes(w.id)).slice(0,6);
+  const m=(l,v,p)=>`<div class="card" style="margin:0"><div class="muted small">${l}</div><div style="font-size:24px;font-weight:700;margin:6px 0 8px">${v}</div>${p!=null?`<div class="meter"><i style="width:${Math.round(p*100)}%"></i></div>`:''}</div>`;
+  return `<div class="wrap">${pageHead(esc(w.name),esc(w.district),`<button class="btn ${w.fav?'sec':'ghost'} sm" data-a="fav" data-w="${w.id}">${w.fav?I.star+' Favourite':I.starO+' Add to favourites'}</button>`,true)}
+    <div class="grid g4">${m('Chosen (win rate)',st.decided?Math.round(st.winRate*100)+'%':'—',st.winRate)}${m('Lowest price on',st.lines?Math.round(st.cheapRate*100)+'% of items':'—',st.cheapRate)}${m('Stock coverage',st.quotes?Math.round(st.coverage*100)+'%':'—',st.coverage)}${m('Average reply time',st.quotes?dur(st.avgResp):'—',null)}</div>
+    <div class="two" style="margin-top:16px"><div class="card tight"><div style="padding:16px 20px 6px"><h2>Recent requisitions</h2></div>${recent.map(orderRow).join('')||'<div class="empty">None yet</div>'}</div>
+      <div class="card tight"><div style="padding:16px 20px 6px"><h2>Contact & licence</h2></div><div class="kv"><div>Phone</div><div>${esc(w.phone)}</div><div>Location</div><div>${esc(w.district)}</div><div>Licence</div><div>${esc(w.licence)} <span class="badge green" style="margin-left:6px">Verified</span></div><div>Total bought</div><div>${money(st.sales)}</div></div></div></div>
+  </div>`;
+}
+
+/* ===================== Pharmacy: Profile ===================== */
+function profileView(){
+  const P=S.pharmacy; const v=x=>x?esc(x):'<span class="muted">Not added</span>';
+  const tgl=(k,l,s)=>`<button class="li" data-a="ptoggle" data-k="${k}"><div class="grow"><div class="b">${l}</div><div class="s">${s}</div></div><span class="toggle ${P[k]?'on':''}"></span></button>`;
+  return `<div class="wrap">${pageHead('Profile','', `<button class="btn ghost sm" data-a="editp">Edit</button>`)}
+    <div class="card"><div class="row"><div class="av lg">${initials(P.name)}</div><div class="grow"><h2 style="font-size:22px">${esc(P.name)}</h2><div class="muted">${esc(P.address)}</div><div style="margin-top:8px"><span class="chip">Pharmacy</span></div></div></div></div>
+    <div class="two"><div>
+      <div class="section-l">Pharmacy</div>
+      <div class="card tight"><div class="kv"><div>Location</div><div>${v(P.district)}</div><div>Delivery address</div><div>${v(P.address)}</div><div>Rwanda FDA licence</div><div>${v(P.licence)}${P.licenceExpiry?` · expires ${esc(P.licenceExpiry)}`:''}</div><div>TIN (for EBM invoices)</div><div>${v(P.tin)}</div><div>Responsible pharmacist</div><div>${v(P.pharmacist)}</div></div></div>
+      <div class="section-l">Your account</div>
+      <div class="card tight"><div class="kv"><div>Name</div><div>${v(P.contact)}</div><div>Email</div><div>${v(P.email)}</div><div>Phone</div><div>${v(P.phone)}</div><div>Role</div><div>Owner</div></div></div>
+    </div><div>
+      <div class="section-l">Notifications</div>
+      <div class="card tight">${tgl('notifyPrices','Prices received','When a wholesaler replies to your request')}${tgl('notifyDelivery','Order updates','Confirmed, on the way, delivered')}</div>
+      <div class="section-l">Preferences</div>
+      <div class="card tight"><div class="li"><div class="grow"><div class="b">Language</div><div class="s">Kinyarwanda and French are planned</div></div><span class="badge gray">English</span></div>
+      <button class="li" data-a="tab" data-v="wholesalers"><div class="grow"><div class="b">Default wholesalers</div><div class="s">${S.wholesalers.filter(w=>w.fav).map(w=>esc(w.name)).join(', ')||'None'}</div></div>${I.chev}</button></div>
+      <div class="section-l">Demo</div>
+      <div class="card tight"><button class="li" data-a="reset"><div class="grow"><div class="b">Reset demo data</div><div class="s">Restore the sample orders and prices</div></div></button></div>
+      <button class="btn out block" style="padding:15px" data-a="signout">Sign out</button>
+    </div></div>
+  </div>`;
+}
+
+/* ===================== Wholesaler side ===================== */
+function wReqs(wid){
+  return S.orders.filter(o=>o.wids.includes(wid)).map(o=>{
+    let state;
+    if(o.cancelled) state='cancelled';
+    else if(o.selection) state = Object.values(o.selection).includes(wid)?'won':'lost';
+    else if(o.declined[wid] || (o.outcomes&&o.outcomes[wid]==='declined')) state='declined';
+    else if((o.missed && o.missed[wid]) || (o.outcomes&&o.outcomes[wid]==='missed')) state='missed';
+    else if(o.outcomes&&o.outcomes[wid]==='lost') state='lost';
+    else if(o.outcomes&&o.outcomes[wid]==='won') state='won';
+    else state = o.quotes[wid]?'quoted':'new';
+    return {o,state};
+  });
+}
+function wReqRow({o,state}){
+  const wid=S.session.wid; const p=o.po[wid];
+  const map={new:['New request','amber'],quoted:['Quote sent','blue'],won:[p?({sent:'To confirm',confirmed:'Confirmed',dispatched:'On the way',delivered:p.paid?'Paid':'Delivered'}[p.status]):'Won',p&&p.status==='sent'?'amber':'green'],missed:['Missed · Loss','red'],lost:['Not selected','gray'],declined:['Declined','gray'],cancelled:['Cancelled','gray']}[state];
+  let sub=`${esc(o.pharmacyName||S.pharmacy.name)} · ${plural(o.items.length,'item')} · ${ago(o.createdAt)}`;
+  if(state==='won') sub+=` · ${money(poTotal(o,wid))}`;
+  if(state==='missed') sub+=` · deadline ${o.quoteDeadline?fdt(o.quoteDeadline):'passed'}`;
+  return `<button class="li" data-a="openr" data-id="${o.id}"><div class="ico">${I.inbox}</div><div class="grow"><div class="t">${ordNo(o)}</div><div class="s">${sub}</div></div><span class="badge ${map[1]}">${map[0]}</span>${I.chev}</button>`;
+}
+function wHomeView(){
+  const wid=S.session.wid; const w=W(wid); const rs=wReqs(wid); const st=wStats(wid);
+  const n=k=>rs.filter(r=>r.state===k).length;
+  const unreadMissed=rs.filter(r=>r.state==='missed'&&!r.o.missedSeen?.[wid]).length;
+  const toConfirm=rs.filter(r=>r.state==='won'&&r.o.po[wid]&&['sent','confirmed'].includes(r.o.po[wid].status));
+  const statBtn=(v,l,t,c)=>`<button class="stat click" data-a="wtab" data-t="${t}"><div class="n ${c}">${v}</div><div class="l">${l}</div></button>`;
+  return `<div class="hero"><div class="wrap"><span class="chip">Wholesaler</span><h1>${esc(w.name)}</h1><p>${n('new')?`${plural(n('new'),'pharmacy is','pharmacies are')} waiting for your prices.`:'No new requests right now.'}</p></div></div>
+  <div class="wrap lift">
+    <div class="grid g4">${statBtn(n('new'),'New requests','new','amber')}${statBtn(n('quoted'),'Quotes waiting','quoted','blue')}${statBtn(toConfirm.length,'Orders to process','won','')}${statBtn(n('missed'),'Missed deadlines','missed','red')}</div>
+    ${unreadMissed?`<div class="note red" style="margin-top:16px"><b>${plural(unreadMissed,'new missed notification')}.</b> The quotation deadline passed, or the pharmacy awarded the order before you replied. These opportunities are recorded as losses. Open the Missed tab to review and clear this alert.</div>`:''}
+    ${n('new')?`<div class="section-l">Reply to these first</div><div class="card tight">${rs.filter(r=>r.state==='new').map(wReqRow).join('')}</div>`:''}
+    ${toConfirm.length?`<div class="section-l">Orders to confirm & deliver</div><div class="card tight">${toConfirm.map(wReqRow).join('')}</div>`:''}
+    <div class="section-l">Performance</div>
+    <div class="grid g4"><div class="card" style="margin:0"><div class="muted small">Sales through Medisoko</div><div style="font-size:24px;font-weight:700;margin-top:6px">${money(st.sales)}</div></div>
+    <div class="card" style="margin:0"><div class="muted small">Win rate</div><div style="font-size:24px;font-weight:700;margin-top:6px">${st.decided?Math.round(st.winRate*100)+'%':'—'}</div><div class="xs muted">${st.won} wins · ${st.losses} losses</div></div>
+    <div class="card" style="margin:0"><div class="muted small">Your price was lowest on</div><div style="font-size:24px;font-weight:700;margin-top:6px">${st.lines?Math.round(st.cheapRate*100)+'% of items':'—'}</div></div>
+    <div class="card" style="margin:0"><div class="muted small">Average reply time</div><div style="font-size:24px;font-weight:700;margin-top:6px">${st.quotes?dur(st.avgResp):'—'}</div><div class="xs muted">Faster replies help win orders</div></div></div>
+  </div>`;
+}
+function wRequestsView(){
+  const rs=wReqs(S.session.wid); const tabs=[['new','New'],['quoted','Quoted'],['won','Won'],['missed','Missed'],['closed','Closed']];
+  const inTab=(state,tab)=>tab==='closed'?['lost','declined','cancelled'].includes(state):state===tab;
+  const list=rs.filter(r=>inTab(r.state,ui.wtab));
+  return `<div class="wrap">${pageHead('Requests','Requisitions from pharmacies · missed deadlines are recorded as losses')}
+    <div class="filters" style="margin-bottom:16px">${tabs.map(([k,l])=>`<button class="fchip ${ui.wtab===k?'on':''}" data-a="wtab" data-t="${k}">${l}<span class="cnt">${rs.filter(r=>inTab(r.state,k)).length}</span></button>`).join('')}</div>
+    <div class="card tight">${list.length?list.map(wReqRow).join(''):'<div class="empty">Nothing here.</div>'}</div></div>`;
+}
+function wRequestView(){
+  const wid=S.session.wid; const o=O(ui.id); if(!o) return '';
+  const r=wReqs(wid).find(x=>x.o.id===o.id); const state=r.state; const q=o.quotes[wid];
+  const head=pageHead(ordNo(o),`${esc(o.pharmacyName||S.pharmacy.name)} · ${esc(o.pharmacyAddress||'')} · sent ${fdt(o.createdAt)}`,'',true);
+  const info=`<div class="card"><div class="row wrapf" style="gap:20px"><div><div class="xs muted">Needed by</div><div class="b">${o.neededBy?fdate(o.neededBy):'—'}</div></div><div><div class="xs muted">Quote deadline</div><div class="b">${o.quoteDeadline?fdt(o.quoteDeadline):'—'}</div></div><div><div class="xs muted">Items</div><div class="b">${o.items.length}</div></div><div><div class="xs muted">Pharmacy licence</div><div class="b">${esc(S.pharmacy.licence||'On file')}</div></div></div>${o.note?`<div class="note" style="margin-top:12px"><b>Note:</b> ${esc(o.note)}</div>`:''}</div>`;
+  if((state==='new' || (state==='quoted' && ui.qd)) && !o.cancelled){
+    if(!ui.qd || ui.qd.oid!==o.id){ const pl=S.priceLists[wid]||{}; const base=q||null; ui.qd={oid:o.id,deliveryDays:base?base.deliveryDays:1,validUntil:base?base.validUntil:isoDate(Date.now()+7*DAY),note:base?base.note:'',lines:{}}; o.items.forEach(it=>{ const ex=base&&base.lines[it.key]; const p=pl[it.key]; const loose=it.purchaseUnit==='unit'; const totalUnits=p?((+p.packsOnHand||0)*(+it.unitsPerPack||1)+(+p.looseUnits||0)):0; const can= p ? (p.inStock && (loose ? (p.allowLooseSales&&totalUnits>=it.qty) : (+p.packsOnHand||0)>=it.qty)) : false; const defaultPrice=p?(loose?p.unitPrice:p.price):''; ui.qd.lines[it.key]= ex? {...ex, price: ex.price??''} : {avail:can, price:defaultPrice??'', expiry:isoDate(Date.now()+540*DAY)}; }); }
+    const d=ui.qd; let tot=0,cnt=0; o.items.forEach(it=>{const l=d.lines[it.key]; if(l.avail&&+l.price>0){tot+=l.price*it.qty;cnt++;}});
+    return `<div class="wrap">${head}${info}
+      <div class="card tight"><div style="padding:16px 20px 6px" class="row between wrapf"><div><h2>Your prices</h2><div class="muted small">Prices are pre-filled from Inventory. Full packs use the pack price; loose-unit requests use the unit price.</div></div></div>
+        <div class="qline head"><div>Item</div><div>Qty / unit</div><div>Quote price (RWF)</div><div>Expiry date</div><div>Available</div></div>
+        ${o.items.map((it,ix)=>{const l=d.lines[it.key]; return `<div class="qline"><div class="nm"><div class="b small">${esc(it.name)}</div><div class="xs muted">${esc(it.detail)}</div></div><div class="b">${esc(requestedQtyText(it))}</div>
+          <div><input id="qp${ix}" class="inp sm" type="number" min="0" step="50" ${l.avail?'':'disabled'} value="${l.avail?esc(l.price):''}" placeholder="${l.avail?'Price':'—'}" data-in="qp" data-k="${esc(it.key)}"></div>
+          <div><input id="qe${ix}" class="inp sm" type="month" ${l.avail?'':'disabled'} value="${esc((l.expiry||'').slice(0,7))}" data-in="qe" data-k="${esc(it.key)}"></div>
+          <div><button class="row" data-a="qavail" data-k="${esc(it.key)}" style="gap:8px"><span class="toggle ${l.avail?'on':''}"></span><span class="xs">${l.avail?'Yes':'No'}</span></button></div></div>`;}).join('')}
+      </div>
+      <div class="card"><div class="grid g3">
+        <div><label class="f" for="qdd">Delivery time</label><select id="qdd" class="inp" data-in="qdd">${[0,1,2,3,5].map(n=>`<option value="${n}" ${+d.deliveryDays===n?'selected':''}>${n===0?'Same day':plural(n,'day')}</option>`).join('')}</select></div>
+        <div><label class="f" for="qvu">Prices valid until</label><input id="qvu" class="inp" type="date" value="${esc(d.validUntil)}" data-in="qvu"></div>
+        <div><label class="f" for="qnt">Note (optional)</label><input id="qnt" class="inp" value="${esc(d.note)}" placeholder="e.g. Free delivery above 100,000 RWF" data-in="qnt"></div>
+      </div></div>
+      <div class="sumbar"><div><div class="lab">Quote total</div><div class="big">${money(tot)}</div></div><div><div class="lab">Items you can supply</div><div class="big">${cnt} / ${o.items.length}</div></div><div class="grow"></div>
+        ${state==='new'?`<button class="btn ghost" style="background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)" data-a="decline" data-id="${o.id}">Decline</button>`:`<button class="btn ghost" style="background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)" data-a="canceledit">Cancel</button>`}
+        <button class="btn green" ${cnt?'':'disabled'} data-a="sendquote" data-id="${o.id}">${state==='new'?'Send prices':'Update prices'}</button></div>
+    </div>`;
+  }
+  // read-only views
+  let body='';
+  if(state==='quoted'){
+    const responseClosed=o.quoteDeadline && Date.now()>o.quoteDeadline;
+    body=`<div class="note ${responseClosed?'amber':''}" style="margin-bottom:16px">Prices sent ${ago(q.at)}. ${responseClosed?'The quotation window has closed. Your submitted prices are locked while the pharmacy makes its decision.':'The pharmacy is comparing quotes — you can still change your prices until the response deadline.'}</div>`+quoteTable(o,wid,null)+(responseClosed?'':`<button class="btn out" data-a="editquote">Edit my prices</button>`);
+  } else if(state==='won'){
+    const p=o.po[wid]; const its=poItems(o,wid); const lost=o.items.length-its.length;
+    const next={sent:['confirm','Confirm order'],confirmed:['dispatch','Mark as dispatched'],dispatched:['wdeliver','Mark as delivered']}[p.status];
+    body=`<div class="note green" style="margin-bottom:16px"><b>You won ${plural(its.length,'item')}</b> worth ${money(poTotal(o,wid))}.${lost?` ${plural(lost,'item')} went to other wholesalers.`:''}</div>
+      <div class="card"><div class="b" style="margin-bottom:4px">Delivery progress</div>${(()=>{const L=['sent','confirmed','dispatched','delivered'],N=['Order received','Confirmed','Dispatched','Delivered']; const ix=L.indexOf(p.status); return `<div class="steps">${N.map((l,i)=>`<div class="st ${i<=ix?'done':''}"><div class="bar"></div><div class="lbl">${l}</div></div>`).join('')}</div>`;})()}
+      <div class="row wrapf" style="margin-top:14px;gap:10px">${next?`<button class="btn" data-a="${next[0]}" data-id="${o.id}">${I.truck} ${next[1]}</button>`:''}<span class="badge ${p.paid?'green':'amber'}">${p.paid?'Paid'+(p.method?' · '+esc(p.method):''):'Payment pending'}</span></div></div>`
+      + quoteTable(o,wid,its);
+  } else if(state==='missed'){
+    const reason=o.missedReason&&o.missedReason[wid];
+    body=`<div class="note red" style="margin-bottom:16px"><b>You missed this opportunity.</b> ${reason==='order_awarded'?'The pharmacy awarded the order before you submitted your prices.':'The quotation response deadline passed without a quotation from you.'} This request is recorded as a <b>loss</b> in your win/loss performance. Late quotations are no longer accepted.</div>`+itemsCard(o);
+  } else {
+    const cheapN = q? o.items.filter(it=>{const l=q.lines[it.key]; if(!l||!l.avail)return false; const ps=Object.values(o.quotes).map(x=>x.lines[it.key]).filter(x=>x&&x.avail&&x.price!=null).map(x=>x.price); return l.price===Math.min(...ps);}).length:0;
+    body=`<div class="note amber" style="margin-bottom:16px">${o.cancelled?'The pharmacy cancelled this request.':o.declined[wid]?'You declined this request.':`The pharmacy chose other wholesalers for this order.${q?` Your price was the lowest on ${cheapN} of ${o.items.length} items.`:''}`}</div>`+(q?quoteTable(o,wid,null):itemsCard(o));
+  }
+  return `<div class="wrap">${head}${info}${body}</div>`;
+}
+function quoteTable(o,wid,only){
+  const q=o.quotes[wid]; const its=only||o.items;
+  return `<div class="card tight"><div style="padding:16px 20px 6px"><h2>${only?'Items to deliver':'Your quote'}</h2><div class="muted small">Delivery in ${q.deliveryDays===0?'same day':plural(q.deliveryDays,'day')} · valid until ${fdate(q.validUntil)}</div></div>
+    ${its.map(it=>{const l=q.lines[it.key]; return `<div class="row" style="padding:11px 20px;border-top:1px solid var(--line)"><div class="grow"><div class="b small">${esc(it.name)}</div><div class="xs muted">${esc(it.detail)}${l&&l.expiry?` · exp. ${esc(l.expiry.slice(0,7))}`:''}</div></div><div class="small" style="text-align:right">${l&&l.avail?`${esc(requestedQtyText(it))} × ${money(l.price)}<div class="b">${money(it.qty*l.price)}</div>`:'<span class="muted">Not available</span>'}</div></div>`;}).join('')}</div>`;
+}
+function wPricesView(){
+  const wid=S.session.wid;
+  const pl=S.priceLists[wid]||{};
+  const q=(ui.priceQ||'').trim().toLowerCase();
+  const products=Array.isArray(S.products)?S.products:CATALOG.map(c=>({id:c.id,name:c.name,strength:c.strength,form:c.form,pack:c.pack,units_per_pack:1,unit_label:'units'}));
+  const getInv=c=>pl[c.id]||{price:'',inStock:false,packsOnHand:0,looseUnits:0,allowLooseSales:false,unitPrice:'',reorderLevel:0};
+  const available=products.map(c=>({c,p:getInv(c)}));
+  const listed=available.filter(({p})=>p.price!==''&&p.price!=null || p.packsOnHand>0 || p.looseUnits>0);
+  const totalPacks=available.reduce((n,x)=>n+(+x.p.packsOnHand||0),0);
+  const totalLoose=available.reduce((n,x)=>n+(+x.p.looseUnits||0),0);
+  const low=available.filter(({p})=>p.reorderLevel>0&&p.packsOnHand<=p.reorderLevel&&(p.packsOnHand>0||p.looseUnits>0)).length;
+  const filtered=available.filter(({c,p})=>{
+    const matches=!q||(c.name+' '+c.strength+' '+c.form+' '+c.pack).toLowerCase().includes(q);
+    const status=ui.stockFilter||'all';
+    const hasStock=p.inStock&&((p.packsOnHand>0)||(p.allowLooseSales&&p.looseUnits>0));
+    if(status==='available') return matches&&hasStock;
+    if(status==='low') return matches&&p.reorderLevel>0&&p.packsOnHand<=p.reorderLevel&&(p.packsOnHand>0||p.looseUnits>0);
+    if(status==='out') return matches&&!hasStock;
+    return matches;
+  });
+  const moneyField=(id,value,field,disabled=false)=>`<input id="${id}" class="inp" type="number" min="0" step="1" value="${value==null?'':esc(value)}" ${disabled?'disabled':''} data-in="inventory" data-k="${esc(field.product)}" data-field="${field.key}" aria-label="${field.label}">`;
+  const rows=filtered.map(({c,p})=>{
+    const units=Math.max(1,+c.units_per_pack||1), label=c.unit_label||'units';
+    const sellable=p.inStock&&(p.packsOnHand>0||(p.allowLooseSales&&p.looseUnits>0));
+    const total=(+p.packsOnHand||0)*units+(p.allowLooseSales?(+p.looseUnits||0):0);
+    const state=!sellable?(!p.inStock&&total?'Paused':'Out of stock'):(p.packsOnHand===0&&p.allowLooseSales&&p.looseUnits>0?'Loose units only':(p.reorderLevel>0&&p.packsOnHand<=p.reorderLevel?'Low stock':'In stock'));
+    const stateClass=!p.inStock?'gray':(state==='Low stock'?'amber':'green');
+    return `<article class="inventory-card">
+      <div class="inventory-top">
+        <div class="inventory-symbol">${I.pill}</div>
+        <div class="grow"><div class="row between wrapf"><div class="b">${esc(c.name)} <span class="muted" style="font-weight:500">${esc(c.strength||'')}</span></div><span class="badge ${stateClass}">${state}</span></div>
+          <div class="xs muted">${esc(c.form||'')} · ${esc(c.pack||'')}</div>
+          <div class="inventory-summary"><span class="xs muted">${money(total)} ${esc(label)} equivalent</span><span class="dot"></span><span class="xs muted">${units} ${esc(label)} per pack</span></div>
+        </div>
+      </div>
+      <div class="inventory-fields">
+        <div class="inventory-field"><label>Full packs in stock</label>${moneyField('ip-'+c.id,p.packsOnHand,{product:c.id,key:'packsOnHand',label:'Full packs in stock'})}<div class="suffix">Package: ${esc(c.pack||'Pack')}</div></div>
+        <div class="inventory-field"><label>Loose ${esc(label)} available</label>${moneyField('il-'+c.id,p.looseUnits,{product:c.id,key:'looseUnits',label:'Loose units available'},!p.allowLooseSales)}<div class="suffix">Only sold when loose sales are enabled</div></div>
+        <div class="inventory-field"><label>Wholesale price / pack (RWF)</label>${moneyField('iprice-'+c.id,p.price,{product:c.id,key:'price',label:'Wholesale price per pack'})}<div class="suffix">Used to pre-fill pharmacy quotes</div></div>
+        <div class="inventory-field"><label>Loose-unit price / ${esc(label.slice(0,-1)||'unit')} (RWF)</label>${moneyField('iu-'+c.id,p.unitPrice,{product:c.id,key:'unitPrice',label:'Unit price'},!p.allowLooseSales)}<div class="suffix">Per individual unit quoted to pharmacies</div></div>
+        <div class="inventory-field"><label>Low-stock alert at (packs)</label>${moneyField('ir-'+c.id,p.reorderLevel,{product:c.id,key:'reorderLevel',label:'Low stock alert'})}<div class="suffix">Alert when packs reach this level</div></div>
+        <div class="inventory-field"><label>Stock value (RWF)</label><input class="inp" value="${p.price&&p.packsOnHand?money(+p.price*+p.packsOnHand):'—'}" disabled aria-label="Stock value"><div class="suffix">Full packs only; estimate</div></div>
+      </div>
+      <div class="inventory-bottom">
+        ${units>1?`<button class="inventory-toggle" data-a="allowloose" data-k="${c.id}"><span class="toggle ${p.allowLooseSales?'on':''}"></span>Sell loose ${esc(label)}</button>`:`<span class="xs muted">Single-unit pack · loose selling not applicable</span>`}
+        <button class="inventory-toggle" data-a="pstock" data-k="${c.id}"><span class="toggle ${sellable?'on':''}"></span>${sellable?'Available to pharmacies':'Paused / unavailable'}</button>
+      </div>
+    </article>`;
+  }).join('');
+  return `<div class="wrap">${pageHead('Inventory','Manage stock quantities, loose-unit sales and wholesale pricing')}
+    <div class="inventory-stats">
+      <div class="inventory-stat"><div class="v">${products.length}</div><div class="k">Catalogue products</div></div>
+      <div class="inventory-stat"><div class="v">${money(totalPacks)}</div><div class="k">Full packs on hand</div></div>
+      <div class="inventory-stat"><div class="v">${money(totalLoose)}</div><div class="k">Loose units recorded</div></div>
+      <div class="inventory-stat"><div class="v">${low}</div><div class="k">Low-stock products</div></div>
+    </div>
+    <div class="card" style="padding:15px 16px;margin-bottom:14px"><div class="inventory-controls">
+      <div class="search">${I.search}<input id="pq" class="inp" placeholder="Search medicine, strength or pack" value="${esc(ui.priceQ||'')}" data-in="pq"></div>
+      <span class="xs muted">${listed.length} with stock or pricing configured</span>
+    </div>
+    <div class="filters">${[['all','All products'],['available','Available'],['low','Low stock'],['out','Unavailable']].map(([k,l])=>`<button class="fchip ${(ui.stockFilter||'all')===k?'on':''}" data-a="stockfilter" data-t="${k}">${l}</button>`).join('')}</div></div>
+    <div class="inventory-list">${rows||'<div class="inventory-empty"><div class="b">No products found</div><div class="small" style="margin-top:5px">Try a different search or stock filter.</div></div>'}</div>
+    <div class="note" style="margin-top:16px">Changes save automatically. Pharmacy quotes use the wholesale price per pack. Stock quantities are tracked in packs, with loose-unit quantities recorded separately when loose sales are enabled.</div>
+  </div>`;
+}
+function wProfileView(){
+  const w=W(S.session.wid); const st=wStats(w.id);
+  return `<div class="wrap">${pageHead('Profile')}
+    <div class="card"><div class="row"><div class="av lg">${initials(w.name)}</div><div><h2 style="font-size:22px">${esc(w.name)}</h2><div class="muted">${esc(w.district)}</div><div style="margin-top:8px"><span class="chip">Wholesaler</span> <span class="badge green">Licence verified</span></div></div></div></div>
+    <div class="card tight"><div class="kv"><div>Phone</div><div>${esc(w.phone)}</div><div>Licence</div><div>${esc(w.licence)}</div><div>Requests received</div><div>${st.received}</div><div>Won / lost</div><div>${st.won} / ${st.losses}</div><div>Win rate</div><div>${st.decided?Math.round(st.winRate*100)+'%':'—'}</div><div>Missed deadlines</div><div>${st.missed}</div><div>Sales through Medisoko</div><div>${money(st.sales)}</div></div></div>
+    <button class="btn out block" style="padding:15px" data-a="signout">Sign out</button></div>`;
+}
+
+/* ===================== Modals ===================== */
+function modalView(){
+  const m=ui.modal; let h='';
+  if(m.type==='place'){ const o=O(m.id); const sel=ui.cmpSel; const ws=[...new Set(Object.values(sel))];
+    h=`<h2>Place this order?</h2><p class="muted">Purchase orders will be sent to ${plural(ws.length,'wholesaler')}. Wholesalers that weren't chosen will be told.</p>
+      ${ws.map(w=>{const n=Object.values(sel).filter(x=>x===w).length; let t=0; Object.entries(sel).forEach(([k,x])=>{if(x===w){t+=o.quotes[w].lines[k].price*o.items.find(i=>i.key===k).qty;}}); return `<div class="row" style="padding:10px 0;border-bottom:1px solid var(--line)"><div class="av">${initials(wName(w))}</div><div class="grow"><div class="b">${esc(wName(w))}</div><div class="xs muted">${plural(n,'item')}</div></div><div class="b">${money(t)}</div></div>`;}).join('')}
+      <div class="row between" style="padding:14px 0"><span class="b">Total</span><span class="b" style="font-size:20px">${money(selTotal(o,sel))}</span></div>
+      <div class="row" style="justify-content:flex-end;gap:10px"><button class="btn ghost" data-a="close">Not yet</button><button class="btn" data-a="place" data-id="${o.id}">Place order</button></div>`; }
+  if(m.type==='pay'){ h=`<h2>Mark as paid</h2><p class="muted">${esc(wName(m.w))} · ${money(poTotal(O(m.id),m.w))}</p><label class="f">Payment method</label>
+      <div class="grid g2" style="margin-bottom:16px">${['Mobile Money','Bank transfer','Cash','Credit (30 days)'].map(x=>`<button class="btn ${m.method===x?'':'ghost'}" data-a="paymethod" data-m="${x}">${x}</button>`).join('')}</div>
+      <div class="row" style="justify-content:flex-end;gap:10px"><button class="btn ghost" data-a="close">Cancel</button><button class="btn green" ${m.method?'':'disabled'} data-a="pay" data-id="${m.id}" data-w="${m.w}">Confirm payment</button></div>`; }
+  if(m.type==='cancel'){ h=`<h2>Cancel this request?</h2><p class="muted">The wholesalers will be told that you no longer need these prices.</p><div class="row" style="justify-content:flex-end;gap:10px"><button class="btn ghost" data-a="close">Keep it</button><button class="btn red" data-a="cancel" data-id="${m.id}">Cancel request</button></div>`; }
+  if(m.type==='share'){ const o=O(m.id); const txt=shareText(o);
+    h=`<h2>Share ${ordNo(o)}</h2><textarea class="inp" rows="10" readonly style="font-size:14px">${esc(txt)}</textarea>
+      <div class="row wrapf" style="justify-content:flex-end;gap:10px;margin-top:14px"><a class="btn ghost" href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">Send on WhatsApp</a><button class="btn" data-a="copy">Copy text</button></div>`; }
+  if(m.type==='editp'){ const P=S.pharmacy; const f=(k,l,t='text',ph='')=>`<div class="field"><label class="f" for="ep-${k}">${l}</label><input id="ep-${k}" class="inp" type="${t}" value="${esc(P[k])}" placeholder="${ph}" data-in="ep" data-k="${k}"></div>`;
+    h=`<h2>Edit pharmacy profile</h2><div style="margin-top:14px">${f('name','Pharmacy name')}${f('district','District / sector')}${f('address','Delivery address')}${f('licence','Rwanda FDA licence number')}${f('licenceExpiry','Licence expiry','date')}${f('tin','TIN')}${f('pharmacist','Responsible pharmacist')}${f('contact','Your name')}${f('email','Email','email')}${f('phone','Phone','tel','+250 7XX XXX XXX')}</div>
+      <div class="row" style="justify-content:flex-end;gap:10px"><button class="btn" data-a="close">Done</button></div>`; }
+  return `<div class="ov" data-a="ovclose"><div class="modal" data-stop="1">${h}</div></div>`;
+}
+function shareText(o){
+  const s=stage(o); let t=`${S.pharmacy.name} — ${ordNo(o)} (${fdate(o.createdAt)})\n`;
+  if(o.selection){ Object.keys(o.po).forEach(w=>{ t+=`\n${wName(w)}:\n`; poItems(o,w).forEach(it=>{const l=o.quotes[w].lines[it.key]; t+=`• ${it.name} ${it.detail.split(' · ')[0]} — ${requestedQtyText(it)} × ${money(l.price)}\n`;}); t+=`Subtotal: ${money(poTotal(o,w))}\n`; }); t+=`\nTotal: ${money(orderTotal(o))}`; }
+  else { t+=`\nRequested items:\n`; o.items.forEach(it=>t+=`• ${it.name} (${it.detail}) — ${requestedQtyText(it)}\n`); }
+  return t;
+}
+
+/* ===================== Events ===================== */
+document.addEventListener('click',e=>{
+  const stop=e.target.closest('[data-stop]'); const el=e.target.closest('[data-a]');
+  if(!el) return; if(el.dataset.a==='ovclose' && stop) return;
+  const a=el.dataset.a, d=el.dataset;
+  const o = d.id? O(d.id): null;
+  switch(a){
+    case 'login': S.session = d.role==='pharmacy'? {role:'pharmacy'} : {role:'wholesaler',wid:d.w}; ui={...ui,view:d.role==='pharmacy'?'home':'whome',id:null,back:[],qd:null,wtab:'new'}; save(); render(); scrollTo(0,0); break;
+    case 'switch': case 'signout': S.session=null; ui.modal=null; save(); render(); scrollTo(0,0); break;
+    case 'reset': try{localStorage.removeItem(KEY);}catch(_){} S=seed(); window.S=S; ui={view:'home',id:null,filter:'all',q:'',modal:null,draft:null,cmpSel:null,qd:null,wtab:'new',priceQ:'',back:[]}; save(); render(); toast('Demo data restored'); break;
+    case 'tab': tab(d.v); break;
+    case 'back': goBack(); break;
+    case 'filter': ui.filter=d.f; if(ui.view!=='orders'){ tab('orders'); } else render(); break;
+    case 'open': go('order',d.id); break;
+    case 'new': ui.draft=newDraft(); go('new'); break;
+    case 'compare': ui.cmpSel=null; go('compare',d.id); break;
+    case 'pick': { const k=d.k; ui.cmpSel[k] = ui.cmpSel[k]===d.w? undefined : d.w; if(!ui.cmpSel[k]) delete ui.cmpSel[k]; render(); break; }
+    case 'cheapest': ui.cmpSel=cheapestSel(O(ui.id)); render(); toast('Cheapest price chosen for each item'); break;
+    case 'fewest': ui.cmpSel=fewestSel(O(ui.id)); render(); toast('Grouped items to need fewer deliveries'); break;
+    case 'takeall': { const oo=O(ui.id); const cs=cheapestSel(oo); oo.items.forEach(it=>{const l=oo.quotes[d.w].lines[it.key]; ui.cmpSel[it.key]= (l&&l.avail&&l.price!=null)? d.w : cs[it.key]; if(!ui.cmpSel[it.key]) delete ui.cmpSel[it.key];}); render(); break; }
+    case 'placemodal': ui.modal={type:'place',id:d.id}; render(); break;
+    case 'place': { o.selection={...ui.cmpSel}; o.savings=calcSavings(o,o.selection); const now=Date.now(); [...new Set(Object.values(o.selection))].forEach(w=>o.po[w]={status:'sent',paid:false,at:{sent:now}}); addHist(o,`Order placed with ${plural(Object.keys(o.po).length,'wholesaler')} · ${money(orderTotal(o))}`); save(); ui.modal=null; ui.back=[['orders',null]]; ui.view='order'; ui.cmpSel=null; render(); scrollTo(0,0); toast('Order placed — wholesalers notified'); break; }
+    case 'simulate': { const now=Date.now(); o.wids.filter(w=>!o.quotes[w]&&!o.declined[w]).forEach((w,i)=>{ o.quotes[w]=genQuote(o,w,now+i*1000); addHist(o,`${wName(w)} sent prices`); }); save(); render(); toast('All wholesalers replied'); break; }
+    case 'remind': toast(`Reminder sent to ${wName(d.w)}`); break;
+    case 'received': { const p=o.po[d.w]; p.status='delivered'; p.at.delivered=Date.now(); addHist(o,`Received delivery from ${wName(d.w)}`); save(); render(); toast('Delivery recorded'); break; }
+    case 'paymodal': ui.modal={type:'pay',id:d.id,w:d.w,method:null}; render(); break;
+    case 'paymethod': ui.modal.method=d.m; render(); break;
+    case 'pay': { const p=o.po[d.w]; p.paid=true; p.method=ui.modal.method; p.at.paid=Date.now(); addHist(o,`Paid ${wName(d.w)} by ${p.method}`); save(); ui.modal=null; render(); toast('Payment recorded'); break; }
+    case 'cancelmodal': ui.modal={type:'cancel',id:d.id}; render(); break;
+    case 'cancel': o.cancelled=true; addHist(o,'Request cancelled'); save(); ui.modal=null; render(); toast('Request cancelled'); break;
+    case 'share': ui.modal={type:'share',id:d.id}; render(); break;
+    case 'copy': { const ta=document.querySelector('.modal textarea'); try{ navigator.clipboard.writeText(ta.value).then(()=>toast('Copied'),()=>{ta.select();toast('Select and copy the text');}); }catch(_){ ta.select(); toast('Select and copy the text'); } break; }
+    case 'reorder': ui.draft=newDraft(o.items.map(i=>({...i}))); go('new'); toast('Items copied — adjust quantities if needed'); break;
+    case 'close': ui.modal=null; render(); break;
+    case 'ovclose': ui.modal=null; render(); break;
+    // new order
+    case 'additem': { const dr=ui.draft; const ix=dr.items.findIndex(i=>i.key===d.k); if(ix>=0) dr.items.splice(ix,1); else dr.items.push(itemFromCat(d.k,1)); render(); break; }
+    case 'addcustom': { const dr=ui.draft; const n=dr.custom.trim(); if(!n){toast('Type the item name first');break;} dr.items.push({key:'custom-'+Date.now(),name:n,detail:'Custom item',pack:'Pack',base:null,qty:1}); dr.custom=''; render(); break; }
+    case 'qty': { const it=ui.draft.items[+d.i]; it.qty=Math.max(1,(+it.qty||1)+(+d.d)); render(); break; }
+    case 'rmitem': ui.draft.items.splice(+d.i,1); render(); break;
+    case 'copyfrom': { const src=O(d.id); src.items.forEach(it=>{ if(!ui.draft.items.some(i=>i.key===it.key)) ui.draft.items.push({...it}); }); render(); toast(`Added items from ${ordNo(src)}`); break; }
+    case 'step': ui.draft.step=+d.s; render(); scrollTo(0,0); break;
+    case 'togw': { const w=ui.draft.wids; const ix=w.indexOf(d.w); ix>=0? w.splice(ix,1): w.push(d.w); render(); break; }
+    case 'allw': ui.draft.wids=S.wholesalers.map(w=>w.id); render(); break;
+    case 'send': { const dr=ui.draft; const no=S.nextNo++; const no_={id:'o'+no+'-'+Date.now().toString(36),no,createdAt:Date.now(),neededBy:dr.neededBy,note:dr.note.trim(),items:dr.items.map(i=>({...i,qty:Math.max(1,+i.qty||1)})),wids:[...dr.wids],quotes:{},declined:{},selection:null,po:{},cancelled:false,savings:0,history:[]}; addHist(no_,`Request sent to ${plural(dr.wids.length,'wholesaler')}`); S.orders.unshift(no_); save(); ui.draft=null; ui.back=[['orders',null]]; ui.view='order'; ui.id=no_.id; render(); scrollTo(0,0); toast('Request sent'); break; }
+    // wholesalers
+    case 'openw': go('wholesaler',d.w); break;
+    case 'fav': { const w=W(d.w); w.fav=!w.fav; save(); render(); break; }
+    // profile
+    case 'editp': ui.modal={type:'editp'}; render(); break;
+    case 'ptoggle': S.pharmacy[d.k]=!S.pharmacy[d.k]; save(); render(); break;
+    // wholesaler side
+    case 'wtab': ui.wtab=d.t; if(ui.view!=='requests') tab('requests'); else render(); break;
+    case 'stockfilter': ui.stockFilter=d.t; render(); break;
+    case 'openr': ui.qd=null; go('request',d.id); break;
+    case 'qavail': { const l=ui.qd.lines[d.k]; l.avail=!l.avail; if(l.avail&&!l.price){ const p=S.priceLists[S.session.wid][d.k]; const it=o.items.find(x=>x.key===d.k); l.price=p?(it&&it.purchaseUnit==='unit'?p.unitPrice:p.price):''; } render(); break; }
+    case 'sendquote': { const wid=S.session.wid; const qd=ui.qd; const lines={}; o.items.forEach(it=>{const l=qd.lines[it.key]; const ok=l.avail&&+l.price>0; lines[it.key]={avail:ok,price:ok?+l.price:null,expiry:ok?(l.expiry||''):''};});
+      const first=!o.quotes[wid]; o.quotes[wid]={at:first?Date.now():o.quotes[wid].at,deliveryDays:+qd.deliveryDays,validUntil:qd.validUntil,note:qd.note,lines}; addHist(o,`${wName(wid)} ${first?'sent':'updated'} prices`); save(); ui.qd=null; render(); scrollTo(0,0); toast(first?'Prices sent to the pharmacy':'Prices updated'); break; }
+    case 'editquote': ui.qd=null; ui.qd=undefined; { const wid=S.session.wid; const q=o?o.quotes[wid]:O(ui.id).quotes[wid]; const oo=O(ui.id); ui.qd={oid:oo.id,deliveryDays:q.deliveryDays,validUntil:q.validUntil,note:q.note,lines:{}}; oo.items.forEach(it=>{const l=q.lines[it.key]; ui.qd.lines[it.key]={avail:l.avail,price:l.price??'',expiry:l.expiry||isoDate(Date.now()+540*DAY)};}); } render(); break;
+    case 'canceledit': ui.qd=null; render(); break;
+    case 'decline': { o.declined[S.session.wid]=true; addHist(o,`${wName(S.session.wid)} declined`); save(); ui.qd=null; render(); toast('Request declined'); break; }
+    case 'confirm': case 'dispatch': case 'wdeliver': { const wid=S.session.wid; const p=o.po[wid]; const ns={confirm:'confirmed',dispatch:'dispatched',wdeliver:'delivered'}[a]; p.status=ns; p.at[ns]=Date.now(); addHist(o,`${wName(wid)}: ${({confirmed:'order confirmed',dispatched:'dispatched',delivered:'delivered'})[ns]}`); save(); render(); toast('Status updated'); break; }
+    case 'pstock': { const pl=S.priceLists[S.session.wid]; pl[d.k]=pl[d.k]||{price:'',inStock:false,packsOnHand:0,looseUnits:0,allowLooseSales:false,unitPrice:'',reorderLevel:0}; const p=pl[d.k]; const sellable=(+p.packsOnHand>0)|| (p.allowLooseSales&&+p.looseUnits>0); p.inStock= !p.inStock && sellable; save(); render(); break; }
+    case 'allowloose': { const pl=S.priceLists[S.session.wid]; pl[d.k]=pl[d.k]||{price:'',inStock:false,packsOnHand:0,looseUnits:0,allowLooseSales:false,unitPrice:'',reorderLevel:0}; pl[d.k].allowLooseSales=!pl[d.k].allowLooseSales; save(); render(); break; }
+  }
+});
+document.addEventListener('input',e=>{
+  const el=e.target; const k=el.dataset&&el.dataset.in; if(!k) return; const v=el.value;
+  switch(k){
+    case 'oq': ui.q=v; render(); break;
+    case 'cq': ui.draft.q=v; render(); break;
+    case 'cust': ui.draft.custom=v; break;
+    case 'qty': { const n=parseInt(v,10); if(n>0) ui.draft.items[+el.dataset.i].qty=n; break; }
+    case 'nb': ui.draft.neededBy=v; break;
+    case 'qh': ui.draft.quoteWindowHours=+v; break;
+    case 'nt': ui.draft.note=v; break;
+    case 'ep': S.pharmacy[el.dataset.k]=v; save(); break;
+    case 'qp': ui.qd.lines[el.dataset.k].price=v; refreshQuoteSum(); break;
+    case 'qe': ui.qd.lines[el.dataset.k].expiry=v? v+'-01':''; break;
+    case 'qdd': ui.qd.deliveryDays=+v; break;
+    case 'qvu': ui.qd.validUntil=v; break;
+    case 'qnt': ui.qd.note=v; break;
+    case 'pq': ui.priceQ=v; render(); break;
+    case 'pp': { const pl=S.priceLists[S.session.wid]; pl[el.dataset.k]=pl[el.dataset.k]||{price:'',inStock:false,packsOnHand:0,looseUnits:0,allowLooseSales:false,unitPrice:'',reorderLevel:0}; pl[el.dataset.k].price= v===''? '' : Math.max(0,+v||0); save(); break; }
+    case 'inventory': { const pl=S.priceLists[S.session.wid]; const key=el.dataset.k; pl[key]=pl[key]||{price:'',inStock:false,packsOnHand:0,looseUnits:0,allowLooseSales:false,unitPrice:'',reorderLevel:0}; const map={packsOnHand:'packsOnHand',looseUnits:'looseUnits',price:'price',unitPrice:'unitPrice',reorderLevel:'reorderLevel'}; const field=map[el.dataset.field]; if(field){ pl[key][field]=v===''?'':Math.max(0,Math.floor(+v||0)); if(field==='packsOnHand'&&+v===0) pl[key].packsOnHand=0; save(); } break; }
+  }
+});
+document.addEventListener('change',e=>{ const el=e.target; if(el.dataset&&el.dataset.in==='qdd'){ ui.qd.deliveryDays=+el.value; } if(el.dataset&&el.dataset.in==='qh'){ ui.draft.quoteWindowHours=+el.value; } if(el.dataset&&el.dataset.in==='requnit'){ const it=ui.draft.items[+el.dataset.i]; if(it){it.purchaseUnit=el.value; render();} } if(el.dataset&&el.dataset.in==='inventory'){ render(); } });
+function refreshQuoteSum(){ const o=O(ui.id); if(!o||!ui.qd) return; let tot=0,cnt=0; o.items.forEach(it=>{const l=ui.qd.lines[it.key]; if(l.avail&&+l.price>0){tot+=l.price*it.qty;cnt++;}}); const b=document.querySelectorAll('.sumbar .big'); if(b[0]) b[0].textContent=money(tot); if(b[1]) b[1].textContent=`${cnt} / ${o.items.length}`; const btn=document.querySelector('[data-a="sendquote"]'); if(btn) btn.disabled=!cnt; }
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&ui.modal){ ui.modal=null; render(); } if(e.key==='Enter'&&e.target.id==='cust'){ e.preventDefault(); document.querySelector('[data-a="addcustom"]').click(); } });
+
+render();
+</script>
+<script>
+/* ===== Medisoko adapter: connects the prototype screens to the real server =====
+   The screens above still render from the object S. This block (1) fills S from the server,
+   (2) catches every click that changes business data and sends it to the server first. */
+(function(){
+let TOKEN = sessionStorage.getItem('ms_token');
+try{ localStorage.removeItem(KEY); }catch(_){}                      // no demo/real data kept in the browser
+async function api(method, path, body){
+  let r;
+  try{ r = await fetch(path,{method, headers:Object.assign({'Content-Type':'application/json'}, TOKEN?{Authorization:'Bearer '+TOKEN}:{}), body: body?JSON.stringify(body):undefined}); }
+  catch(e){ throw new Error('Cannot reach the server. Run "python server.py" and open http://127.0.0.1:8000'); }
+  const j = await r.json().catch(()=>({}));
+  if(!r.ok){ if(r.status===401 && TOKEN) clearSession(); throw new Error(j.error||'Request failed'); }
+  return j;
+}
+function clearSession(){ TOKEN=null; sessionStorage.removeItem('ms_token'); S.session=null; S.orders=[]; }
+
+/* server data -> the shape the screens expect */
+function mapOrder(d, pm){
+  const items=d.items.map(x=>{ const p=x.product_id&&pm[x.product_id]; return {key:x.product_id||'i'+x.id, sid:x.id, name:x.name, detail:x.detail, pack:p?p.pack:'Pack', base:p?p.base_price:null, qty:x.qty, purchaseUnit:x.purchase_unit||'pack', unitsPerPack:+x.units_per_pack||1, unitLabel:x.unit_label||'units'}; });
+  const keyOf=Object.fromEntries(items.map(i=>[i.sid,i.key]));
+  const o={id:'o'+d.id, rid:d.id, no:d.id, createdAt:d.created_at, neededBy:d.needed_by, quoteDeadline:d.quote_deadline||0, note:d.note||'', items, wids:d.wholesalers.map(w=>String(w.id)),
+    quotes:{}, declined:{}, missed:{}, missedReason:{}, missedSeen:{}, outcomes:{}, selection:null, po:{}, cancelled:d.cancelled, savings:0, history:d.history,
+    pharmacyName:d.pharmacy&&d.pharmacy.name, pharmacyAddress:d.pharmacy&&d.pharmacy.district};
+  d.wholesalers.forEach(w=>{ if(w.declined) o.declined[w.id]=true; if(w.missed_at){o.missed[w.id]=w.missed_at; o.missedReason[w.id]=w.missed_reason||'deadline';} if(w.missed_seen_at) o.missedSeen[w.id]=w.missed_seen_at; if(w.outcome) o.outcomes[w.id]=w.outcome; });
+  Object.entries(d.quotes).forEach(([wid,q])=>{ const lines={}; Object.entries(q.lines).forEach(([iid,l])=>lines[keyOf[iid]]={avail:l.available, price:l.price, expiry:l.expiry||''});
+    o.quotes[wid]={at:q.created_at, deliveryDays:q.delivery_days, validUntil:q.valid_until, note:q.note||'', lines}; });
+  d.orders.forEach(p=>{ const wid=String(p.wholesaler_id);
+    o.po[wid]={oid:p.id, status:p.status, paid:!!p.paid, method:p.pay_method, at:{sent:p.created_at, confirmed:p.confirmed_at, dispatched:p.dispatched_at, delivered:p.delivered_at, paid:p.paid_at}};
+    o.selection=o.selection||{}; p.lines.forEach(l=>o.selection[keyOf[l.item_id]]=wid); });
+  if(o.selection) o.savings=calcSavings(o,o.selection);
+  return o;
+}
+let dirty=false;
+async function refresh(){
+  const me=await api('GET','/api/me');
+  const productRows=await api('GET','/api/products');
+  S.products=productRows;
+  const pm=Object.fromEntries(productRows.map(p=>[p.id,p]));
+  const list=await api('GET','/api/requests');
+  S.orders=await Promise.all(list.map(async r=>mapOrder(await api('GET','/api/requests/'+r.id), pm)));
+  S.me=me;
+  if(me.role==='pharmacy'){
+    const fav=Object.fromEntries((S.wholesalers||[]).map(w=>[w.id,w.fav]));
+    S.session={role:'pharmacy'}; S.pharmacy.name=me.org_name;
+    S.wholesalers=(await api('GET','/api/wholesalers')).map(w=>({id:String(w.id), name:w.name, district:w.district||'', phone:w.phone||'', licence:'', fav:!!fav[String(w.id)]}));
+  } else if(me.role==='wholesaler'){
+    const wid=String(me.org_id); S.session={role:'wholesaler', wid};
+    S.wholesalers=[{id:wid, name:me.org_name, district:'', phone:'', licence:'', fav:false}];
+    if(!dirty){ const pl={}; (await api('GET','/api/price-list')).forEach(p=>pl[p.product_id]={price:p.price==null?'':p.price, inStock:!!p.in_stock, packsOnHand:+p.packs_on_hand||0, looseUnits:+p.loose_units||0, allowLooseSales:!!p.allow_loose_sales, unitPrice:p.unit_price==null?'':p.unit_price, reorderLevel:+p.reorder_level||0}); S.priceLists={[wid]:pl}; }
+  } else { clearSession(); throw new Error('This account type has no screens yet'); }
+}
+async function start(role){ ui.view=role==='pharmacy'?'home':'whome'; ui.id=null; ui.back=[]; ui.modal=null; ui.draft=null; }
+
+/* real login screen + honest header */
+loginView=function(){ const f='width:100%;padding:12px;margin-bottom:10px;border:1.5px solid var(--line);border-radius:10px;font:inherit';
+  return `<div class="login"><div class="box"><div class="logo"><div class="m">${I.pill}</div>Medisoko</div>
+  <p class="muted" style="margin:10px 0 22px">Send one requisition to several wholesalers, compare their prices side by side, and order from the best.</p>
+  <div class="section-l" style="margin-top:0">Sign in</div><div class="card">
+  <input id="em" type="email" autocomplete="username" placeholder="Email" value="${esc(ui.em||'')}" style="${f}">
+  <input id="pw" type="password" autocomplete="current-password" placeholder="Password" style="${f}">
+  <button class="btn" style="width:100%" data-a="dologin">Sign in</button></div>
+  <div class="xs muted" style="margin-top:14px">Demo accounts (password demo1234): pharmacy@demo.rw · wholesaler1@demo.rw … wholesaler4@demo.rw</div></div></div>`; };
+save=function(){ if(S.session&&S.session.role==='wholesaler'){ dirty=true; clearTimeout(save.t); save.t=setTimeout(pushPrices,800); } };   // price/stock edits -> server
+async function pushPrices(){ const pl=S.priceLists[S.session.wid]||{};
+  const items=Object.entries(pl).map(([k,v])=>({product_id:k,
+    price:(v.price===''||v.price==null||+v.price<=0)?null:Math.round(+v.price),
+    in_stock:!!v.inStock, packs_on_hand:Math.max(0,Math.floor(+v.packsOnHand||0)),
+    loose_units:Math.max(0,Math.floor(+v.looseUnits||0)), allow_loose_sales:!!v.allowLooseSales,
+    unit_price:(v.unitPrice===''||v.unitPrice==null||+v.unitPrice<=0)?null:Math.round(+v.unitPrice),
+    reorder_level:Math.max(0,Math.floor(+v.reorderLevel||0))}));
+  try{ await api('PUT','/api/price-list',{items}); dirty=false; }catch(e){ toast(e.message); } }
+
+/* the server-bound actions: data-a name -> what to send. Anything not listed keeps working locally (navigation, drafts...). */
+const money_ = n=>Math.round(+n);
+const SERVER={
+  async dologin(){ const em=document.getElementById('em').value.trim(), pw=document.getElementById('pw').value; ui.em=em;
+    const j=await api('POST','/api/login',{email:em,password:pw}); TOKEN=j.token; sessionStorage.setItem('ms_token',TOKEN); ui.em='';
+    await refresh(); await start(S.session.role); render(); if(S.session.role==='wholesaler') startOutcomePolling(); },
+  async signout(){ try{ await api('POST','/api/logout'); }catch(_){} if(outcomePoll) clearInterval(outcomePoll); outcomePoll=null; clearSession(); ui.modal=null; render(); scrollTo(0,0); },
+  async send(){ const dr=ui.draft; if(!dr.items.length||!dr.wids.length) return toast('Add items and choose wholesalers');
+    const r=await api('POST','/api/requests',{needed_by:dr.neededBy||'', quote_window_hours:+dr.quoteWindowHours||24, note:dr.note.trim(), wholesaler_ids:dr.wids.map(Number),
+      items:dr.items.map(i=>i.key.startsWith('custom-')?{name:i.name, detail:i.detail, qty:+i.qty||1}:{product_id:i.key, qty:+i.qty||1, purchase_unit:i.purchaseUnit||'pack'})});
+    await refresh(); ui.draft=null; ui.back=[['orders',null]]; ui.view='order'; ui.id='o'+r.id; render(); scrollTo(0,0); toast('Request sent'); },
+  async place(d,o){ const sel={}; Object.entries(ui.cmpSel||{}).forEach(([k,w])=>{ sel[o.items.find(i=>i.key===k).sid]=+w; });
+    await api('POST',`/api/requests/${o.rid}/place`,{selection:sel}); await refresh(); ui.cmpSel=null; ui.modal=null; ui.back=[['orders',null]]; ui.view='order'; ui.id=o.id; render(); toast('Order placed'); },
+  async cancel(d,o){ await api('POST',`/api/requests/${o.rid}/cancel`); await refresh(); ui.modal=null; render(); toast('Request cancelled'); },
+  async received(d,o){ await api('POST',`/api/orders/${o.po[d.w].oid}/status`,{action:'receive'}); await refresh(); render(); toast('Marked as received'); },
+  async pay(d,o){ if(!ui.modal||!ui.modal.method) return toast('Choose a payment method');
+    await api('POST',`/api/orders/${o.po[d.w].oid}/pay`,{method:ui.modal.method}); await refresh(); ui.modal=null; render(); toast('Payment recorded'); },
+  async sendquote(d,o){ const qd=ui.qd;
+    const lines=o.items.map(it=>{ const l=qd.lines[it.key], ok=l.avail&&+l.price>0; return ok?{item_id:it.sid,available:true,price:money_(l.price),expiry:l.expiry||''}:{item_id:it.sid,available:false}; });
+    await api('POST',`/api/requests/${o.rid}/quotes`,{delivery_days:+qd.deliveryDays, valid_until:qd.validUntil, note:qd.note||'', lines});
+    await refresh(); ui.qd=null; render(); scrollTo(0,0); toast('Prices sent to the pharmacy'); },
+  async decline(d,o){ await api('POST',`/api/requests/${o.rid}/decline`); await refresh(); ui.qd=null; render(); toast('Request declined'); },
+  async openr(d){
+    const wid=S.session.wid; const current=wReqs(wid).find(x=>x.o.id===d.id);
+    if(current && current.state==='missed' && !(current.o.missedSeen&&current.o.missedSeen[wid])){
+      await api('POST',`/api/requests/${current.o.rid}/acknowledge`,{});
+      await refresh();
+    }
+    ui.qd=null; go('request',d.id);
+  },
+  async wtab(d){
+    const wid=S.session.wid;
+    if(d.t==='missed'){
+      const unseen=wReqs(wid).filter(x=>x.state==='missed'&&!(x.o.missedSeen&&x.o.missedSeen[wid]));
+      for(const item of unseen) await api('POST',`/api/requests/${item.o.rid}/acknowledge`,{});
+      if(unseen.length) await refresh();
+    }
+    ui.wtab=d.t; if(ui.view!=='requests') tab('requests'); else render();
+  },
+  async remind(){ toast('Reminders need SMS/WhatsApp alerts (coming later)'); },
+  async simulate(){ toast('Wholesalers reply from their own accounts'); },
+  async reset(){ toast('No demo data to reset'); },
+};
+['confirm','dispatch','wdeliver'].forEach(a=>SERVER[a]=async(d,o)=>{ await api('POST',`/api/orders/${o.po[S.session.wid].oid}/status`,{action:a==='wdeliver'?'deliver':a}); await refresh(); render(); toast('Order updated'); });
+SERVER.switch=SERVER.signout;
+let busy=false;
+let outcomePoll=null;
+function startOutcomePolling(){
+  if(outcomePoll) clearInterval(outcomePoll);
+  outcomePoll=setInterval(async()=>{
+    if(!TOKEN || !S.session || S.session.role!=='wholesaler' || busy) return;
+    const wid=S.session.wid;
+    const before=new Set(S.orders.filter(o=>o.missed&&o.missed[wid]).map(o=>o.id));
+    try{
+      await refresh();
+      const fresh=S.orders.filter(o=>o.missed&&o.missed[wid]&&!before.has(o.id));
+      if(fresh.length){
+        ui.qd=null; render();
+        toast(fresh.length===1?'You missed a pharmacy request. It has been recorded as a loss.':`${fresh.length} pharmacy requests were missed and recorded as losses.`);
+      }
+    }catch(_){}
+  },30000);
+}
+document.addEventListener('click', async e=>{
+  const el=e.target.closest('[data-a]'); if(!el||!SERVER[el.dataset.a]) return;
+  e.stopImmediatePropagation(); if(busy) return; busy=true;                // the original handler must not run for these
+  try{ await SERVER[el.dataset.a](el.dataset, el.dataset.id?O(el.dataset.id):null); }catch(err){ render(); toast(err.message); } finally{ busy=false; }
+}, true);
+document.addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.id==='pw'){ const b=document.querySelector('[data-a="dologin"]'); if(b) b.click(); } });
+
+render();                                                                 // show the real login screen
+if(TOKEN) refresh().then(()=>start(S.session.role)).then(()=>{render(); if(S.session.role==='wholesaler') startOutcomePolling();}).catch(()=>{ clearSession(); render(); });
+window.__ms={refresh,api};
+})();
+</script>
+
+</body>
+</html>
