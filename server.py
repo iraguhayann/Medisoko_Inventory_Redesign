@@ -774,5 +774,6 @@ if __name__ == "__main__":
     init_db(d)
     d.close()
     port = int(os.environ.get("PORT", 8000))
-    print(f"Medisoko running on http://127.0.0.1:{port}  (Ctrl+C to stop)")
-    ThreadingHTTPServer(("127.0.0.1", port), Handler).serve_forever()
+    host = os.environ.get("HOST", "127.0.0.1")
+    print(f"Medisoko running on http://{host}:{port}  (Ctrl+C to stop)")
+    ThreadingHTTPServer((host, port), Handler).serve_forever()
