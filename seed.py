@@ -44,6 +44,59 @@ CATALOG = [
     ('ns-500', 'Sodium chloride 0.9%', '500 ml', 'IV infusion', '1 bottle', 800),
     ('gloves-m', 'Examination gloves (M)', '—', 'Consumable', 'Box of 100', 7000),
     ('syringe-5', 'Syringes 5 ml with needle', '—', 'Consumable', 'Box of 100', 6000),
+    # Additional medicines identified in the user's November order form.
+    # Identity/strength/form checks use Rwanda FDA's public product register; Malarone's
+    # composition is cross-checked against the UK eMC SmPC. No order quantities or prices are imported.
+    ('albendazole-400-chewable', 'Albendazole', '400 mg', 'Chewable tablet', 'Box of 100', None),
+    ('amoxicillin-1000-dispersible', 'Amoxicillin', '1 g', 'Dispersible tablet', 'Box of 12', None),
+    ('amoxiclav-infant-suspension', 'Amoxicillin + Clavulanic acid', '100 mg/12.5 mg per ml', 'Oral suspension', 'Unspecified bottle', None),
+    ('bisoprolol-2-5', 'Bisoprolol fumarate', '2.5 mg', 'Tablet', 'Box of 30', None),
+    ('bisoprolol-5', 'Bisoprolol fumarate', '5 mg', 'Tablet', 'Box of 30', None),
+    ('clarithromycin-500-tablet', 'Clarithromycin', '500 mg', 'Film-coated tablet', 'Box of 20', None),
+    ('fervex-adult', 'Fervex Adult', 'Paracetamol 500 mg + Ascorbic acid 200 mg + Pheniramine 25 mg', 'Granulated oral powder', 'Box of 8 sachets', None),
+    ('flatoril-capsule', 'Flatoril', 'Clebopride 0.68 mg + Simeticone 200 mg', 'Capsule', 'Box of 45', None),
+    ('gynofast-vaginal-suppository', 'Gynofast', 'Clindamycin 100 mg + Clotrimazole 200 mg', 'Vaginal suppository', 'Pack of 3', None),
+    ('malarone-adult', 'Malarone', 'Atovaquone 250 mg + Proguanil hydrochloride 100 mg', 'Film-coated tablet', 'Unspecified pack', None),
+    ('polygynax-vaginal-capsule', 'Polygynax', 'Neomycin 35,000 IU + Polymyxin B 35,000 IU + Nystatin 100,000 IU', 'Vaginal capsule', 'Pack of 6', None),
+    ('rennie-peppermint', 'Rennie Peppermint', 'Calcium carbonate 680 mg + Magnesium carbonate 80 mg', 'Tablet', 'Pack of 24', None),
+    ('telmisartan-hydrochlorothiazide-40-12-5', 'Telmisartan + Hydrochlorothiazide', '40 mg/12.5 mg', 'Tablet', 'Box of 30', None),
+    ('verzol-oral-suspension', 'Verzol', 'Albendazole 400 mg/10 ml', 'Oral suspension', '10 ml bottle', None),
+    ('zalain-300-ovule', 'Zalain', 'Sertaconazole nitrate 300 mg', 'Ovule', 'Single ovule', None),
+    # Additional workbook medicines confirmed against Rwanda FDA product records.
+    ('augmentin-enfant-suspension', 'Augmentin Enfant', 'Amoxicillin 100 mg + Clavulanic acid 12.5 mg per ml', 'Powder for oral suspension', '30 ml or 60 ml bottle', None),
+    ('augmentin-500-62-5-tablet', 'Augmentin', 'Amoxicillin 500 mg + Clavulanic acid 62.5 mg', 'Tablet', 'Pack of 16', None),
+    ('amoxi-denk-1000-tablet', 'Amoxi-Denk 1000', 'Amoxicillin 1000 mg', 'Tablet', 'Pack of 10', None),
+    ('amoxi-denk-500-tablet', 'Amoxi-Denk 500', 'Amoxicillin 500 mg', 'Tablet', 'Pack of 20', None),
+    ('respimax-syrup', 'Respimax', 'Ambroxol 15 mg + Salbutamol 1 mg + Guaifenesin 100 mg per 5 ml', 'Syrup', '100 ml bottle', None),
+    ('ventolin-100-inhaler', 'Ventolin', 'Salbutamol 100 mcg per dose', 'Pressurized inhalation suspension', '200 actuations per inhaler', None),
+    ('aldactone-25', 'Aldactone 25', 'Spironolactone 25 mg', 'Film-coated tablet', 'Unspecified pack', None),
+    ('dulcolax-5', 'Dulcolax', 'Bisacodyl 5 mg', 'Gastro-resistant tablet', 'Unspecified pack', None),
+    ('efferalgan-vitamin-c', 'Efferalgan Vitamin C', 'Paracetamol 500 mg + Ascorbic acid 200 mg', 'Effervescent tablet', 'Unspecified pack', None),
+    ('eryfluid-4-lotion', 'Eryfluid', 'Erythromycin 4% (40 mg/ml)', 'Topical lotion', '30 ml bottle', None),
+    ('erythrogel-4', 'Erythrogel', 'Erythromycin 4% (40 mg/g)', 'Topical gel', 'Unspecified tube', None),
+    ('flagyl-500-tablet', 'Flagyl', 'Metronidazole 500 mg', 'Film-coated tablet', 'Unspecified pack', None),
+    ('hactosec-6-syrup', 'Hactosec', 'Levodropropizine 6 mg/ml', 'Syrup', '150 ml bottle', None),
+    ('lipiloc-200', 'Lipiloc', 'Fenofibrate 200 mg', 'Capsule', 'Pack of 30', None),
+    ('magne-b6-tablet', 'Magne B6', 'Magnesium lactate dihydrate 470 mg + Pyridoxine hydrochloride 5 mg', 'Coated tablet', 'Unspecified pack', None),
+    ('sekrol-adult-syrup', 'Sekrol Adults', 'Ambroxol hydrochloride 30 mg/5 ml', 'Syrup', '150 ml bottle', None),
+    ('sekrol-pediatric-syrup', 'Sekrol Pediatric', 'Ambroxol hydrochloride 15 mg/5 ml', 'Syrup', '100 ml bottle', None),
+    ('rozex-075-cream', 'Rozex', 'Metronidazole 0.75% w/w', 'Cream', 'Unspecified tube', None),
+    ('sinutab-500-30', 'Sinutab', 'Paracetamol 500 mg + Pseudoephedrine hydrochloride 30 mg', 'Tablet', 'Unspecified pack', None),
+    ('smecta-3g-sachet', 'Smecta', 'Diosmectite 3 g', 'Powder for oral suspension', 'Sachet', None),
+    ('strepsils-lemon', 'Strepsils Citron', 'Amylmetacresol 0.6 mg + 2,4-Dichlorobenzyl alcohol 1.2 mg', 'Lozenge', 'Unspecified pack', None),
+    ('strepsils-honey-lemon', 'Strepsils Citron Honey', 'Amylmetacresol 0.6 mg + 2,4-Dichlorobenzyl alcohol 1.2 mg', 'Lozenge', 'Unspecified pack', None),
+    ('vicks-vaporub', 'Vicks VapoRub', 'Camphor + Eucalyptus oil + Menthol', 'Topical ointment', 'Unspecified jar', None),
+    ('imonogas-240', 'Imonogas', 'Simeticone 240 mg', 'Soft capsule', 'Unspecified pack', None),
+    ('albendazole-400-tablet', 'Albendazole', '400 mg', 'Tablet', 'Single tablet', None),
+    ('calci-d-denk-effervescent', 'Calci-D-Denk', 'Calcium carbonate 1000 mg + Cholecalciferol 22 mcg (880 IU)', 'Effervescent tablet', 'Tube of 20 tablets', None),
+    ('pilorect-suppository', 'Pilorect', 'Hydrocortisone acetate 0.25% + Lidocaine 3% + Zinc oxide 5% + Allantoin 0.5%', 'Suppository', 'Pack of 10', None),
+    ('rhinathiol-promethazine-syrup', 'Rhinathiol Promethazine', 'Carbocisteine 100 mg + Promethazine hydrochloride 2.5 mg per 5 ml', 'Syrup', '125 ml bottle', None),
+    ('safetelm-40-h', 'SafeTelm 40 H', 'Telmisartan 40 mg + Hydrochlorothiazide 12.5 mg', 'Tablet', 'Unspecified pack', None),
+    ('juvamine-vitamin-c-500', 'Juvamine Vitamin C', 'Ascorbic acid 500 mg', 'Effervescent tablet', 'Unspecified pack', None),
+    ('nat-b-capsule', 'Nat B', 'B-complex with choline and inositol', 'Capsule', 'Unspecified pack', None),
+    ('nat-d-1000-tablet', 'Nat D', 'Cholecalciferol 1000 IU (25 mcg)', 'Coated tablet', 'Unspecified pack', None),
+    ('neuroba-300-capsule', 'Neuroba', 'Gabapentin 300 mg', 'Capsule', 'Pack of 30', None),
+    ('osteomin-tablet', 'Osteomin', 'Glucosamine sulfate 500 mg + Chondroitin sulfate 400 mg', 'Film-coated tablet', 'Box of 30', None),
 ]
 
 
@@ -77,10 +130,12 @@ def ensure_account(db, email, password, kind, name, district, phone, licence):
     if existing:
         # Known demo accounts are explicitly verified for the local demo only.
         db.execute('UPDATE orgs SET verified=1 WHERE id=?', (existing['org_id'],))
+        if kind == 'wholesaler':
+            db.execute("UPDATE orgs SET working_days='[1,2,3,4,5]' WHERE id=? AND working_days='[]'", (existing['org_id'],))
         return existing['org_id']
     org_id = db.execute(
-        'INSERT INTO orgs(kind,name,district,phone,licence,verified) VALUES(?,?,?,?,?,1)',
-        (kind, name, district, phone, licence)).lastrowid
+        'INSERT INTO orgs(kind,name,district,phone,licence,verified,working_days) VALUES(?,?,?,?,?,1,?)',
+        (kind, name, district, phone, licence, '[1,2,3,4,5]' if kind == 'wholesaler' else '[]')).lastrowid
     server.create_user(db, email, password, kind, org_id)
     return org_id
 
