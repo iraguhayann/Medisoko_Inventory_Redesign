@@ -1,8 +1,9 @@
-"""Seed Medisoko's catalogue and safe demo accounts.
+"""Seed Medisoko's catalogue and optional local demo accounts.
 
 Usage:
-  python seed.py                 # catalogue + demo accounts + sample wholesaler stock
-  python seed.py --products-only # catalogue only; preserves all existing accounts/stock
+  python seed.py                 # catalogue only; preserves existing accounts/stock
+  python seed.py --demo-data     # catalogue + demo accounts + sample wholesaler stock
+  python seed.py --clear-demo-data # remove named demo accounts and sample activity
 
 Idempotent: existing catalogue rows, accounts, and wholesaler inventory are not overwritten.
 """
@@ -140,10 +141,63 @@ def ensure_account(db, email, password, kind, name, district, phone, licence):
     return org_id
 
 
-def run(products_only=False):
+def remove_demo_data(db):
+    emails = ('pharmacy@demo.rw', 'wholesaler1@demo.rw', 'wholesaler2@demo.rw',
+              'wholesaler3@demo.rw', 'wholesaler4@demo.rw', 'admin@demo.rw')
+    users = db.execute('SELECT id,org_id,role FROM users WHERE email IN (?,?,?,?,?,?)', emails).fetchall()
+    if not users:
+        print('No named demo accounts found.')
+        return
+    user_ids = [r['id'] for r in users]
+    org_ids = [r['org_id'] for r in users]
+    pharmacy_ids = [r['org_id'] for r in users if r['role'] == 'pharmacy']
+    wholesaler_ids = [r['org_id'] for r in users if r['role'] == 'wholesaler']
+    reqs = [r[0] for r in db.execute('SELECT id FROM requests WHERE pharmacy_id IN (%s)' % ','.join('?'*len(pharmacy_ids)), pharmacy_ids)] if pharmacy_ids else []
+    req_clause = ','.join('?'*len(reqs))
+    w_clause = ','.join('?'*len(wholesaler_ids))
+    quote_where, quote_args = [], []
+    order_where, order_args = [], []
+    if reqs:
+        quote_where.append(f'request_id IN ({req_clause})'); quote_args.extend(reqs)
+        order_where.append(f'request_id IN ({req_clause})'); order_args.extend(reqs)
+    if wholesaler_ids:
+        quote_where.append(f'wholesaler_id IN ({w_clause})'); quote_args.extend(wholesaler_ids)
+        order_where.append(f'wholesaler_id IN ({w_clause})'); order_args.extend(wholesaler_ids)
+    quote_ids = [r[0] for r in db.execute('SELECT id FROM quotes WHERE ' + ' OR '.join(quote_where), quote_args)] if quote_where else []
+    order_ids = [r[0] for r in db.execute('SELECT id FROM orders WHERE ' + ' OR '.join(order_where), order_args)] if order_where else []
+    if quote_ids:
+        c = ','.join('?'*len(quote_ids)); db.execute(f'DELETE FROM quote_lines WHERE quote_id IN ({c})', quote_ids)
+        db.execute(f'DELETE FROM quotes WHERE id IN ({c})', quote_ids)
+    if order_ids:
+        c = ','.join('?'*len(order_ids)); db.execute(f'DELETE FROM order_lines WHERE order_id IN ({c})', order_ids)
+        db.execute(f'DELETE FROM orders WHERE id IN ({c})', order_ids)
+    if reqs:
+        db.execute(f'DELETE FROM history WHERE request_id IN ({req_clause})', reqs)
+        db.execute(f'DELETE FROM request_items WHERE request_id IN ({req_clause})', reqs)
+        db.execute(f'DELETE FROM request_wholesalers WHERE request_id IN ({req_clause})', reqs)
+        db.execute(f'DELETE FROM requests WHERE id IN ({req_clause})', reqs)
+    if wholesaler_ids:
+        db.execute(f'DELETE FROM request_wholesalers WHERE wholesaler_id IN ({w_clause})', wholesaler_ids)
+        db.execute(f'DELETE FROM price_lists WHERE wholesaler_id IN ({w_clause})', wholesaler_ids)
+    if org_ids:
+        c = ','.join('?'*len(org_ids))
+        db.execute(f'DELETE FROM import_rows WHERE batch_id IN (SELECT id FROM import_batches WHERE org_id IN ({c}))', org_ids)
+        db.execute(f'DELETE FROM import_events WHERE batch_id IN (SELECT id FROM import_batches WHERE org_id IN ({c}))', org_ids)
+        db.execute(f'DELETE FROM import_batches WHERE org_id IN ({c})', org_ids)
+    c = ','.join('?'*len(user_ids)); db.execute(f'DELETE FROM sessions WHERE user_id IN ({c})', user_ids)
+    db.execute(f'DELETE FROM users WHERE id IN ({c})', user_ids)
+    c = ','.join('?'*len(org_ids)); db.execute(f'DELETE FROM orgs WHERE id IN ({c})', org_ids)
+    print(f'Removed {len(users)} named demo account(s), their sample activity and demo stock. Medicine catalogue preserved.')
+
+
+def run(products_only=False, demo_data=False, clear_demo_data=False):
     db = server.connect()
     try:
         server.init_db(db)
+        if clear_demo_data:
+            remove_demo_data(db)
+            db.commit()
+            return
         added_products = 0
         for pid, name, strength, form, pack, base in CATALOG:
             units, unit_label = pack_metadata(form, pack)
@@ -156,10 +210,10 @@ def run(products_only=False):
             # Upgrade products that an earlier catalogue-only script inserted with generic defaults.
             db.execute('UPDATE products SET units_per_pack=?, unit_label=? WHERE id=?',
                        (units, unit_label, pid))
-        if products_only:
+        if products_only or not demo_data:
             db.commit()
             print(f'Catalogue products: {len(CATALOG)} ({added_products} newly inserted)')
-            print('Existing accounts and inventory were left unchanged.')
+            print('No demo accounts or sample inventory were created. Use --demo-data for a local showcase.')
             return
 
         demo_accounts = [
@@ -217,6 +271,9 @@ def run(products_only=False):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--products-only', action='store_true', help='Seed only the catalogue; do not create or verify demo accounts or stock.')
+    parser.add_argument('--products-only', action='store_true', help='Seed only the medicine catalogue.')
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument('--demo-data', action='store_true', help='Also create the sample demo accounts and wholesaler inventory for a local showcase.')
+    group.add_argument('--clear-demo-data', action='store_true', help='Remove only the named demo accounts, their sample activity and sample stock.')
     args = parser.parse_args()
-    run(products_only=args.products_only)
+    run(products_only=args.products_only, demo_data=args.demo_data, clear_demo_data=args.clear_demo_data)

@@ -2,7 +2,7 @@
 
 Medisoko connects pharmacies and licensed wholesalers. Pharmacies create requisitions, compare quotations, choose suppliers, and follow orders. Wholesalers maintain inventory, quote against requests, and process orders.
 
-The public landing page is the entry point for signed-out visitors. It explains the procurement flow and links to sign in or create a pharmacy/wholesaler account. New accounts use the existing registration API and remain unverified until an administrator approves the licence. Wholesalers can set their usual working days in their profile; pharmacies can filter suppliers by day and favourites, sort by estimated distance or comparable historical prices, and search by name or district. Price comparisons and distance are indicative: distance uses known district-centre coordinates (straight line, not a delivery route), and a price index only appears when the pharmacy has at least two comparable supplier quotes for past requests. Districts without a mapped centre are labelled unavailable. Demo wholesaler workdays are sample Monday-to-Friday schedules.
+The public landing page is the entry point for signed-out visitors. It explains the procurement flow and links to sign in or create a pharmacy/wholesaler account. Pharmacy registration asks for the pharmacy licence, operator/contact person, address, and responsible pharmacist before creating the account. New accounts remain unverified until an administrator approves the licence. Wholesalers can set their usual working days in their profile; pharmacies can filter suppliers by day and favourites, sort by estimated distance or comparable historical prices, and search by name or district. Price comparisons and distance are indicative: distance uses known district-centre coordinates (straight line, not a delivery route), and a price index only appears when the pharmacy has at least two comparable supplier quotes for past requests. Districts without a mapped centre are labelled unavailable.
 
 Landing imagery is served from `Images/`. The original user-added source files remain in place; the landing page has one wide hero image plus two supporting medicine photos, with resized JPEG derivatives to reduce transfer size. District-centre reference coordinates are adapted from the Rwanda administrative divisions dataset, licensed CC BY 4.0: https://github.com/open-admin-data/rwanda-administrative-divisions.
 
@@ -32,7 +32,7 @@ Landing imagery is served from `Images/`. The original user-added source files r
    python -m pip install -r requirements.txt
    ```
 
-4. Seed the catalogue and demo accounts:
+4. Seed the medicine catalogue:
 
    ```powershell
    python seed.py
@@ -48,17 +48,17 @@ Landing imagery is served from `Images/`. The original user-added source files r
 
 6. Open `http://127.0.0.1:8000` in Chrome or Edge. You can use both browsers at the same time; run only one server.
 
-The database is created as `medisoko.db` beside `server.py`. The seeder is safe to rerun: it inserts missing catalogue/demo data and initializes untouched legacy demo inventory rows, but it does not overwrite inventory that has already been edited in this version.
+The database is created as `medisoko.db` beside `server.py`. The default seeder adds catalogue entries only; it does not create sample pharmacy/wholesaler accounts or stock. For a local showcase, run `python seed.py --demo-data` to add optional demo accounts and sample inventory. To remove those named demo accounts and their sample activity while keeping the medicine catalogue, run `python seed.py --clear-demo-data`.
 
 ## Demo accounts
 
-All demo accounts use the password `demo1234`:
+Optional local showcase accounts use the password `demo1234`:
 
 - Pharmacy: `pharmacy@demo.rw`
 - Wholesalers: `wholesaler1@demo.rw` through `wholesaler4@demo.rw`
 - Admin API account: `admin@demo.rw`
 
-The local demo seeder verifies these named demo accounts for testing. New registrations remain unverified until an administrator verifies the licence.
+The optional local demo seeder verifies its named sample accounts for testing. New registrations remain unverified until an administrator verifies the licence.
 
 ## Wholesaler Inventory
 

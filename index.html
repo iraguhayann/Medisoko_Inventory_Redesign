@@ -546,7 +546,7 @@ function seed(){
   const now=Date.now();
   const st={
     v:1, session:null, nextNo:5,
-    pharmacy:{name:'GoodLife UTC',contact:'Gilbert Nzayituriki',email:'',phone:'',district:'Nyarugenge, Kigali',address:'Union Trade Centre (UTC), Kigali',licence:'',licenceExpiry:'',tin:'',pharmacist:'Gilbert Nzayituriki',notifyPrices:true,notifyDelivery:true,lang:'English'},
+    pharmacy:{name:'',contact:'',email:'',phone:'',district:'',address:'',licence:'',licenceExpiry:'',tin:'',pharmacist:'',notifyPrices:true,notifyDelivery:true,lang:'English'},
     wholesalers: JSON.parse(JSON.stringify(WHOLESALERS)),
     priceLists:{}, orders:[]
   };
@@ -677,7 +677,8 @@ function createAccountView(){
   const days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
   return `<main class="signup-page"><section class="signup-story"><button class="public-brand" data-a="public">${I.pill}<span>Medisoko</span></button><div><span class="eyebrow">Join the network</span><h1>Make medicine procurement feel more straightforward.</h1><p>Create a pharmacy or wholesaler account to get started.</p></div><img src="Images/signup-1200.jpg" width="1200" height="741" alt="Medicine tablets on a blue background" loading="lazy"></section><section class="signup-form"><button class="text-link" data-a="public">← Back to Medisoko</button><h2>Create account</h2><p class="muted">Your licence will need verification before trading.</p>
     <label class="field"><span class="f">I am a</span><select class="inp" id="reg-role"><option value="pharmacy">Pharmacy</option><option value="wholesaler">Wholesaler</option></select></label>
-    <label class="field"><span class="f">Business name</span><input class="inp" id="reg-name" autocomplete="organization" required></label><label class="field"><span class="f">District</span><input class="inp" id="reg-district" placeholder="e.g. Gasabo, Kigali"></label><label class="field"><span class="f">Phone</span><input class="inp" id="reg-phone" type="tel" autocomplete="tel"></label><label class="field"><span class="f">Licence number</span><input class="inp" id="reg-licence" required></label>
+    <label class="field"><span class="f">Pharmacy / wholesaler name</span><input class="inp" id="reg-name" autocomplete="organization" required></label><label class="field"><span class="f">District</span><input class="inp" id="reg-district" placeholder="e.g. Gasabo, Kigali" required></label><label class="field"><span class="f">Phone</span><input class="inp" id="reg-phone" type="tel" autocomplete="tel" required></label><label class="field"><span class="f">Licence number</span><input class="inp" id="reg-licence" required></label>
+    <div id="reg-pharmacy-fields"><label class="field"><span class="f">Operator / contact person</span><input class="inp" id="reg-contact" autocomplete="name" required></label><label class="field"><span class="f">Delivery address</span><input class="inp" id="reg-address" autocomplete="street-address" required></label><label class="field"><span class="f">Responsible pharmacist</span><input class="inp" id="reg-pharmacist" required></label><label class="field"><span class="f">Licence expiry (optional)</span><input class="inp" id="reg-licence-expiry" type="date"></label><label class="field"><span class="f">TIN (optional)</span><input class="inp" id="reg-tin" autocomplete="tax-id"></label></div>
     <div id="reg-days" class="field day-picker" hidden><span class="f">Usual working days</span><div>${days.map((d,i)=>`<label><input type="checkbox" value="${i}" class="reg-day" ${i>0&&i<6?'checked':''}> ${d.slice(0,3)}</label>`).join('')}</div></div>
     <label class="field"><span class="f">Email address</span><input class="inp" id="reg-email" type="email" autocomplete="email" required></label><label class="field"><span class="f">Password</span><input class="inp" id="reg-password" type="password" minlength="8" autocomplete="new-password" required></label><button class="btn login-submit" data-a="register">Create account</button><p class="xs muted">Already registered? <button class="text-link" data-a="auth" data-mode="login">Sign in</button></p>
   </section></main>`;
@@ -712,7 +713,8 @@ function homeView(){
   const action = os.filter(o=>['to_choose','delivered'].includes(stage(o)) || (stage(o)==='dispatched'));
   const waiting = os.filter(o=>['awaiting','placed','confirmed'].includes(stage(o)));
   const statBtn=(n,l,f,c)=>`<button class="stat click" data-a="filter" data-f="${f}"><div class="n ${c}">${n}</div><div class="l">${l}</div></button>`;
-  return `<div class="hero"><div class="wrap"><div class="hero-top"><span class="chip">Pharmacy · ${esc(P.name)}</span></div><h1>Hi, ${esc(P.contact.split(' ')[0])}</h1><p>${action.length? `You have ${plural(action.length,'order')} that need${action.length===1?'s':''} your attention.`:'Everything is up to date.'}</p></div></div>
+  const firstName=(P.contact||'').trim().split(/\s+/)[0];
+  return `<div class="hero"><div class="wrap"><div class="hero-top"><span class="chip">Pharmacy · ${esc(P.name||'Your pharmacy')}</span></div><h1>${firstName?`Hi, ${esc(firstName)}`:'Welcome'}</h1><p>${action.length? `You have ${plural(action.length,'order')} that need${action.length===1?'s':''} your attention.`:'Everything is up to date.'}</p></div></div>
   <div class="wrap lift">
     <div class="grid g4">${statBtn(cnt('awaiting'),'Awaiting prices','awaiting','amber')}${statBtn(cnt('to_choose'),'Ready to compare','to_choose','blue')}${statBtn(inProg,'In progress','progress','')}${statBtn(cnt('paid'),'Completed','done','green')}</div>
 
@@ -951,7 +953,7 @@ function profileView(){
       <section class="card profile-card"><h2>Notifications</h2>${tgl('notifyPrices','Prices received','When a wholesaler replies')}${tgl('notifyDelivery','Order updates','Confirmation, delivery and payment')}</section>
       <section class="card profile-card"><h2>Preferences</h2><div class="li"><div class="grow"><div class="b">Language</div><div class="s">Kinyarwanda and French are planned</div></div><span class="badge gray">English</span></div><button class="li" data-a="tab" data-v="wholesalers"><div class="grow"><div class="b">Default wholesalers</div><div class="s">${S.wholesalers.filter(w=>w.fav).map(w=>esc(w.name)).join(', ')||'None selected'}</div></div>${I.chev}</button></section>
     </div>
-    <div class="profile-footer"><button class="btn ghost sm" data-a="reset">Reset demo data</button><button class="btn out sm" data-a="signout">Sign out</button></div>
+    <div class="profile-footer"><button class="btn out sm" data-a="signout">Sign out</button></div>
   </div>`;
 }
 
@@ -1152,8 +1154,8 @@ function modalView(){
     h=`<h2>Share ${ordNo(o)}</h2><textarea class="inp" rows="10" readonly style="font-size:14px">${esc(txt)}</textarea>
       <div class="row wrapf" style="justify-content:flex-end;gap:10px;margin-top:14px"><a class="btn ghost" href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">Send on WhatsApp</a><button class="btn" data-a="copy">Copy text</button></div>`; }
   if(m.type==='editp'){ const P=S.pharmacy; const f=(k,l,t='text',ph='')=>`<div class="field"><label class="f" for="ep-${k}">${l}</label><input id="ep-${k}" class="inp" type="${t}" value="${esc(P[k])}" placeholder="${ph}" data-in="ep" data-k="${k}"></div>`;
-    h=`<h2>Edit pharmacy profile</h2><div style="margin-top:14px">${f('name','Pharmacy name')}${f('district','District / sector')}${f('address','Delivery address')}${f('licence','Rwanda FDA licence number')}${f('licenceExpiry','Licence expiry','date')}${f('tin','TIN')}${f('pharmacist','Responsible pharmacist')}${f('contact','Your name')}${f('email','Email','email')}${f('phone','Phone','tel','+250 7XX XXX XXX')}</div>
-      <div class="row" style="justify-content:flex-end;gap:10px"><button class="btn" data-a="close">Done</button></div>`; }
+    h=`<h2>Edit pharmacy profile</h2><div style="margin-top:14px">${f('name','Pharmacy name')}${f('contact','Operator / contact person')}${f('district','District / sector')}${f('address','Delivery address')}${f('licence','Rwanda FDA licence number')}${f('licenceExpiry','Licence expiry','date')}${f('tin','TIN')}${f('pharmacist','Responsible pharmacist')}${f('phone','Phone','tel','+250 7XX XXX XXX')}<p class="xs muted">Account email: ${esc(P.email||S.me?.email||'Not added')} · managed through sign-in</p></div>
+      <div class="row" style="justify-content:flex-end;gap:10px"><button class="btn" data-a="saveprofile">Save details</button></div>`; }
   return `<div class="ov" data-a="ovclose"><div class="modal" data-stop="1">${h}</div></div>`;
 }
 function shareText(o){
@@ -1368,7 +1370,7 @@ async function refresh(){
   S.me=me;
   if(me.role==='pharmacy'){
     const fav={...readFavourites(),...Object.fromEntries((S.wholesalers||[]).map(w=>[w.id,w.fav||readFavourites()[w.id]]))};
-    S.session={role:'pharmacy'}; S.pharmacy.name=me.org_name;S.pharmacy.district=me.district||'';S.pharmacy.phone=me.phone||'';S.pharmacy.licence=me.licence||'';S.pharmacy.email=me.email||'';
+    S.session={role:'pharmacy'}; S.pharmacy.name=me.org_name||'';S.pharmacy.contact=me.contact_name||'';S.pharmacy.district=me.district||'';S.pharmacy.address=me.address||'';S.pharmacy.phone=me.phone||'';S.pharmacy.licence=me.licence||'';S.pharmacy.licenceExpiry=me.licence_expiry||'';S.pharmacy.email=me.email||'';S.pharmacy.tin=me.tin||'';S.pharmacy.pharmacist=me.pharmacist||'';
     S.wholesalers=(await api('GET','/api/wholesalers')).map(w=>({id:String(w.id), name:w.name, district:w.district||'', phone:w.phone||'', licence:'', workingDays:w.working_days||[], fav:!!fav[String(w.id)]}));
   } else if(me.role==='wholesaler'){
     const wid=String(me.org_id); S.session={role:'wholesaler', wid};
@@ -1385,7 +1387,7 @@ loginView=function(){
       <div class="field"><label class="f" for="em">Email address</label><input id="em" class="inp" type="email" autocomplete="username" placeholder="you@pharmacy.com" value="${esc(ui.em||'')}"></div>
       <div class="field"><label class="f" for="pw">Password</label><input id="pw" class="inp" type="password" autocomplete="current-password" placeholder="Enter your password"></div>
       <button class="btn login-submit" data-a="dologin">Sign in</button>
-      <details class="demo-access"><summary>Demo account details</summary><p>Use password <b>demo1234</b>.</p><div>Pharmacy: pharmacy@demo.rw</div><div>Wholesalers: wholesaler1@demo.rw to wholesaler4@demo.rw</div></details><button class="text-link" data-a="public">← Back to Medisoko</button>
+      <button class="text-link" data-a="public">← Back to Medisoko</button>
     </main></div>`; };
 save=function(){ if(S.session&&S.session.role==='wholesaler'){ dirty=true; clearTimeout(save.t); save.t=setTimeout(pushPrices,800); } };   // price/stock edits -> server
 async function pushPrices(){ const pl=S.priceLists[S.session.wid]||{};
@@ -1401,7 +1403,8 @@ async function pushPrices(){ const pl=S.priceLists[S.session.wid]||{};
 const money_ = n=>Math.round(+n);
 const SERVER={
   async addcatalogueproduct(d){const value=id=>document.getElementById(id)?.value.trim()||'';const body={name:value('add-med-name'),strength:value('add-med-strength'),form:value('add-med-form'),pack:value('add-med-pack')};try{await api('POST',`/api/imports/${ui.importBatch.id}/rows/${d.row}/catalogue-product`,body);}catch(err){if(err.status===404&&err.message==='not found')throw new Error('This server has not loaded the catalogue-add route yet. Restart python server.py, then reload Medisoko.');if(err.status===404)throw new Error('This import row is no longer available. Reopen the Excel import and try again.');throw err;}await importReload();ui.importMatch=null;render();toast('Medicine added to the catalogue and matched to this row. No stock quantity was added.');},
-  async register(){ const value=id=>document.getElementById(id)?.value.trim()||'';const role=value('reg-role');const body={role,name:value('reg-name'),district:value('reg-district'),phone:value('reg-phone'),licence:value('reg-licence'),email:value('reg-email'),password:document.getElementById('reg-password')?.value||'',working_days:[...document.querySelectorAll('.reg-day:checked')].map(x=>+x.value)};const j=await api('POST','/api/register',body);ui.authMode='login';ui.em=body.email;render();toast(j.message||'Account created. Licence verification is required before trading.'); },
+  async register(){ const value=id=>document.getElementById(id)?.value.trim()||'';const role=value('reg-role');const body={role,name:value('reg-name'),district:value('reg-district'),phone:value('reg-phone'),licence:value('reg-licence'),licence_expiry:value('reg-licence-expiry'),contact_name:value('reg-contact'),address:value('reg-address'),pharmacist:value('reg-pharmacist'),tin:value('reg-tin'),email:value('reg-email'),password:document.getElementById('reg-password')?.value||'',working_days:[...document.querySelectorAll('.reg-day:checked')].map(x=>+x.value)};const j=await api('POST','/api/register',body);ui.authMode='login';ui.em=body.email;render();toast(j.message||'Account created. Licence verification is required before trading.'); },
+  async saveprofile(){const value=id=>document.getElementById('ep-'+id)?.value.trim()||'';const body={name:value('name'),district:value('district'),address:value('address'),licence:value('licence'),licence_expiry:value('licenceExpiry'),tin:value('tin'),pharmacist:value('pharmacist'),contact_name:value('contact'),phone:value('phone')};await api('PUT','/api/profile',body);await refresh();ui.modal=null;render();toast('Pharmacy details saved');},
   async dologin(){ const em=document.getElementById('em').value.trim(), pw=document.getElementById('pw').value; ui.em=em;
     const j=await api('POST','/api/login',{email:em,password:pw}); TOKEN=j.token; sessionStorage.setItem('ms_token',TOKEN); ui.em='';
     await refresh(); await start(S.session.role); render(); if(S.session.role==='wholesaler') startOutcomePolling(); },
@@ -1494,7 +1497,7 @@ document.addEventListener('change',e=>{
   if(t.dataset&&t.dataset.mapIndex!==undefined){const i=t.dataset.mapIndex,v=t.value;Object.keys(c.map).forEach(k=>{if(c.map[k]===v)delete c.map[k];});delete c.map[i];if(v)c.map[i]=v;c.suggested=false;render();}
   else if(t.dataset&&t.dataset.cfg){c[t.dataset.cfg]=Math.max(0,Number(t.value)||0);render();}
 });
-document.addEventListener('change',e=>{const t=e.target;if(t.id==='reg-role'){const days=document.getElementById('reg-days');if(days)days.hidden=t.value!=='wholesaler';}if(t.dataset?.whfilter){const k=t.dataset.whfilter;if(k==='sort')ui.whSort=t.value;else if(k==='radius')ui.whRadius=t.value;else if(k==='today')ui.whToday=t.checked;else if(k==='fav')ui.whFavOnly=t.checked;render();}});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='reg-role'){const pharmacy=t.value==='pharmacy',days=document.getElementById('reg-days'),box=document.getElementById('reg-pharmacy-fields');if(days)days.hidden=pharmacy;if(box)box.hidden=!pharmacy;['reg-contact','reg-address','reg-pharmacist'].forEach(id=>{const field=document.getElementById(id);if(field)field.required=pharmacy;});}if(t.dataset?.whfilter){const k=t.dataset.whfilter;if(k==='sort')ui.whSort=t.value;else if(k==='radius')ui.whRadius=t.value;else if(k==='today')ui.whToday=t.checked;else if(k==='fav')ui.whFavOnly=t.checked;render();}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='reg-password'){e.preventDefault();document.querySelector('[data-a="register"]')?.click();}});
 document.addEventListener('click', async e=>{
   const el=e.target.closest('[data-a]'); if(!el||!SERVER[el.dataset.a]) return;

@@ -26,7 +26,7 @@ function newBrowser(){            // a tiny fake browser, just enough for index.
 }
 
 (async()=>{
-  const py=spawn(PYTHON,['-c','import seed,server;seed.run();server.init_db(server.connect())'],{cwd:__dirname,env}); await new Promise(r=>py.on('close',r));
+  const py=spawn(PYTHON,['-c','import seed,server;seed.run(demo_data=True);server.init_db(server.connect())'],{cwd:__dirname,env}); await new Promise(r=>py.on('close',r));
   const srv=spawn(PYTHON,['server.py'],{cwd:__dirname,env,stdio:'ignore'}); await sleep(2500);
   try{
     const b=newBrowser();
