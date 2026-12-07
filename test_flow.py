@@ -76,7 +76,7 @@ def main():
     test_legacy_migration()
     with tempfile.TemporaryDirectory(prefix='medisoko-test-') as folder:
         server.DB_PATH = os.path.join(folder, 'test.db')
-        seed.run()
+        seed.run(demo_data=True)
         db = server.connect()
         server.init_db(db)
         db.close()

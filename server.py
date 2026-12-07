@@ -1,7 +1,8 @@
 """Medisoko backend: pharmacies request prices, wholesalers quote, pharmacies order.
 
 Zero dependencies: only Python 3.9+ (http.server + sqlite3).
-Run:  python seed.py   (once, demo data)   then   python server.py
+Run:  python seed.py   (catalogue only)   then   python server.py
+Use python seed.py --demo-data only for a local demo showcase.
 """
 import datetime
 import base64
@@ -34,7 +35,8 @@ PAY_METHODS = ("Mobile Money", "Bank transfer", "Cash", "Credit (30 days)")
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS orgs(id INTEGER PRIMARY KEY, kind TEXT NOT NULL CHECK(kind IN('pharmacy','wholesaler','admin')),
   name TEXT NOT NULL, district TEXT, phone TEXT, licence TEXT, verified INTEGER NOT NULL DEFAULT 0,
-  working_days TEXT NOT NULL DEFAULT '[]');
+  working_days TEXT NOT NULL DEFAULT '[]', contact_name TEXT NOT NULL DEFAULT '',
+  address TEXT NOT NULL DEFAULT '', tin TEXT NOT NULL DEFAULT '', pharmacist TEXT NOT NULL DEFAULT '', licence_expiry TEXT NOT NULL DEFAULT '');
 CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY, email TEXT UNIQUE NOT NULL, pw_hash TEXT NOT NULL,
   salt TEXT NOT NULL, role TEXT NOT NULL, org_id INTEGER NOT NULL REFERENCES orgs(id));
 CREATE TABLE IF NOT EXISTS sessions(token_hash TEXT PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id), expires_at INTEGER NOT NULL);
@@ -99,6 +101,9 @@ def init_db(db):
     org_cols = {r[1] for r in db.execute("PRAGMA table_info(orgs)")}
     if "working_days" not in org_cols:
         db.execute("ALTER TABLE orgs ADD COLUMN working_days TEXT NOT NULL DEFAULT '[]'")
+    for col in ("contact_name", "address", "tin", "pharmacist", "licence_expiry"):
+        if col not in org_cols:
+            db.execute(f"ALTER TABLE orgs ADD COLUMN {col} TEXT NOT NULL DEFAULT ''")
     # Give the named local demo suppliers a usable example schedule; real accounts
     # remain unset until their owners choose working days in the profile.
     db.execute("UPDATE orgs SET working_days='[1,2,3,4,5]' WHERE kind='wholesaler' AND working_days='[]' "
@@ -284,14 +289,26 @@ def register(db, _u, b, _q):
         raise ApiError(400, "email is invalid")
     if len(pw) < 8:
         raise ApiError(400, "password must be at least 8 characters")
+    name = s(b, "name")
+    district = s(b, "district")
+    phone = s(b, "phone")
+    licence = s(b, "licence")
+    contact = s(b, "contact_name", role == "pharmacy")
+    address = s(b, "address", role == "pharmacy")
+    pharmacist = s(b, "pharmacist", role == "pharmacy")
+    tin = s(b, "tin", False)
+    licence_expiry = s(b, "licence_expiry", False)
+    if not name or not licence or (role == "pharmacy" and (not contact or not address or not pharmacist)):
+        raise ApiError(400, "complete the pharmacy and operator details before creating the account")
     if db.execute("SELECT 1 FROM users WHERE email=?", (email,)).fetchone():
         raise ApiError(409, "email already registered")
     days = b.get("working_days", [])
     if not isinstance(days, list) or any(isinstance(d, bool) or not isinstance(d, int) or d < 0 or d > 6 for d in days):
         raise ApiError(400, "working_days must be a list of weekdays from 0 to 6")
     days = sorted(set(days)) if role == "wholesaler" else []
-    oid = db.execute("INSERT INTO orgs(kind,name,district,phone,licence,working_days) VALUES(?,?,?,?,?,?)",
-                     (role, s(b, "name"), s(b, "district", False), s(b, "phone", False), s(b, "licence"), json.dumps(days))).lastrowid
+    oid = db.execute("INSERT INTO orgs(kind,name,district,phone,licence,working_days,contact_name,address,tin,pharmacist,licence_expiry) "
+                     "VALUES(?,?,?,?,?,?,?,?,?,?,?)",
+                     (role, name, district, phone, licence, json.dumps(days), contact, address, tin, pharmacist, licence_expiry)).lastrowid
     create_user(db, email, pw, role, oid)
     return {"message": "Registered. An admin must verify your licence before you can trade."}
 
@@ -315,10 +332,26 @@ def logout(db, u, _b, _q):
 
 @route("GET", r"/api/me")
 def me(db, u, _b, _q):
-    org = db.execute("SELECT district,phone,licence,working_days FROM orgs WHERE id=?", (u["org_id"],)).fetchone()
+    org = db.execute("SELECT district,phone,licence,working_days,contact_name,address,tin,pharmacist,licence_expiry FROM orgs WHERE id=?", (u["org_id"],)).fetchone()
     return {**{k: u[k] for k in ("id", "email", "role", "org_id", "org_name", "verified")},
             "district": org["district"] or "", "phone": org["phone"] or "", "licence": org["licence"] or "",
+            "contact_name": org["contact_name"] or "", "address": org["address"] or "",
+            "tin": org["tin"] or "", "pharmacist": org["pharmacist"] or "", "licence_expiry": org["licence_expiry"] or "",
             "working_days": json.loads(org["working_days"] or "[]")}
+
+
+@route("PUT", r"/api/profile", ("pharmacy",))
+def update_pharmacy_profile(db, u, b, _q):
+    fields = {"name": s(b, "name"), "contact_name": s(b, "contact_name"),
+              "district": s(b, "district", False), "address": s(b, "address"),
+              "phone": s(b, "phone", False), "licence": s(b, "licence"),
+              "tin": s(b, "tin", False), "pharmacist": s(b, "pharmacist"),
+              "licence_expiry": s(b, "licence_expiry", False)}
+    if not all(fields[k] for k in ("name", "contact_name", "address", "licence", "pharmacist")):
+        raise ApiError(400, "pharmacy name, operator, address, licence and responsible pharmacist are required")
+    db.execute("UPDATE orgs SET name=?,contact_name=?,district=?,address=?,phone=?,licence=?,tin=?,pharmacist=?,licence_expiry=? WHERE id=?",
+               (*fields.values(), u["org_id"]))
+    return {"ok": True}
 
 
 @route("PUT", r"/api/profile/workdays", ("wholesaler",))
