@@ -228,6 +228,203 @@ table.cmp{border-collapse:separate;border-spacing:0;width:100%;min-width:640px}
 @media(max-width:900px){.inventory-list{grid-template-columns:1fr}}
 @media(max-width:760px){.inventory-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.inventory-card{padding:14px}.inventory-fields{gap:9px}}
 
+/* Medisoko visual refresh: calm, practical, and connected */
+:root{
+  --blue:#35685B; --blue-d:#285448; --blue-l:#E7F0EB; --bg:#F6F7F3; --card:#FFFFFF;
+  --text:#26352F; --muted:#68766F; --line:#E5EAE5;
+  --green:#39765F; --green-l:#E8F2EC; --amber:#94651F; --amber-l:#F7F0E2;
+  --red:#A94F4A; --red-l:#F8ECEA; --violet:#665A87; --violet-l:#F0EDF5;
+  --r:14px; --shadow:0 1px 3px rgba(38,53,47,.035);
+}
+html,body{background:var(--bg);line-height:1.5}
+.wrap{max-width:1120px;padding:0 28px}
+#app{padding-bottom:104px}
+.hero{background:transparent;color:var(--text);border-radius:0;padding:25px 0 20px}
+.hero .chip{background:var(--blue-l);color:var(--blue)}
+.hero h1{font-size:32px;letter-spacing:-.035em;margin:12px 0 4px}
+.hero p{color:var(--muted);opacity:1}
+.lift{margin-top:0}
+.page-h{padding:28px 0 20px;gap:16px}
+.page-h h1{font-size:29px;letter-spacing:-.03em}
+.section-l{font-size:12px;letter-spacing:.07em;margin:32px 2px 12px}
+.card,.stat,.inventory-stat,.inventory-card{box-shadow:none;border:1px solid var(--line);border-radius:var(--r)}
+.card{padding:22px;margin-bottom:18px}
+.card.tight{border-radius:var(--r)}
+.stat{padding:20px 22px}
+.grid{gap:18px}
+.inventory-list{gap:16px}
+.inventory-card{padding:20px}
+.li{padding:17px 22px;background:transparent}
+button.li:hover{background:#F8FAF7}
+.ico{border-radius:12px;background:#F0F3EF;color:#52645A}
+.av{background:var(--blue-l);color:var(--blue)}
+.btn{border-radius:10px;padding:12px 18px;font-weight:600}
+.btn.sec{background:#EAF1ED;color:var(--blue)}
+.btn.ghost{box-shadow:inset 0 0 0 1px var(--line)}
+.btn.out{box-shadow:inset 0 0 0 1px #B8CDC3}
+.iconbtn{border-radius:10px;box-shadow:none;border:1px solid var(--line)}
+.fab{border-radius:12px;box-shadow:0 6px 18px rgba(40,84,72,.18)}
+.chip,.badge{font-weight:600}
+.fchip{border-radius:10px;box-shadow:none;border:1px solid var(--line);padding:9px 15px}
+.fchip.on{background:var(--blue);border-color:var(--blue)}
+.nav{background:rgba(255,255,255,.97);border-top:1px solid var(--line);box-shadow:0 -4px 18px rgba(38,53,47,.035)}
+.nav button{padding:10px 0 12px;font-size:13px}
+.nav button.on{color:var(--blue)}
+.sumbar{background:#314D43;border-radius:14px;box-shadow:0 8px 24px rgba(38,53,47,.14)}
+.login{background:var(--bg)}
+.login .box{border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 34px rgba(38,53,47,.08)}
+.login .logo .m{border-radius:12px}
+.inp{border-radius:10px;border-color:#DCE4DE}
+.inp:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(53,104,91,.12)}
+.pill-tabs{border-radius:10px;background:#F0F3EF}
+.pill-tabs button{border-radius:8px}
+.ov{background:rgba(32,47,40,.38)}
+.modal{border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 48px rgba(32,47,40,.16)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(53,104,91,.28);outline-offset:2px}
+@media(max-width:760px){.wrap{padding:0 18px}.hero{padding:20px 0 14px}.hero h1{font-size:27px}.page-h{padding:23px 0 16px}.card{padding:18px}.li{padding:15px 17px}}
+
+/* Top navigation and account controls */
+:root{
+  --blue:#2F61C7; --blue-d:#244FA8; --blue-l:#EAF0FC; --bg:#F7F8FA; --card:#FFFFFF;
+  --text:#263348; --muted:#68758A; --line:#E5E9F0;
+  --green:#327459; --green-l:#E8F2EC; --amber:#94651F; --amber-l:#F7F0E2;
+  --red:#A94F4A; --red-l:#F8ECEA; --violet:#665A87; --violet-l:#F0EDF5;
+  --r:13px; --shadow:0 1px 3px rgba(38,51,72,.035);
+}
+#app{padding-bottom:28px}
+.app-header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
+.app-header-in{max-width:1280px;min-height:72px;padding:0 24px;margin:0 auto;display:flex;align-items:center;gap:42px}
+.brand{display:inline-flex;align-items:center;gap:10px;padding:0;background:transparent;color:var(--text);font-size:19px;font-weight:700;letter-spacing:-.025em;white-space:nowrap}
+.brand-mark{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--blue);color:#fff}
+.brand-mark svg{width:20px;height:20px}
+.nav{position:static;left:auto;right:auto;bottom:auto;z-index:auto;flex:1;min-width:0;background:transparent;border:0;box-shadow:none}
+.nav .in{max-width:none;margin:0;display:flex}
+.nav button{flex:0 0 auto;display:inline-flex;flex-direction:row;align-items:center;justify-content:center;gap:6px;min-height:72px;padding:0 2px;margin-right:28px;color:#69768A;font-size:14px;font-weight:500;white-space:nowrap}
+.nav button.on{color:var(--blue);font-weight:600;box-shadow:inset 0 -2px 0 var(--blue)}
+.nav-count{min-width:18px;height:18px;display:grid;place-items:center;padding:0 5px;border-radius:99px;background:var(--blue-l);color:var(--blue);font-size:11px;font-weight:700}
+.account-actions{display:flex;align-items:center;gap:16px}
+.notify-button,.profile-shortcut{position:relative;width:38px;height:38px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:#526177}
+.notify-button:hover{background:#F1F4F9;color:var(--blue)}
+.notify-count{position:absolute;right:-3px;top:-3px;min-width:17px;height:17px;padding:0 4px;border:2px solid #fff;border-radius:99px;background:#B8534F;color:white;font-size:10px;line-height:13px;text-align:center;font-weight:700}
+.profile-shortcut{overflow:hidden;background:#EAF0FC;color:var(--blue);font-size:12px;font-weight:700}
+.profile-shortcut img,.profile-large img{width:100%;height:100%;object-fit:cover}
+.workspace{min-height:calc(100vh - 72px)}
+.wrap{max-width:1240px;padding:0 30px}
+.hero{background:transparent;color:var(--text);border-radius:0;padding:30px 0 20px}
+.hero .chip{background:var(--blue-l);color:var(--blue)}
+.hero p{color:var(--muted);opacity:1}
+.lift{margin-top:0}
+.btn{background:var(--blue);border-radius:9px}
+.btn:hover{background:var(--blue-d)}
+.btn.sec{background:#EAF0FC;color:var(--blue)}
+.btn.out{color:var(--blue);box-shadow:inset 0 0 0 1px #C8D5EF}
+.fchip.on{background:var(--blue);border-color:var(--blue)}
+.steps .st.done .bar,.steps .st.now .bar{background:var(--blue)}
+.fab-add{position:fixed;right:max(24px,calc((100vw - 1120px)/2 + 24px));bottom:30px;z-index:20;width:54px;height:54px;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:var(--blue);color:#fff;box-shadow:0 5px 16px rgba(47,97,199,.22);transition:background .18s,transform .18s;cursor:pointer}
+.fab-add:hover,.fab-add:focus-visible{background:var(--blue-d);transform:translateY(-1px)}
+.fab-add svg{width:23px;height:23px}
+.fab-label{position:absolute;right:66px;top:50%;transform:translate(5px,-50%);padding:8px 11px;border-radius:7px;background:#263348;color:#fff;font-size:13px;font-weight:600;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s}
+.fab-add:hover .fab-label,.fab-add:focus-visible .fab-label{opacity:1;transform:translate(0,-50%)}
+.profile-hero{background:#fff}
+.profile-large{position:relative;width:76px;height:76px;flex:none;overflow:hidden;display:grid;place-items:center;border-radius:50%;background:var(--blue-l);color:var(--blue);font-size:22px;font-weight:700}
+.profile-large .photo-change{position:absolute;inset:auto 0 0;padding:4px 2px;background:rgba(38,51,72,.78);color:#fff;text-align:center;font-size:10px;font-weight:600;cursor:pointer}
+.photo-change input{display:none}
+.notification-list{margin-top:18px;max-height:60vh;overflow:auto}
+.notification-item{display:flex;align-items:flex-start;gap:12px;padding:15px 2px;border-top:1px solid var(--line)}
+.notification-item.read{opacity:.7}
+.notification-mark{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--blue-l);color:var(--blue)}
+.notification-mark.verified,.notification-mark.complete{background:var(--green-l);color:var(--green)}
+.notification-mark.pending{background:var(--amber-l);color:var(--amber)}
+.notification-title{font-weight:600;margin-bottom:2px}
+.modal{border-radius:16px}
+@media(max-width:760px){
+  .app-header-in{min-height:64px;gap:14px;padding:0 14px}
+  .brand{font-size:16px;gap:7px}.brand-mark{width:32px;height:32px}
+  .nav{overflow:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}
+  .nav button{min-height:64px;margin-right:17px;font-size:13px}
+  .account-actions{gap:5px}.notify-button,.profile-shortcut{width:34px;height:34px;flex:none}
+  .wrap{padding:0 18px}.workspace{min-height:calc(100vh - 64px)}
+}
+@media(max-width:520px){
+  .app-header-in{flex-wrap:wrap;gap:0 10px;padding-top:8px}
+  .brand{height:38px;flex:1}.account-actions{height:38px}
+  .nav{order:3;flex:0 0 100%;width:100%;margin:0 -14px;padding:0 14px}
+  .nav button{min-height:42px;margin-right:24px}
+  .nav button.on{box-shadow:inset 0 -2px 0 var(--blue)}
+  .fab-add{right:18px;bottom:20px;width:50px;height:50px}
+  .fab-label{display:none}
+}
+.brand{font-size:24px;letter-spacing:-.035em}
+.brand-mark{width:40px;height:40px;border-radius:11px}
+.workspace{background-color:#F7F9FC;background-image:radial-gradient(ellipse 340px 170px at 2% 8%,rgba(123,174,238,.075) 0 98%,transparent 100%),radial-gradient(ellipse 290px 135px at 98% 45%,rgba(123,174,238,.06) 0 98%,transparent 100%);background-repeat:no-repeat}
+.scroll-scene{position:relative;isolation:isolate;margin:34px calc(50% - 50vw) 30px;padding:24px max(calc((100vw - 1240px)/2 + 30px),18px) 26px;overflow:hidden;background-color:#EDF4FD;background-image:radial-gradient(ellipse 210px 85px at 7% 20%,rgba(125,174,235,.16) 0 98%,transparent 100%),radial-gradient(ellipse 280px 100px at 94% 76%,rgba(125,174,235,.12) 0 98%,transparent 100%)}
+.scroll-scene>*{position:relative;z-index:1}
+.scroll-scene .section-l{margin-top:0}
+.scroll-scene .card{background:rgba(255,255,255,.92)}
+.profile-page{max-width:1160px;padding-bottom:26px}
+.profile-hero{display:flex;align-items:center;gap:18px;margin-bottom:18px;padding:18px 22px}
+.profile-large{width:84px;height:84px}
+.profile-identity h2{margin:0 0 2px;font-size:23px;letter-spacing:-.025em}
+.profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
+.profile-card{margin:0;padding:18px 20px;min-width:0}
+.profile-card h2{font-size:17px;margin:0 0 10px}
+.profile-card .kv{grid-template-columns:minmax(112px,.8fr) minmax(0,1.2fr)}
+.profile-card .kv>div{padding:9px 4px}
+.profile-card .li{padding:12px 2px}
+.profile-settings{margin-top:16px}
+.profile-footer{display:flex;justify-content:flex-end;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.login{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(380px,.92fr);align-items:center;gap:clamp(34px,7vw,92px);width:min(1280px,100%);margin:0 auto;padding:38px clamp(24px,5vw,68px);background:#F6F8FC}
+.login-story{position:relative;min-height:600px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;padding:38px;border-radius:18px;background:#EAF2FE;color:#263B5B}
+.login-story:before,.login-story:after{content:"";position:absolute;pointer-events:none;border:1px solid rgba(67,123,202,.16);border-radius:64% 36% 58% 42% / 45% 55% 45% 55%}
+.login-story:before{width:440px;height:320px;right:-145px;bottom:28px;transform:rotate(-18deg);box-shadow:0 0 0 24px rgba(255,255,255,.13),0 0 0 52px rgba(255,255,255,.10)}
+.login-story:after{width:190px;height:140px;right:48px;bottom:85px;transform:rotate(20deg);background:rgba(255,255,255,.18)}
+.login-brand{position:relative;z-index:1;font-size:25px;color:#203755}
+.login-brand .m{width:42px;height:42px;background:var(--blue);border-radius:11px}
+.login-story-copy{position:relative;z-index:1;max-width:490px;margin:52px 0 0}
+.login-kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#496B9E}
+.login-story-copy h1{max-width:450px;margin:14px 0;font-size:clamp(36px,4vw,52px);line-height:1.08;letter-spacing:-.045em}
+.login-story-copy p{max-width:420px;margin:0;color:#556B88;font-size:17px;line-height:1.65}
+.login-art{position:relative;z-index:1;height:120px;margin-top:22px}
+.login-art span{position:absolute;display:block;border:1px solid rgba(63,116,192,.2);border-radius:50%}
+.login-art span:nth-child(1){width:112px;height:112px;left:8%;top:0;background:rgba(255,255,255,.22)}
+.login-art span:nth-child(2){width:74px;height:74px;left:calc(8% + 19px);top:19px;background:rgba(104,157,225,.11)}
+.login-art span:nth-child(3){width:14px;height:14px;left:calc(8% + 49px);top:49px;background:#fff}
+.login-art i{position:absolute;left:calc(8% + 160px);top:34px;color:#5A82B7;transform:rotate(-30deg)}
+.login-art i svg{width:34px;height:34px}
+.login-story-foot{position:relative;z-index:1;font-size:13px;color:#627995}
+.login-box{width:100%;max-width:470px;justify-self:center;padding:38px;background:#fff;border:1px solid #E5EAF2;border-radius:16px;box-shadow:0 12px 36px rgba(36,62,101,.07)}
+.login-form-head{margin-bottom:25px}
+.login-mark{width:42px;height:42px;display:grid;place-items:center;margin-bottom:19px;border-radius:11px;background:var(--blue-l);color:var(--blue)}
+.login-form-head h2{margin:0 0 5px;font-size:27px;letter-spacing:-.03em}
+.login-form-head p{margin:0;font-size:14px}
+.login-box .field{margin-bottom:16px}
+.login-box .inp{min-height:48px}
+.login-submit{width:100%;min-height:48px;margin-top:5px}
+.demo-access{margin-top:22px;padding-top:15px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.demo-access summary{cursor:pointer;color:#50617A;font-weight:600}
+.demo-access p{margin:12px 0 6px}
+.demo-access div{padding:3px 0}
+@media(max-width:900px){.login{gap:28px;padding:24px}.login-story{min-height:540px;padding:28px}.login-box{padding:30px}}
+@media(max-width:700px){
+  .brand{font-size:20px}.brand-mark{width:34px;height:34px}
+  .login{grid-template-columns:1fr;gap:18px;align-content:center;padding:18px}
+  .login-story{min-height:0;padding:20px 22px;border-radius:14px}
+  .login-story-copy{margin:25px 0 0}.login-story-copy h1{font-size:31px;max-width:520px;margin:8px 0}.login-story-copy p{font-size:14px;line-height:1.5}
+  .login-kicker{font-size:11px}.login-art,.login-story-foot{display:none}
+  .login-box{max-width:none;padding:24px 22px;border-radius:14px}
+  .login-form-head{margin-bottom:18px}.login-mark{display:none}.login-form-head h2{font-size:23px}
+  .profile-grid{grid-template-columns:1fr}.profile-settings{margin-top:12px}
+  .profile-hero{padding:15px;gap:14px}.profile-large{width:70px;height:70px}
+}
+
+/* Public entry and supplier discovery */
+.public-site{max-width:1440px;margin:0 auto;padding:0 34px;color:#172B4D}.public-nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}.public-brand{display:inline-flex;align-items:center;gap:9px;border:0;background:none;color:#18345B;font-size:25px;font-weight:750;text-decoration:none;letter-spacing:-.7px}.public-brand svg{width:26px;height:26px;color:#2F61C7}.public-nav nav{display:flex;gap:30px}.public-nav nav a{color:#435570;text-decoration:none;font-size:14px;font-weight:550}.public-nav>div{display:flex;align-items:center;gap:15px}.text-link{border:0;background:none;color:#2F61C7;font:inherit;font-weight:600;cursor:pointer;padding:8px}.public-hero{height:clamp(420px,48vw,600px);position:relative;isolation:isolate;overflow:hidden;border-radius:18px;background:#1c4d85}.public-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 57%;z-index:-2}.hero-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(13,36,70,.83),rgba(14,50,91,.58) 46%,rgba(18,53,91,.05))}.public-hero-copy{max-width:610px;padding:clamp(36px,7vw,86px);color:white}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:1.15px;font-weight:700;color:#d5e8ff}.public-hero h1{font-size:clamp(38px,5.2vw,64px);line-height:1.04;letter-spacing:-1.8px;margin:18px 0 16px;max-width:570px}.public-hero p{font-size:17px;line-height:1.65;color:#ecf4ff;max-width:480px;margin:0 0 24px}.public-hero .btn{background:#fff;color:#2455ad}.light-link{color:white;margin-left:10px}.public-section{display:grid;grid-template-columns:.8fr 1.2fr;gap:8vw;padding:86px 5vw;align-items:start}.public-section .eyebrow{color:#4c76bd}.public-section h2,.public-audience h2{font-size:34px;letter-spacing:-.8px;margin:10px 0}.public-section p,.public-audience p,.public-footer p{color:#63748b;line-height:1.65}.public-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.public-steps article{border-top:1px solid #d9e3ef;padding-top:16px}.public-steps article>span{color:#5c7fbd;font-size:13px;font-weight:700}.public-steps h3{font-size:17px;margin:14px 0 4px}.public-steps p{font-size:14px;margin:0}.public-audience{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:0 5vw 72px}.public-audience article{background:#f3f7fc;border-radius:16px;padding:28px 30px;border:1px solid #e8eef6}.public-audience h2{font-size:24px}.public-footer{border-top:1px solid #e7edf5;padding:28px 5vw 38px;display:flex;justify-content:space-between;align-items:center;gap:18px}.public-footer .public-brand{font-size:21px}.public-footer p{font-size:13px;margin:7px 0 0}.public-footer>div:last-child{display:flex;align-items:center;gap:16px}
+.signup-page{max-width:1160px;min-height:100vh;margin:auto;padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:7vw;align-items:center}.signup-story{min-height:670px;background:#eaf2fb;border-radius:20px;padding:34px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}.signup-story h1{font-size:clamp(36px,4.2vw,52px);line-height:1.08;letter-spacing:-1.2px;margin:14px 0}.signup-story .eyebrow{color:#4270b7}.signup-story p{color:#62748e;max-width:420px}.signup-story img{width:100%;height:250px;object-fit:cover;border-radius:14px}.signup-form{max-width:480px;width:100%;padding:18px 0}.signup-form h2{font-size:32px;margin:28px 0 4px}.signup-form .field{display:block;margin-top:14px}.signup-form .field>.f,.signup-form .field>span:first-child{display:block;margin-bottom:6px}.signup-form .inp{width:100%}.signup-form .login-submit{margin-top:18px}.day-picker>div,.workday-options{display:flex;gap:12px;flex-wrap:wrap}.day-picker label,.workday-options label{font-size:13px;color:#4c5f78}.workday-card{margin-top:16px}.workday-card .btn{margin-top:14px}.wholesaler-controls{display:grid;grid-template-columns:minmax(200px,1.4fr) minmax(170px,1fr) minmax(170px,1fr) auto auto;gap:12px;align-items:end;margin:14px 0}.wholesaler-controls>label:not(.check-filter){display:grid;gap:6px;font-size:12px;color:#586b83}.wh-search .inp{min-width:180px}.check-filter{display:flex;gap:7px;align-items:center;white-space:nowrap;font-size:13px;color:#40546e;padding-bottom:9px}.filter-note{grid-column:1/-1;margin:0}.wholesaler-row{width:100%;text-align:left;border:0;background:white}.wh-price{min-width:150px;text-align:right}
+@media(max-width:900px){.public-site{padding:0 18px}.public-nav nav{gap:15px}.public-section{grid-template-columns:1fr;gap:30px;padding:60px 4vw}.wholesaler-controls{grid-template-columns:1fr 1fr}.wh-search,.filter-note{grid-column:1/-1}.signup-page{gap:28px;padding:22px}.signup-story{min-height:600px}}
+@media(max-width:620px){.public-site{padding:0 12px}.public-nav{height:auto;min-height:68px;flex-wrap:wrap;padding:12px 0}.public-brand{font-size:21px}.public-nav nav{order:3;width:100%;justify-content:space-between;gap:8px}.public-nav nav a{font-size:12px}.public-nav>div{gap:5px}.public-nav .btn{padding:8px 10px}.public-hero{height:510px;border-radius:14px}.public-hero>img{object-position:62% center}.hero-shade{background:linear-gradient(90deg,rgba(13,36,70,.82),rgba(14,50,91,.46))}.public-hero-copy{padding:42px 24px}.public-hero h1{font-size:42px}.public-hero p{font-size:15px}.light-link{display:block;margin:10px 0}.public-steps{grid-template-columns:1fr;gap:20px}.public-audience{grid-template-columns:1fr;padding:0 4vw 44px}.public-footer{padding:24px 4vw;align-items:flex-start;flex-direction:column}.signup-page{grid-template-columns:1fr;padding:16px;gap:6px;align-content:start}.signup-story{min-height:0;padding:22px;border-radius:14px;gap:24px}.signup-story h1{font-size:32px}.signup-story img{height:140px}.signup-form{padding:20px 4px}.signup-form h2{margin-top:20px}.wholesaler-controls{grid-template-columns:1fr}.wh-search,.filter-note{grid-column:auto}.check-filter{padding:3px 0}.wh-price{display:none}.wholesaler-row{gap:10px}.wholesaler-row .s{white-space:normal}}
+.public-photo-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:0 5vw 78px}.public-photo-card{height:360px;position:relative;isolation:isolate;overflow:hidden;border-radius:18px;background:#dcecf6}.public-photo-card img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover}.pack-photo img{object-position:center 54%}.tablet-photo img{object-position:center 52%}
+@media(max-width:700px){.public-photo-grid{grid-template-columns:1fr;gap:14px;padding:0 4vw 50px}.public-photo-card{height:280px;border-radius:14px}}
+.catalogue-add{margin-top:12px;padding:14px;border-radius:12px;background:#f5f8fc;border:1px solid var(--line)}.catalogue-add>label,.catalogue-add .grid2 label{display:grid;gap:5px}.catalogue-add .grid2{margin-top:10px;gap:10px}.catalogue-add .inp{width:100%;margin-top:3px}
 </style>
 </head>
 <body>
@@ -256,6 +453,7 @@ const I = {
   user:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
   tag:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>',
   inbox:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v7a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-7z"/></svg>',
+  bell:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>',
   plus:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
   back:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
   chev:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A3A9B7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>',
@@ -374,6 +572,9 @@ function seed(){
 
 /* ===================== State ===================== */
 const KEY='medisoko-demo-v1';
+const FAV_KEY='medisoko-favorites-v1';
+function readFavourites(){try{return JSON.parse(localStorage.getItem(FAV_KEY)||'{}')||{};}catch(_){return {};}}
+function writeFavourites(value){try{localStorage.setItem(FAV_KEY,JSON.stringify(value));}catch(_){}}
 let S=null;
 try{ const raw=localStorage.getItem(KEY); if(raw){ S=JSON.parse(raw); if(!S||S.v!==1) S=null; } }catch(e){ S=null; }
 if(!S) S=seed();
@@ -415,7 +616,7 @@ function addHist(o,text){ o.history.push({at:Date.now(),text}); }
 function render(){
   const ae=document.activeElement; let fid=ae&&ae.id, ss=null, se=null;
   try{ if(fid){ ss=ae.selectionStart; se=ae.selectionEnd; } }catch(e){}
-  $('#app').innerHTML = S.session ? shell() : loginView();
+  $('#app').innerHTML = S.session ? shell() : ui.authMode==='login' ? loginView() : ui.authMode==='register' ? createAccountView() : landingView();
   $('#layer').innerHTML = (ui.modal? modalView(): '') + (ui.toast? `<div class="toast">${esc(ui.toast)}</div>`:'');
   if(fid){ const el=document.getElementById(fid); if(el){ el.focus(); try{ if(ss!=null) el.setSelectionRange(ss,se); }catch(e){} } }
 }
@@ -428,28 +629,59 @@ function goBack(){ const b=ui.back.pop(); if(b){ ui.view=b[0]; ui.id=b[1]; } els
 function shell(){
   const r=S.session.role; let body='';
   const views = r==='pharmacy'
-    ? {home:homeView, orders:ordersView, order:orderView, compare:compareView, new:newOrderView, wholesalers:wholesalersView, wholesaler:wholesalerView, profile:profileView}
+    ? {home:homeView, orders:ordersView, order:orderView, compare:compareView, new:newOrderView, import:smartImportView, wholesalers:wholesalersView, wholesaler:wholesalerView, profile:profileView}
     : {whome:wHomeView, requests:wRequestsView, request:wRequestView, prices:wPricesView, wprofile:wProfileView};
   body = (views[ui.view]||Object.values(views)[0])();
-  return `<div class="demo-strip">${esc(S.me?S.me.org_name:'')} · ${r==='pharmacy'?'Pharmacy':'Wholesaler'} — <button style="text-decoration:underline;font-weight:700;color:inherit" data-a="signout">sign out</button></div>` + body + navView();
+  const unread=unreadNotificationCount();
+  return `<header class="app-header"><div class="app-header-in"><button class="brand" data-a="tab" data-v="${r==='pharmacy'?'home':'whome'}"><span class="brand-mark">${I.pill}</span><span>Medisoko</span></button>${navView()}<div class="account-actions"><button class="notify-button" data-a="notifications" aria-label="Notifications${unread?`: ${unread} unread`:''}">${I.bell}${unread?`<span class="notify-count">${unread>9?'9+':unread}</span>`:''}</button><button class="profile-shortcut" data-a="tab" data-v="${r==='pharmacy'?'profile':'wprofile'}" aria-label="Open profile">${profileAvatar()}</button></div></div></header><div class="workspace">${body}</div>`;
 }
 function navView(){
   const r=S.session.role;
   const items = r==='pharmacy'
-    ? [['home','Home',I.home],['orders','Orders',I.orders],['wholesalers','Wholesalers',I.store],['profile','Profile',I.user]]
-    : [['whome','Home',I.home],['requests','Requests',I.inbox],['prices','Inventory',I.tag],['wprofile','Profile',I.user]];
-  const map={order:'orders',compare:'orders',new:'orders',wholesaler:'wholesalers',request:'requests'};
+    ? [['home','Home',I.home],['orders','Orders',I.orders],['wholesalers','Wholesalers',I.store]]
+    : [['whome','Home',I.home],['requests','Requests',I.inbox],['prices','Inventory',I.tag]];
+  const map={order:'orders',compare:'orders',new:'orders',import:'orders',wholesaler:'wholesalers',request:'requests',profile:'home',wprofile:'whome'};
   const cur=map[ui.view]||ui.view;
   let dot={};
   if(r==='pharmacy'){ const n=S.orders.filter(o=>stage(o)==='to_choose').length; if(n) dot.orders=n; }
   else { const rr=wReqs(S.session.wid); const wid=S.session.wid; const n=rr.filter(x=>x.state==='new'||(x.state==='missed'&&!x.o.missedSeen?.[wid])).length; if(n) dot.requests=n; }
-  return `<nav class="nav"><div class="in">${items.map(([v,l,ic])=>`<button class="${cur===v?'on':''}" data-a="tab" data-v="${v}">${ic}<span>${l}</span>${dot[v]?`<span class="dot">${dot[v]}</span>`:''}</button>`).join('')}</div></nav>`;
+  return `<nav class="nav" aria-label="Main navigation">${items.map(([v,l])=>`<button class="${cur===v?'on':''}" data-a="tab" data-v="${v}">${l}${dot[v]?`<span class="nav-count">${dot[v]}</span>`:''}</button>`).join('')}</nav>`;
+}
+function profileAvatar(){ const photo=S.me&&S.me.org_id&&sessionStorage.getItem(`ms-photo-${S.me.org_id}`); const name=S.session&&S.session.role==='wholesaler'?S.wholesalers[0]?.name:S.pharmacy.name; return photo?`<img src="${photo}" alt="">`:`<span>${initials(name||'M')}</span>`; }
+function notificationReadIds(){try{return JSON.parse(sessionStorage.getItem(`ms-notifications-seen-${S.me?.org_id}`)||'[]')}catch(_){return[]}}
+function unreadNotificationCount(){const seen=new Set(notificationReadIds());return notificationItems().filter(x=>!seen.has(x.id)).length}
+function profilePhotoControl(){return `<label class="photo-change" for="profile-photo">Change photo<input id="profile-photo" type="file" accept="image/*" hidden></label>`}
+function notificationItems(){
+  const items=[];
+  if(S.me?.verified) items.push({id:`verified-${S.me.org_id}`,title:'Your account is verified',text:'Your organisation can now send and receive requests.',time:'Account status',kind:'verified'});
+  if(S.me&&!S.me.verified) items.push({id:`pending-${S.me.org_id}`,title:'Verification in progress',text:'Your licence is awaiting review. Trading unlocks after approval.',time:'Account status',kind:'pending'});
+  if(S.session?.role==='pharmacy') S.orders.forEach(o=>{const st=stage(o);if(st==='paid')items.push({id:`completed-${o.id}`,title:`${ordNo(o)} is complete`,text:'The order has been delivered and marked as paid.',time:fdate(o.createdAt),kind:'complete'});else if(st==='delivered')items.push({id:`delivered-${o.id}`,title:`${ordNo(o)} was delivered`,text:'Your order is delivered. Mark it paid when settlement is complete.',time:fdate(o.createdAt),kind:'order'});});
+  if(S.session?.role==='wholesaler') wReqs(S.session.wid).forEach(x=>{if(x.state==='new')items.push({id:`request-${x.o.id}`,title:'New pharmacy request',text:`${ordNo(x.o)} is waiting for your prices.`,time:fdate(x.o.createdAt),kind:'order'});else if(x.state==='missed'&&!(x.o.missedSeen&&x.o.missedSeen[S.session.wid]))items.push({id:`missed-${x.o.id}`,title:'A quote deadline was missed',text:`${ordNo(x.o)} has been recorded as a missed opportunity.`,time:fdate(x.o.createdAt),kind:'pending'});});
+  return items;
 }
 function pageHead(title,sub='',right='',back=false){
   return `<div class="page-h">${back?`<button class="iconbtn" data-a="back" aria-label="Back">${I.back}</button>`:''}<div class="grow"><h1>${title}</h1>${sub?`<div class="sub">${sub}</div>`:''}</div>${right}</div>`;
 }
 
 /* ===================== Login ===================== */
+function landingView(){
+  return `<main class="public-site"><header class="public-nav"><a class="public-brand" href="#top" aria-label="Medisoko home">${I.pill}<span>Medisoko</span></a><nav aria-label="Public navigation"><a href="#how">How it works</a><a href="#pharmacies">For pharmacies</a><a href="#wholesalers-info">For wholesalers</a></nav><div><button class="text-link" data-a="auth" data-mode="login">Sign in</button><button class="btn sm" data-a="auth" data-mode="register">Create account</button></div></header>
+    <section id="top" class="public-hero"><img src="Images/hero-1600.jpg" srcset="Images/hero-800.jpg 800w, Images/hero-1600.jpg 1600w" sizes="100vw" width="1600" height="1067" alt="Medicine packaging arranged on a clean blue surface" fetchpriority="high"><div class="public-hero-copy"><span class="eyebrow">Pharmacy procurement, made clearer</span><h1>Good care starts with a well stocked pharmacy.</h1><p>Medisoko helps pharmacies request medicines from verified wholesalers, compare prices, and follow each order in one simple place.</p><button class="btn" data-a="auth" data-mode="register">Get started</button><button class="text-link light-link" data-a="auth" data-mode="login">Already have an account? Sign in</button></div><div class="hero-shade"></div></section>
+    <section id="how" class="public-section"><div><span class="eyebrow">A more connected way to buy</span><h2>Less chasing. Clearer choices.</h2><p>Send one medicine request to several verified wholesalers. Review their availability, prices and delivery estimates side by side, then keep track of what happens next.</p></div><div class="public-steps"><article><span>01</span><h3>Make a request</h3><p>Choose the products and quantities your pharmacy needs.</p></article><article><span>02</span><h3>Compare replies</h3><p>See supplier prices and availability together before deciding.</p></article><article><span>03</span><h3>Follow the order</h3><p>Keep confirmations, delivery and payment updates in one place.</p></article></div></section>
+    <section class="public-photo-grid" aria-label="Medicine and pharmacy images"><article class="public-photo-card pack-photo"><img src="Images/stock-packs-1200.jpg" width="1200" height="839" alt="Medicine blister packs arranged on a cool blue surface" loading="lazy"></article><article class="public-photo-card tablet-photo"><img src="Images/stock-tablets-1200.jpg" width="1200" height="800" alt="White tablets against a bright blue background" loading="lazy"></article></section>
+    <section class="public-audience"><article id="pharmacies"><h2>For pharmacies</h2><p>Save time collecting quotations and make purchasing decisions with a clearer view of cost and availability.</p></article><article id="wholesalers-info"><h2>For wholesalers</h2><p>Manage inventory, respond to pharmacy requests and keep order updates organised.</p></article></section>
+    <footer class="public-footer"><div><span class="public-brand">${I.pill}<span>Medisoko</span></span><p>A simpler connection between pharmacies and medicine suppliers.</p></div><div><button class="btn" data-a="auth" data-mode="register">Create your account</button><button class="text-link" data-a="auth" data-mode="login">Sign in</button></div></footer>
+  </main>`;
+}
+function createAccountView(){
+  const days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  return `<main class="signup-page"><section class="signup-story"><button class="public-brand" data-a="public">${I.pill}<span>Medisoko</span></button><div><span class="eyebrow">Join the network</span><h1>Make medicine procurement feel more straightforward.</h1><p>Create a pharmacy or wholesaler account to get started.</p></div><img src="Images/signup-1200.jpg" width="1200" height="741" alt="Medicine tablets on a blue background" loading="lazy"></section><section class="signup-form"><button class="text-link" data-a="public">← Back to Medisoko</button><h2>Create account</h2><p class="muted">Your licence will need verification before trading.</p>
+    <label class="field"><span class="f">I am a</span><select class="inp" id="reg-role"><option value="pharmacy">Pharmacy</option><option value="wholesaler">Wholesaler</option></select></label>
+    <label class="field"><span class="f">Business name</span><input class="inp" id="reg-name" autocomplete="organization" required></label><label class="field"><span class="f">District</span><input class="inp" id="reg-district" placeholder="e.g. Gasabo, Kigali"></label><label class="field"><span class="f">Phone</span><input class="inp" id="reg-phone" type="tel" autocomplete="tel"></label><label class="field"><span class="f">Licence number</span><input class="inp" id="reg-licence" required></label>
+    <div id="reg-days" class="field day-picker" hidden><span class="f">Usual working days</span><div>${days.map((d,i)=>`<label><input type="checkbox" value="${i}" class="reg-day" ${i>0&&i<6?'checked':''}> ${d.slice(0,3)}</label>`).join('')}</div></div>
+    <label class="field"><span class="f">Email address</span><input class="inp" id="reg-email" type="email" autocomplete="email" required></label><label class="field"><span class="f">Password</span><input class="inp" id="reg-password" type="password" minlength="8" autocomplete="new-password" required></label><button class="btn login-submit" data-a="register">Create account</button><p class="xs muted">Already registered? <button class="text-link" data-a="auth" data-mode="login">Sign in</button></p>
+  </section></main>`;
+}
 function loginView(){
   return `<div class="login"><div class="box">
     <div class="logo"><div class="m">${I.pill}</div>Medisoko</div>
@@ -486,7 +718,7 @@ function homeView(){
 
     ${action.length?`<div class="section-l">Needs your action <span>${action.length}</span></div><div class="card tight">${action.map(orderRow).join('')}</div>`:''}
 
-    <div class="section-l">Insights</div>
+    <section class="scroll-scene"><div class="section-l">Your month</div>
     <div class="grid g3">
       <div class="card" style="margin:0"><div class="muted small">Ordered this month</div><div style="font-size:26px;font-weight:700;margin-top:6px">${money(spent)}</div><div class="xs muted" style="margin-top:4px">${plural(month.length,'order')} placed</div></div>
       <div class="card" style="margin:0"><div class="muted small">Saved by comparing this month</div><div style="font-size:26px;font-weight:700;margin-top:6px;color:var(--green)">${money(saved)}</div><div class="xs muted" style="margin-top:4px">${money(allSaved)} in total, vs. the highest price quoted</div></div>
@@ -496,10 +728,11 @@ function homeView(){
     <div class="card" style="margin-top:16px"><h2>Most ordered products</h2><div class="muted small" style="margin-bottom:8px">Across all your requisitions</div>
       ${top.map((t,i)=>`<div class="row" style="padding:12px 0;border-bottom:1px solid var(--line)"><span class="${i===0?'chip':'badge gray'}" style="width:30px;justify-content:center;padding:4px 0">${i+1}</span><div class="grow"><div class="b">${esc(t.name)}</div><div class="xs muted">${esc(t.detail)}</div></div><div style="text-align:right"><div class="b">${t.qty} × ${esc(t.pack.toLowerCase())}</div><div class="xs muted">in ${plural(t.orders,'order')}</div></div></div>`).join('')}
     </div>
+    </section>
 
     ${waiting.length?`<div class="section-l">Waiting on wholesalers <span>${waiting.length}</span></div><div class="card tight">${waiting.map(orderRow).join('')}</div>`:''}
   </div>
-  <button class="btn fab" data-a="new">${I.plus} New order</button>`;
+  <button class="fab-add" data-a="new" aria-label="New order">${I.plus}<span class="fab-label">New order</span></button>`;
 }
 function orderRow(o){
   const s=stage(o); const q=quotedCount(o);
@@ -515,11 +748,11 @@ function ordersView(){
   const f=FILTERS.find(x=>x[0]===ui.filter)||FILTERS[0];
   const q=ui.q.trim().toLowerCase();
   const list=S.orders.filter(o=>!f[2]||f[2].includes(stage(o))).filter(o=>!q|| ordNo(o).toLowerCase().includes(q) || o.items.some(i=>i.name.toLowerCase().includes(q)) || o.wids.some(w=>wName(w).toLowerCase().includes(q)));
-  return `<div class="wrap">${pageHead('Orders',`${plural(S.orders.length,'requisition')} for ${esc(S.pharmacy.name)}`)}
+  return `<div class="wrap">${pageHead('Orders',`${plural(S.orders.length,'requisition')} for ${esc(S.pharmacy.name)}`,`<button class="btn out sm" data-a="openimport">${I.plus} Import Excel</button>`)}
     <div class="search" style="margin-bottom:14px">${I.search}<input id="oq" class="inp" placeholder="Search by order number, medicine or wholesaler" value="${esc(ui.q)}" data-in="oq"></div>
     <div class="filters" style="margin-bottom:16px">${FILTERS.filter(([k])=>k==='all'||counts[k]||k===ui.filter).map(([k,l])=>`<button class="fchip ${ui.filter===k?'on':''}" data-a="filter" data-f="${k}">${l}<span class="cnt">${counts[k]}</span></button>`).join('')}</div>
     <div class="card tight">${list.length? list.map(orderRow).join('') : `<div class="empty">No orders here.</div>`}</div>
-  </div><button class="btn fab" data-a="new">${I.plus} New order</button>`;
+  </div><button class="fab-add" data-a="new" aria-label="New order">${I.plus}<span class="fab-label">New order</span></button>`;
 }
 
 /* ===================== Pharmacy: Order detail ===================== */
@@ -679,9 +912,18 @@ function wStats(wid){
   const sales = won.reduce((t,o)=>t+poTotal(o,wid),0);
   return {received:rec.length, quotes:quoted.length, decided, won:won.length, losses, missed:missed.length, winRate: decided? won.length/decided:0, cheapRate: lines? cheap/lines:0, coverage: asked? avail/asked:0, avgResp, lines, sales};
 }
+const DISTRICT_CENTRES={nyarugenge:[-1.971,30.032],gasabo:[-1.884,30.133],kicukiro:[-2.016,30.143],musanze:[-1.492,29.608]};
+function districtCentre(value){const key=String(value||'').split(',')[0].trim().toLowerCase();return DISTRICT_CENTRES[key]||null;}
+function wholesalerDistance(w){const a=districtCentre(S.me?.district),b=districtCentre(w.district);if(!a||!b)return null;const rad=x=>x*Math.PI/180,dl=rad(b[0]-a[0]),dn=rad(b[1]-a[1]),h=Math.sin(dl/2)**2+Math.cos(rad(a[0]))*Math.cos(rad(b[0]))*Math.sin(dn/2)**2;return Math.round(6371*2*Math.atan2(Math.sqrt(h),Math.sqrt(1-h)));}
+function comparablePriceIndex(wid){let sum=0,n=0;S.orders.forEach(o=>o.items.forEach(it=>{const candidates=Object.values(o.quotes).map(q=>q.lines[it.key]).filter(x=>x&&x.avail&&Number(x.price)>0);if(candidates.length<2)return;const mine=o.quotes[wid]?.lines[it.key];if(!mine?.avail||!Number(mine.price))return;const avg=candidates.reduce((t,x)=>t+Number(x.price),0)/candidates.length;sum+=Number(mine.price)/avg;n++;}));return n?sum/n:null;}
+function wholesalerOpenToday(w){return Array.isArray(w.workingDays)&&w.workingDays.includes(new Date().getDay());}
 function wholesalersView(){
-  return `<div class="wrap">${pageHead('Wholesalers','★ Favourites are selected automatically for new orders')}
-    <div class="card tight">${S.wholesalers.map(w=>{const st=wStats(w.id); return `<button class="li" data-a="openw" data-w="${w.id}"><div class="av">${initials(w.name)}</div><div class="grow"><div class="t">${esc(w.name)} ${w.fav?'<span style="color:#F2A100">★</span>':''}</div><div class="s">${st.quotes? `${plural(st.quotes,'quote')} · chosen ${st.won} of ${st.decided} times · lowest price on ${Math.round(st.cheapRate*100)}% of items` : 'No quotes yet'}</div></div>${I.chev}</button>`;}).join('')}</div>
+  const today=new Date().getDay(), q=(ui.whQ||'').trim().toLowerCase(), sort=ui.whSort||'recommended', radius=ui.whRadius||'all';
+  let list=S.wholesalers.map(w=>({...w,distance:wholesalerDistance(w),priceIndex:comparablePriceIndex(w.id)})).filter(w=>(!q||`${w.name} ${w.district}`.toLowerCase().includes(q))&&(!ui.whFavOnly||w.fav)&&(!ui.whToday||wholesalerOpenToday(w))&&(radius==='all'||(w.distance!=null&&w.distance<=+radius)));
+  list.sort((a,b)=>sort==='distance'?(a.distance??1e9)-(b.distance??1e9):sort==='price'?(a.priceIndex??1e9)-(b.priceIndex??1e9):Number(b.fav)-Number(a.fav)||((a.distance??1e9)-(b.distance??1e9)));
+  return `<div class="wrap">${pageHead('Wholesalers','Find a supplier by location, availability or your preferences')}
+    <div class="card wholesaler-controls"><label class="wh-search"><span>Search</span><input class="inp" type="search" data-in="whq" placeholder="Name or district" value="${esc(ui.whQ||'')}"></label><label><span>Order by</span><select class="inp" data-whfilter="sort"><option value="recommended" ${sort==='recommended'?'selected':''}>Recommended</option><option value="distance" ${sort==='distance'?'selected':''}>Nearest first</option><option value="price" ${sort==='price'?'selected':''}>Lower comparable prices</option></select></label><label><span>Estimated distance</span><select class="inp" data-whfilter="radius"><option value="all" ${radius==='all'?'selected':''}>Any distance</option><option value="10" ${radius==='10'?'selected':''}>Within 10 km</option><option value="25" ${radius==='25'?'selected':''}>Within 25 km</option><option value="100" ${radius==='100'?'selected':''}>Within 100 km</option></select></label><label class="check-filter"><input type="checkbox" data-whfilter="today" ${ui.whToday?'checked':''}> Works today (${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][today]})</label><label class="check-filter"><input type="checkbox" data-whfilter="fav" ${ui.whFavOnly?'checked':''}> ★ Favourites</label><p class="xs muted filter-note">Distance is an approximate straight-line estimate between district centres. Price ranking uses comparable past quotes; it appears when enough quote data exists.</p></div>
+    <div class="card tight">${list.length?list.map(w=>{const st=wStats(w.id), days=(w.workingDays||[]).map(d=>['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d]).join(', ');return `<button class="li wholesaler-row" data-a="openw" data-w="${w.id}"><div class="av">${initials(w.name)}</div><div class="grow"><div class="t">${esc(w.name)} ${w.fav?'<span style="color:#F2A100">★</span>':''}</div><div class="s">${esc(w.district||'Location not listed')} · ${w.distance==null?'Distance unavailable':`about ${w.distance} km away`}</div><div class="s">${days?`Usually works ${esc(days)}`:'Working days not listed'}${st.quotes?` · ${st.quotes} ${plural(st.quotes,'quote')} · lowest on ${Math.round(st.cheapRate*100)}% of items`:''}</div></div><div class="wh-price">${w.priceIndex==null?'<span class="xs muted">No comparable price history</span>':`<span class="badge ${w.priceIndex<=1?'green':'gray'}">${Math.round(w.priceIndex*100)}% of average</span>`}</div>${I.chev}</button>`;}).join(''):'<div class="empty">No wholesalers match these filters. Try changing the distance or availability.</div>'}</div>
   </div>`;
 }
 function wholesalerView(){
@@ -699,23 +941,17 @@ function wholesalerView(){
 function profileView(){
   const P=S.pharmacy; const v=x=>x?esc(x):'<span class="muted">Not added</span>';
   const tgl=(k,l,s)=>`<button class="li" data-a="ptoggle" data-k="${k}"><div class="grow"><div class="b">${l}</div><div class="s">${s}</div></div><span class="toggle ${P[k]?'on':''}"></span></button>`;
-  return `<div class="wrap">${pageHead('Profile','', `<button class="btn ghost sm" data-a="editp">Edit</button>`)}
-    <div class="card"><div class="row"><div class="av lg">${initials(P.name)}</div><div class="grow"><h2 style="font-size:22px">${esc(P.name)}</h2><div class="muted">${esc(P.address)}</div><div style="margin-top:8px"><span class="chip">Pharmacy</span></div></div></div></div>
-    <div class="two"><div>
-      <div class="section-l">Pharmacy</div>
-      <div class="card tight"><div class="kv"><div>Location</div><div>${v(P.district)}</div><div>Delivery address</div><div>${v(P.address)}</div><div>Rwanda FDA licence</div><div>${v(P.licence)}${P.licenceExpiry?` · expires ${esc(P.licenceExpiry)}`:''}</div><div>TIN (for EBM invoices)</div><div>${v(P.tin)}</div><div>Responsible pharmacist</div><div>${v(P.pharmacist)}</div></div></div>
-      <div class="section-l">Your account</div>
-      <div class="card tight"><div class="kv"><div>Name</div><div>${v(P.contact)}</div><div>Email</div><div>${v(P.email)}</div><div>Phone</div><div>${v(P.phone)}</div><div>Role</div><div>Owner</div></div></div>
-    </div><div>
-      <div class="section-l">Notifications</div>
-      <div class="card tight">${tgl('notifyPrices','Prices received','When a wholesaler replies to your request')}${tgl('notifyDelivery','Order updates','Confirmed, on the way, delivered')}</div>
-      <div class="section-l">Preferences</div>
-      <div class="card tight"><div class="li"><div class="grow"><div class="b">Language</div><div class="s">Kinyarwanda and French are planned</div></div><span class="badge gray">English</span></div>
-      <button class="li" data-a="tab" data-v="wholesalers"><div class="grow"><div class="b">Default wholesalers</div><div class="s">${S.wholesalers.filter(w=>w.fav).map(w=>esc(w.name)).join(', ')||'None'}</div></div>${I.chev}</button></div>
-      <div class="section-l">Demo</div>
-      <div class="card tight"><button class="li" data-a="reset"><div class="grow"><div class="b">Reset demo data</div><div class="s">Restore the sample orders and prices</div></div></button></div>
-      <button class="btn out block" style="padding:15px" data-a="signout">Sign out</button>
-    </div></div>
+  return `<div class="wrap profile-page">${pageHead('Profile','Manage your pharmacy and account details', `<button class="btn ghost sm" data-a="editp">Edit details</button>`)}
+    <div class="card profile-hero"><div class="profile-large">${profileAvatar()}${profilePhotoControl()}</div><div class="profile-identity"><h2>${esc(P.name)}</h2><div class="muted">${esc(P.address||P.district)}</div><div class="row wrapf" style="margin-top:9px"><span class="chip">Pharmacy</span><span class="badge ${S.me?.verified?'green':'amber'}">${S.me?.verified?'Verified':'Verification pending'}</span></div></div></div>
+    <div class="profile-grid">
+      <section class="card profile-card"><h2>Pharmacy details</h2><div class="kv"><div>Location</div><div>${v(P.district)}</div><div>Delivery address</div><div>${v(P.address)}</div><div>Rwanda FDA licence</div><div>${v(P.licence)}${P.licenceExpiry?` · expires ${esc(P.licenceExpiry)}`:''}</div><div>TIN</div><div>${v(P.tin)}</div><div>Responsible pharmacist</div><div>${v(P.pharmacist)}</div></div></section>
+      <section class="card profile-card"><h2>Account details</h2><div class="kv"><div>Contact name</div><div>${v(P.contact)}</div><div>Email</div><div>${v(P.email||S.me?.email)}</div><div>Phone</div><div>${v(P.phone)}</div><div>Role</div><div>Owner</div></div></section>
+    </div>
+    <div class="profile-grid profile-settings">
+      <section class="card profile-card"><h2>Notifications</h2>${tgl('notifyPrices','Prices received','When a wholesaler replies')}${tgl('notifyDelivery','Order updates','Confirmation, delivery and payment')}</section>
+      <section class="card profile-card"><h2>Preferences</h2><div class="li"><div class="grow"><div class="b">Language</div><div class="s">Kinyarwanda and French are planned</div></div><span class="badge gray">English</span></div><button class="li" data-a="tab" data-v="wholesalers"><div class="grow"><div class="b">Default wholesalers</div><div class="s">${S.wholesalers.filter(w=>w.fav).map(w=>esc(w.name)).join(', ')||'None selected'}</div></div>${I.chev}</button></section>
+    </div>
+    <div class="profile-footer"><button class="btn ghost sm" data-a="reset">Reset demo data</button><button class="btn out sm" data-a="signout">Sign out</button></div>
   </div>`;
 }
 
@@ -887,15 +1123,22 @@ function wPricesView(){
 }
 function wProfileView(){
   const w=W(S.session.wid); const st=wStats(w.id);
-  return `<div class="wrap">${pageHead('Profile')}
-    <div class="card"><div class="row"><div class="av lg">${initials(w.name)}</div><div><h2 style="font-size:22px">${esc(w.name)}</h2><div class="muted">${esc(w.district)}</div><div style="margin-top:8px"><span class="chip">Wholesaler</span> <span class="badge green">Licence verified</span></div></div></div></div>
-    <div class="card tight"><div class="kv"><div>Phone</div><div>${esc(w.phone)}</div><div>Licence</div><div>${esc(w.licence)}</div><div>Requests received</div><div>${st.received}</div><div>Won / lost</div><div>${st.won} / ${st.losses}</div><div>Win rate</div><div>${st.decided?Math.round(st.winRate*100)+'%':'—'}</div><div>Missed deadlines</div><div>${st.missed}</div><div>Sales through Medisoko</div><div>${money(st.sales)}</div></div></div>
-    <button class="btn out block" style="padding:15px" data-a="signout">Sign out</button></div>`;
+  return `<div class="wrap profile-page">${pageHead('Profile','Manage your wholesaler account')}
+    <div class="card profile-hero"><div class="profile-large">${profileAvatar()}${profilePhotoControl()}</div><div class="profile-identity"><h2>${esc(w.name)}</h2><div class="muted">${esc(w.district)}</div><div class="row wrapf" style="margin-top:9px"><span class="chip">Wholesaler</span><span class="badge green">Licence verified</span></div></div></div>
+    <div class="profile-grid"><section class="card profile-card"><h2>Business details</h2><div class="kv"><div>Email</div><div>${esc(S.me?.email)||'<span class="muted">Not added</span>'}</div><div>Phone</div><div>${esc(w.phone)||'<span class="muted">Not added</span>'}</div><div>Location</div><div>${esc(w.district)||'<span class="muted">Not added</span>'}</div><div>Licence</div><div>${esc(w.licence)||'<span class="muted">On file</span>'}</div><div>Status</div><div><span class="badge green">Verified</span></div></div></section>
+      <section class="card profile-card"><h2>Medisoko activity</h2><div class="kv"><div>Requests received</div><div>${st.received}</div><div>Won / lost</div><div>${st.won} / ${st.losses}</div><div>Win rate</div><div>${st.decided?Math.round(st.winRate*100)+'%':'—'}</div><div>Missed deadlines</div><div>${st.missed}</div><div>Sales through Medisoko</div><div>${money(st.sales)}</div></div></section></div>
+    <section class="card profile-card workday-card"><h2>Usual working days</h2><p class="muted small">Pharmacies can use this to find wholesalers who usually work on a chosen day.</p><div class="workday-options">${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'].map((d,i)=>`<label><input class="workday-choice" type="checkbox" value="${i}" ${(S.me?.working_days||[]).includes(i)?'checked':''}> ${d}</label>`).join('')}</div><button class="btn sm" data-a="saveworkdays">Save working days</button></section>
+    <div class="profile-footer"><button class="btn out sm" data-a="signout">Sign out</button></div></div>`;
 }
 
 /* ===================== Modals ===================== */
 function modalView(){
   const m=ui.modal; let h='';
+  if(m.type==='notifications'){
+    const seen=new Set(notificationReadIds()), items=notificationItems();
+    h=`<div class="row between"><div><h2 style="margin:0">Notifications</h2><div class="muted small">Account and order updates</div></div><button class="iconbtn" data-a="close" aria-label="Close">${I.x}</button></div>
+      <div class="notification-list">${items.length?items.map(n=>`<div class="notification-item ${seen.has(n.id)?'read':''}"><span class="notification-mark ${n.kind}">${n.kind==='verified'?I.check:I.bell}</span><div class="grow"><div class="notification-title">${esc(n.title)}</div><div class="small muted">${esc(n.text)}</div><div class="xs muted" style="margin-top:4px">${esc(n.time)}</div></div></div>`).join(''):'<div class="empty">You’re all caught up.</div>'}</div>`;
+  }
   if(m.type==='place'){ const o=O(m.id); const sel=ui.cmpSel; const ws=[...new Set(Object.values(sel))];
     h=`<h2>Place this order?</h2><p class="muted">Purchase orders will be sent to ${plural(ws.length,'wholesaler')}. Wholesalers that weren't chosen will be told.</p>
       ${ws.map(w=>{const n=Object.values(sel).filter(x=>x===w).length; let t=0; Object.entries(sel).forEach(([k,x])=>{if(x===w){t+=o.quotes[w].lines[k].price*o.items.find(i=>i.key===k).qty;}}); return `<div class="row" style="padding:10px 0;border-bottom:1px solid var(--line)"><div class="av">${initials(wName(w))}</div><div class="grow"><div class="b">${esc(wName(w))}</div><div class="xs muted">${plural(n,'item')}</div></div><div class="b">${money(t)}</div></div>`;}).join('')}
@@ -928,9 +1171,12 @@ document.addEventListener('click',e=>{
   const o = d.id? O(d.id): null;
   switch(a){
     case 'login': S.session = d.role==='pharmacy'? {role:'pharmacy'} : {role:'wholesaler',wid:d.w}; ui={...ui,view:d.role==='pharmacy'?'home':'whome',id:null,back:[],qd:null,wtab:'new'}; save(); render(); scrollTo(0,0); break;
+    case 'auth': ui.authMode=d.mode==='register'?'register':'login'; render(); scrollTo(0,0); break;
+    case 'public': ui.authMode='landing'; render(); scrollTo(0,0); break;
     case 'switch': case 'signout': S.session=null; ui.modal=null; save(); render(); scrollTo(0,0); break;
     case 'reset': try{localStorage.removeItem(KEY);}catch(_){} S=seed(); window.S=S; ui={view:'home',id:null,filter:'all',q:'',modal:null,draft:null,cmpSel:null,qd:null,wtab:'new',priceQ:'',back:[]}; save(); render(); toast('Demo data restored'); break;
     case 'tab': tab(d.v); break;
+    case 'notifications': { const ids=notificationItems().map(n=>n.id); try{sessionStorage.setItem(`ms-notifications-seen-${S.me?.org_id}`,JSON.stringify(ids));}catch(_){} ui.modal={type:'notifications'}; render(); break; }
     case 'back': goBack(); break;
     case 'filter': ui.filter=d.f; if(ui.view!=='orders'){ tab('orders'); } else render(); break;
     case 'open': go('order',d.id); break;
@@ -967,7 +1213,10 @@ document.addEventListener('click',e=>{
     case 'send': { const dr=ui.draft; const no=S.nextNo++; const no_={id:'o'+no+'-'+Date.now().toString(36),no,createdAt:Date.now(),neededBy:dr.neededBy,note:dr.note.trim(),items:dr.items.map(i=>({...i,qty:Math.max(1,+i.qty||1)})),wids:[...dr.wids],quotes:{},declined:{},selection:null,po:{},cancelled:false,savings:0,history:[]}; addHist(no_,`Request sent to ${plural(dr.wids.length,'wholesaler')}`); S.orders.unshift(no_); save(); ui.draft=null; ui.back=[['orders',null]]; ui.view='order'; ui.id=no_.id; render(); scrollTo(0,0); toast('Request sent'); break; }
     // wholesalers
     case 'openw': go('wholesaler',d.w); break;
-    case 'fav': { const w=W(d.w); w.fav=!w.fav; save(); render(); break; }
+    case 'fav': { const w=W(d.w); w.fav=!w.fav;const f=readFavourites();if(w.fav)f[w.id]=true;else delete f[w.id];writeFavourites(f);save(); render(); break; }
+    case 'startaddmedicine': if(ui.importMatch&&String(ui.importMatch.row)===String(d.row)){ui.importMatch.adding=true;render();} break;
+    case 'canceladdmedicine': if(ui.importMatch){ui.importMatch.adding=false;render();} break;
+    case 'saveworkdays': { toast('Saving schedule…'); break; }
     // profile
     case 'editp': ui.modal={type:'editp'}; render(); break;
     case 'ptoggle': S.pharmacy[d.k]=!S.pharmacy[d.k]; save(); render(); break;
@@ -1003,6 +1252,7 @@ document.addEventListener('input',e=>{
     case 'qvu': ui.qd.validUntil=v; break;
     case 'qnt': ui.qd.note=v; break;
     case 'pq': ui.priceQ=v; render(); break;
+    case 'whq': ui.whQ=v; render(); break;
     case 'pp': { const pl=S.priceLists[S.session.wid]; pl[el.dataset.k]=pl[el.dataset.k]||{price:'',inStock:false,packsOnHand:0,looseUnits:0,allowLooseSales:false,unitPrice:'',reorderLevel:0}; pl[el.dataset.k].price= v===''? '' : Math.max(0,+v||0); save(); break; }
     case 'inventory': { const pl=S.priceLists[S.session.wid]; const key=el.dataset.k; pl[key]=pl[key]||{price:'',inStock:false,packsOnHand:0,looseUnits:0,allowLooseSales:false,unitPrice:'',reorderLevel:0}; const map={packsOnHand:'packsOnHand',looseUnits:'looseUnits',price:'price',unitPrice:'unitPrice',reorderLevel:'reorderLevel'}; const field=map[el.dataset.field]; if(field){ pl[key][field]=v===''?'':Math.max(0,Math.floor(+v||0)); if(field==='packsOnHand'&&+v===0) pl[key].packsOnHand=0; save(); } break; }
   }
@@ -1014,6 +1264,67 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&ui.modal){ ui.moda
 render();
 </script>
 <script>
+/* ===================== MEDISOKO Smart Import ===================== */
+function importColumnName(n){let out='';for(n++;n;n=Math.floor((n-1)/26))out=String.fromCharCode(65+(n-1)%26)+out;return out;}
+const IMPORT_FIELDS_UI=[['medicine','Medicine name'],['strength','Strength'],['form','Dosage form'],['pack','Pack size'],['quantity','Quantity'],['unit','Unit'],['brand','Brand'],['price','Price'],['notes','Notes'],['batch','Batch / lot'],['expiry','Expiry date'],['manufacturer','Manufacturer']];
+const IMPORT_EDIT_FIELDS=[['medicine','Medicine name'],['strength','Strength'],['form','Dosage form'],['pack','Pack size'],['quantity','Quantity'],['unit','Unit'],['brand','Brand'],['notes','Notes']];
+const MATCH_LABEL={exact_name_identity:'matched by exact name',name_strength_tokens:'matched by name + strength',manual:'chosen by you',manual_override:'chosen by you (override)'};
+const prodLine=p=>[p.strength,p.form,p.pack].filter(x=>x&&x!=='—').join(' · ');
+// The working choices (sheet range + column meanings) live here, so scrolling the preview or re-rendering never loses them.
+function importCfg(b){
+  const key=b.id+'|'+b.sheet_name; if(ui.importCfg&&ui.importCfg.key===key)return ui.importCfg;
+  const rows=(b.worksheets.find(x=>x.name===b.sheet_name)||{}).rows||1, sg=b.suggestion; let c;
+  if(b.configured&&!ui.importSwitched)c={header:Number(b.header_row)||0,start:b.data_start_row||1,end:b.data_end_row||rows,map:{...b.column_map},suggested:false};
+  else if(sg)c={header:sg.header_row,start:sg.data_start_row,end:sg.data_end_row,map:{...sg.column_map},suggested:true};
+  else c={header:0,start:1,end:rows,map:{},suggested:false};
+  ui.importSwitched=false; return ui.importCfg={key,...c};
+}
+function importRowView(b,r){
+  const editing=String(ui.importEditingRow)===String(r.id), mt=ui.importMatch&&String(ui.importMatch.row)===String(r.id);
+  const cls=r.state==='matched'?'green':r.state==='invalid'?'red':r.state==='excluded'?'gray':'amber';
+  const label={matched:'matched',unmatched:'needs a match',invalid:'needs a fix',excluded:'excluded',imported:'imported'}[r.state]||r.state;
+  let body;
+  if(editing)body=`<div class="grid2">${IMPORT_EDIT_FIELDS.map(([k,l])=>`<label class="small">${l}<input class="inp" data-edit-field="${k}" value="${esc(r.data[k]||'')}" style="width:100%"></label>`).join('')}</div><div class="row" style="margin-top:8px"><button class="btn sm" data-a="saveimportrow" data-row="${r.id}">Save changes</button><button class="btn ghost sm" data-a="cancelimportedit">Cancel</button></div>`;
+  else body=`<div class="row" style="gap:8px;flex-wrap:wrap"><strong>${esc(r.data.medicine||'Unnamed medicine')}</strong><span class="badge ${cls}">${label}</span><span class="xs muted">Sheet row ${r.row_number}</span></div>
+   <div class="s">${esc([r.data.strength,r.data.form,r.data.pack].filter(Boolean).join(' · '))} · Qty: ${esc(r.data.quantity||'—')} ${esc(r.data.unit||'')}</div>
+   ${r.match?`<div class="s" style="color:var(--green)">→ <strong>${esc(r.match.name)}</strong> ${esc(prodLine(r.match))} <span class="xs muted">(${esc(MATCH_LABEL[r.match_method]||r.match_method)})</span></div>`:''}
+   ${(r.errors||[]).map(x=>`<div class="xs" style="color:var(--red)">${esc(x)}</div>`).join('')}${(r.warnings||[]).map(x=>`<div class="xs" style="color:var(--amber,#b26a00)">${esc(x)}</div>`).join('')}
+   ${r.state==='unmatched'&&!mt&&(r.suggestions||[]).length?`<div class="xs muted" style="margin-top:6px">Did you mean:</div><div class="row" style="gap:6px;flex-wrap:wrap;margin-top:4px">${r.suggestions.map(p=>`<button class="btn ghost sm" data-a="pickmatch" data-row="${r.id}" data-pid="${esc(p.id)}">${esc(p.name)} ${esc(prodLine(p))}</button>`).join('')}</div>`:''}
+   ${mt?`<div class="card" style="margin-top:8px"><div class="row" style="gap:8px"><input id="match-q" class="inp grow" placeholder="Search the catalogue: name, strength, form" value="${esc(ui.importMatch.q)}"><button class="btn ghost sm" data-a="closematch">Close</button></div>${ui.importMatch.adding?`<div class="catalogue-add"><p class="muted small">Add medicine details to the catalogue. This does not add the spreadsheet quantity to stock.</p><label class="small">Medicine name<input id="add-med-name" class="inp" value="${esc(r.data.medicine||'')}" maxlength="120"></label><div class="grid2"><label class="small">Strength<input id="add-med-strength" class="inp" value="${esc(r.data.strength||'')}" placeholder="Leave blank if not stated" maxlength="120"></label><label class="small">Dosage form<input id="add-med-form" class="inp" value="${esc(r.data.form||'')}" placeholder="Tablet, capsule, syrup…" maxlength="80"></label><label class="small">Pack description<input id="add-med-pack" class="inp" value="${esc(r.data.pack||'')}" placeholder="Leave blank if not stated" maxlength="80"></label></div><div class="row" style="margin-top:9px"><button class="btn sm" data-a="addcatalogueproduct" data-row="${r.id}">Add medicine</button><button class="btn ghost sm" data-a="canceladdmedicine">Back to search</button></div></div>`:`${ui.importMatch.results.length?ui.importMatch.results.map(p=>`<div class="li"><div class="grow"><strong>${esc(p.name)}</strong><div class="s">${esc(prodLine(p))}</div></div><button class="btn sm" data-a="pickmatch" data-row="${r.id}" data-pid="${esc(p.id)}">Use this</button></div>`).join(''):`<div class="muted small" style="margin-top:10px">No exact catalogue match yet.</div>`}<div class="row between" style="margin-top:10px;gap:10px;flex-wrap:wrap"><span class="muted small">If none of these is the right medicine, add it as a new catalogue item.</span><button class="btn sm" data-a="startaddmedicine" data-row="${r.id}">Add new medicine</button></div>`}</div>`:''}`;
+  const btns=editing?'':`<button class="btn ghost sm" data-a="editimportrow" data-row="${r.id}">Edit</button>${r.state==='unmatched'||r.state==='matched'?`<button class="btn ghost sm" data-a="matchimportrow" data-row="${r.id}">${r.state==='matched'?'Change match':'Match'}</button>`:''}${r.state==='excluded'?`<button class="btn ghost sm" data-a="includeimportrow" data-row="${r.id}">Restore</button>`:`<button class="btn ghost sm" data-a="excludeimportrow" data-row="${r.id}">Exclude</button>`}`;
+  return `<div class="li" style="align-items:flex-start;gap:10px"><div class="grow">${body}</div><div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end">${btns}</div></div>`;
+}
+function smartImportView(){
+ const b=ui.importBatch;
+ if(!b)return `<div class="wrap">${pageHead('Smart Import','Bring an existing spreadsheet into MEDISOKO','',true)}<div class="card" style="margin-top:16px"><h2>Start with the spreadsheet you already use.</h2><p class="muted">MEDISOKO reads every worksheet and cell first, then suggests where your table is. You can always change the worksheet, the heading row and what each column means.</p><label for="smartfile" style="display:block;border:1.5px dashed var(--line);border-radius:14px;padding:34px 18px;text-align:center;cursor:pointer;margin-top:18px"><div style="font-size:28px">⇧</div><strong>Choose an Excel or CSV file</strong><div class="muted small">Excel workbook (.xlsx) up to 25 MB · CSV up to 15 MB</div><input id="smartfile" type="file" accept=".xlsx,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" style="display:none"></label><div class="xs muted" style="margin-top:14px">No fixed template. Headings do not have to be in row 1 or data in column A. Nothing is added to an order until you review and confirm.</div></div><div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn ghost" data-a="back">Back to Orders</button></div></div>`;
+ const cfg=importCfg(b), grid=b.preview||[], sum=b.summary||{}, configured=!!b.configured;
+ const sheetRows=(b.worksheets.find(x=>x.name===b.sheet_name)||{}).rows||1, pv=b.preview_start_row||1;
+ const colCount=Math.max(1,...grid.map(r=>r.length)), cols=Array.from({length:colCount},(_,i)=>i);
+ const mapped=new Set(Object.values(cfg.map)), missing=['medicine','quantity'].filter(f=>!mapped.has(f));
+ const th='position:sticky;top:0;background:var(--panel)';
+ const rowsAll=b.rows||[], cnt={attention:rowsAll.filter(r=>r.state==='unmatched'||r.state==='invalid').length,matched:rowsAll.filter(r=>r.state==='matched').length,excluded:rowsAll.filter(r=>r.state==='excluded').length};
+ const f=ui.importFilter||(cnt.attention?'attention':'matched');
+ const shown=rowsAll.filter(r=>f==='all'||(f==='attention'?(r.state==='unmatched'||r.state==='invalid'):r.state===f));
+ const dupCount=rowsAll.filter(r=>r.state==='matched'&&(r.warnings||[]).some(w=>w.startsWith('Same medicine'))).length;
+ const tab=(k,l,n)=>`<button class="btn ${f===k?'':'ghost'} sm" data-a="importfilter" data-f="${k}">${l}${n===undefined?'':' ('+n+')'}</button>`;
+ return `<div class="wrap">${pageHead('Spreadsheet Explorer',esc(b.filename),`<button class="btn ghost sm" data-a="resetimport">Start over</button>`,true)}
+ ${configured?'':cfg.suggested?`<div class="card" style="margin:12px 0"><strong>We found your table automatically</strong><div class="muted small">Headings look like row ${cfg.header} on worksheet “${esc(b.sheet_name)}”. Check the meaning chosen above each column, correct anything wrong, then press “Build medicine rows”. Nothing is imported until you confirm.</div></div>`:`<div class="card" style="margin:12px 0"><strong>We could not recognise the headings automatically</strong><div class="muted small">Click the number of the heading row in the table below (or type it), then choose what each column means.</div></div>`}
+ <div class="card" style="margin:12px 0"><div class="row between" style="gap:12px;flex-wrap:wrap"><div><strong>1. Worksheet and data area</strong><div class="muted small">Click a row number in the table to make it the heading row.</div></div><span class="badge ${configured?'green':'amber'}">${configured?'Rows staged':'Needs your confirmation'}</span></div>
+ <div class="row" style="gap:10px;flex-wrap:wrap;margin-top:12px"><label class="grow small">Worksheet<select id="import-sheet" class="inp" style="width:100%">${(b.worksheets||[]).map(x=>`<option value="${esc(x.name)}" ${x.name===b.sheet_name?'selected':''}>${esc(x.name)} · ${x.rows} rows × ${x.columns} columns</option>`).join('')}</select></label>
+ <label class="small">Heading row<input class="inp" type="number" min="0" max="${sheetRows}" data-cfg="header" value="${cfg.header}" style="width:100px"><span class="xs muted">0 = none</span></label>
+ <label class="small">Data starts at<input class="inp" type="number" min="1" max="${sheetRows}" data-cfg="start" value="${cfg.start}" style="width:100px"></label>
+ <label class="small">Data ends at<input class="inp" type="number" min="1" max="${sheetRows}" data-cfg="end" value="${cfg.end}" style="width:100px"></label></div></div>
+ <div class="card"><div class="row between" style="flex-wrap:wrap;gap:8px"><strong>2. What does each column mean?</strong><span class="muted xs">rows ${pv}–${pv+grid.length-1} of ${sheetRows} · ${colCount} columns</span></div>
+ <div class="row" style="gap:8px;align-items:end;margin:8px 0;flex-wrap:wrap"><button class="btn ghost sm" data-a="previewmove" data-dir="-1" ${pv<=1?'disabled':''}>↑ Earlier rows</button><button class="btn ghost sm" data-a="previewmove" data-dir="1" ${pv+grid.length>sheetRows?'disabled':''}>↓ Later rows</button><label class="small">Jump to row<input id="preview-start" class="inp" type="number" min="1" max="${sheetRows}" value="${pv}" style="width:100px"></label><button class="btn ghost sm" data-a="previewimport">Go</button><button class="btn ghost sm" data-a="autodetect">Detect columns from the heading row</button></div>
+ <div style="overflow:auto;max-height:440px;border:1px solid var(--line);border-radius:10px"><table class="tbl" style="min-width:700px"><thead><tr><th style="${th}">Row</th>${cols.map(i=>`<th style="${th}">${importColumnName(i)}</th>`).join('')}</tr><tr><th style="position:sticky;top:34px;background:var(--panel)" class="xs muted">Meaning</th>${cols.map(i=>`<th style="position:sticky;top:34px;background:var(--panel)"><select class="inp" data-map-index="${i}" style="min-width:132px;${cfg.map[String(i)]?'border-color:var(--blue);font-weight:700':''}"><option value="">Ignore</option>${IMPORT_FIELDS_UI.map(([v,l])=>`<option value="${v}" ${cfg.map[String(i)]===v?'selected':''}>${l}</option>`).join('')}</select></th>`).join('')}</tr></thead>
+ <tbody>${grid.map((row,k)=>{const n=pv+k,isH=n===cfg.header,inR=n>=cfg.start&&n<=cfg.end&&!isH;return `<tr style="${isH?'background:#e7f0ff;font-weight:700':inR?'':'opacity:.45'}"><td><button class="btn ghost sm" data-a="setheader" data-row="${n}" title="Use row ${n} as the heading row">${n}${isH?' · headings':''}</button></td>${cols.map(j=>`<td style="max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${esc(row[j]||'')}">${esc(row[j]||'')}</td>`).join('')}</tr>`}).join('')}</tbody></table></div>
+ <div class="row between" style="margin-top:12px;gap:8px;flex-wrap:wrap"><span class="xs ${missing.length?'':'muted'}" style="${missing.length?'color:var(--red)':''}">${missing.length?'Still needed: choose the '+missing.map(m=>m==='medicine'?'Medicine name':'Quantity').join(' and ')+' column':'Dimmed rows are outside the data area and will be ignored.'}</span><button class="btn" data-a="configureimport" ${missing.length?'disabled':''}>Build medicine rows</button></div></div>
+ ${configured?`<div class="card" style="margin-top:14px"><strong>3. Review the medicines</strong><div class="muted small" style="margin-bottom:8px">Names that look similar are never matched silently: pick the right medicine yourself, or exclude the row.</div><div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:6px">${tab('attention','Needs attention',cnt.attention)}${tab('matched','Matched',cnt.matched)}${tab('excluded','Excluded',cnt.excluded)}${tab('all','All')}</div>
+ ${shown.length?shown.slice(0,100).map(r=>importRowView(b,r)).join(''):'<div class="muted small" style="padding:14px 0">Nothing here.</div>'}${shown.length>100?`<div class="xs muted" style="margin-top:8px">Showing the first 100 of ${shown.length} rows.</div>`:''}
+ <div class="section-l">4. Choose wholesalers</div><div class="muted small">Only matched, valid medicines are included. Rows with no unit are ordered as full packs.</div>${S.wholesalers.map(w=>`<label class="li"><input type="checkbox" class="import-wh" value="${w.id}" ${(ui.importWids||[]).includes(String(w.id))?'checked':''}><span class="grow"><strong>${esc(w.name)}</strong><span class="s">${esc(w.district)}</span></span></label>`).join('')}${dupCount?`<div class="xs" style="color:var(--red);margin-top:8px">${dupCount} rows list the same medicine twice. Exclude or correct one of each pair first.</div>`:''}<div class="row between" style="margin-top:14px"><span class="xs muted">${sum.matched||0} matched rows ready</span><button class="btn" data-a="commitimport" ${sum.matched>0&&!dupCount?'':'disabled'}>Create requisition</button></div></div>`:''}
+ </div>`;
+}
+
 /* ===== Medisoko adapter: connects the prototype screens to the real server =====
    The screens above still render from the object S. This block (1) fills S from the server,
    (2) catches every click that changes business data and sends it to the server first. */
@@ -1025,7 +1336,7 @@ async function api(method, path, body){
   try{ r = await fetch(path,{method, headers:Object.assign({'Content-Type':'application/json'}, TOKEN?{Authorization:'Bearer '+TOKEN}:{}), body: body?JSON.stringify(body):undefined}); }
   catch(e){ throw new Error('Cannot reach the server. Run "python server.py" and open http://127.0.0.1:8000'); }
   const j = await r.json().catch(()=>({}));
-  if(!r.ok){ if(r.status===401 && TOKEN) clearSession(); throw new Error(j.error||'Request failed'); }
+  if(!r.ok){ if(r.status===401 && TOKEN) clearSession(); const er=new Error(j.error||'Request failed'); er.status=r.status; throw er; }
   return j;
 }
 function clearSession(){ TOKEN=null; sessionStorage.removeItem('ms_token'); S.session=null; S.orders=[]; }
@@ -1056,26 +1367,26 @@ async function refresh(){
   S.orders=await Promise.all(list.map(async r=>mapOrder(await api('GET','/api/requests/'+r.id), pm)));
   S.me=me;
   if(me.role==='pharmacy'){
-    const fav=Object.fromEntries((S.wholesalers||[]).map(w=>[w.id,w.fav]));
-    S.session={role:'pharmacy'}; S.pharmacy.name=me.org_name;
-    S.wholesalers=(await api('GET','/api/wholesalers')).map(w=>({id:String(w.id), name:w.name, district:w.district||'', phone:w.phone||'', licence:'', fav:!!fav[String(w.id)]}));
+    const fav={...readFavourites(),...Object.fromEntries((S.wholesalers||[]).map(w=>[w.id,w.fav||readFavourites()[w.id]]))};
+    S.session={role:'pharmacy'}; S.pharmacy.name=me.org_name;S.pharmacy.district=me.district||'';S.pharmacy.phone=me.phone||'';S.pharmacy.licence=me.licence||'';S.pharmacy.email=me.email||'';
+    S.wholesalers=(await api('GET','/api/wholesalers')).map(w=>({id:String(w.id), name:w.name, district:w.district||'', phone:w.phone||'', licence:'', workingDays:w.working_days||[], fav:!!fav[String(w.id)]}));
   } else if(me.role==='wholesaler'){
     const wid=String(me.org_id); S.session={role:'wholesaler', wid};
-    S.wholesalers=[{id:wid, name:me.org_name, district:'', phone:'', licence:'', fav:false}];
+    S.wholesalers=[{id:wid, name:me.org_name, district:me.district||'', phone:me.phone||'', licence:me.licence||'', workingDays:me.working_days||[], fav:false}];
     if(!dirty){ const pl={}; (await api('GET','/api/price-list')).forEach(p=>pl[p.product_id]={price:p.price==null?'':p.price, inStock:!!p.in_stock, packsOnHand:+p.packs_on_hand||0, looseUnits:+p.loose_units||0, allowLooseSales:!!p.allow_loose_sales, unitPrice:p.unit_price==null?'':p.unit_price, reorderLevel:+p.reorder_level||0}); S.priceLists={[wid]:pl}; }
   } else { clearSession(); throw new Error('This account type has no screens yet'); }
 }
 async function start(role){ ui.view=role==='pharmacy'?'home':'whome'; ui.id=null; ui.back=[]; ui.modal=null; ui.draft=null; }
 
 /* real login screen + honest header */
-loginView=function(){ const f='width:100%;padding:12px;margin-bottom:10px;border:1.5px solid var(--line);border-radius:10px;font:inherit';
-  return `<div class="login"><div class="box"><div class="logo"><div class="m">${I.pill}</div>Medisoko</div>
-  <p class="muted" style="margin:10px 0 22px">Send one requisition to several wholesalers, compare their prices side by side, and order from the best.</p>
-  <div class="section-l" style="margin-top:0">Sign in</div><div class="card">
-  <input id="em" type="email" autocomplete="username" placeholder="Email" value="${esc(ui.em||'')}" style="${f}">
-  <input id="pw" type="password" autocomplete="current-password" placeholder="Password" style="${f}">
-  <button class="btn" style="width:100%" data-a="dologin">Sign in</button></div>
-  <div class="xs muted" style="margin-top:14px">Demo accounts (password demo1234): pharmacy@demo.rw · wholesaler1@demo.rw … wholesaler4@demo.rw</div></div></div>`; };
+loginView=function(){
+  return `<div class="login"><section class="login-story"><div class="logo login-brand"><div class="m">${I.pill}</div><span>Medisoko</span></div><div class="login-story-copy"><div class="login-kicker">A clearer way to buy medicines</div><h1>Good decisions start with a clear view.</h1><p>Send one request to trusted wholesalers, compare their prices, and follow every order in one place.</p></div><div class="login-art" aria-hidden="true"><span></span><span></span><span></span><i>${I.pill}</i></div><div class="login-story-foot">A simpler connection between pharmacies and suppliers.</div></section>
+    <main class="box login-box"><div class="login-form-head"><div class="login-mark">${I.pill}</div><h2>Welcome back</h2><p class="muted">Sign in to continue to your workspace.</p></div>
+      <div class="field"><label class="f" for="em">Email address</label><input id="em" class="inp" type="email" autocomplete="username" placeholder="you@pharmacy.com" value="${esc(ui.em||'')}"></div>
+      <div class="field"><label class="f" for="pw">Password</label><input id="pw" class="inp" type="password" autocomplete="current-password" placeholder="Enter your password"></div>
+      <button class="btn login-submit" data-a="dologin">Sign in</button>
+      <details class="demo-access"><summary>Demo account details</summary><p>Use password <b>demo1234</b>.</p><div>Pharmacy: pharmacy@demo.rw</div><div>Wholesalers: wholesaler1@demo.rw to wholesaler4@demo.rw</div></details><button class="text-link" data-a="public">← Back to Medisoko</button>
+    </main></div>`; };
 save=function(){ if(S.session&&S.session.role==='wholesaler'){ dirty=true; clearTimeout(save.t); save.t=setTimeout(pushPrices,800); } };   // price/stock edits -> server
 async function pushPrices(){ const pl=S.priceLists[S.session.wid]||{};
   const items=Object.entries(pl).map(([k,v])=>({product_id:k,
@@ -1089,6 +1400,8 @@ async function pushPrices(){ const pl=S.priceLists[S.session.wid]||{};
 /* the server-bound actions: data-a name -> what to send. Anything not listed keeps working locally (navigation, drafts...). */
 const money_ = n=>Math.round(+n);
 const SERVER={
+  async addcatalogueproduct(d){const value=id=>document.getElementById(id)?.value.trim()||'';const body={name:value('add-med-name'),strength:value('add-med-strength'),form:value('add-med-form'),pack:value('add-med-pack')};try{await api('POST',`/api/imports/${ui.importBatch.id}/rows/${d.row}/catalogue-product`,body);}catch(err){if(err.status===404&&err.message==='not found')throw new Error('This server has not loaded the catalogue-add route yet. Restart python server.py, then reload Medisoko.');if(err.status===404)throw new Error('This import row is no longer available. Reopen the Excel import and try again.');throw err;}await importReload();ui.importMatch=null;render();toast('Medicine added to the catalogue and matched to this row. No stock quantity was added.');},
+  async register(){ const value=id=>document.getElementById(id)?.value.trim()||'';const role=value('reg-role');const body={role,name:value('reg-name'),district:value('reg-district'),phone:value('reg-phone'),licence:value('reg-licence'),email:value('reg-email'),password:document.getElementById('reg-password')?.value||'',working_days:[...document.querySelectorAll('.reg-day:checked')].map(x=>+x.value)};const j=await api('POST','/api/register',body);ui.authMode='login';ui.em=body.email;render();toast(j.message||'Account created. Licence verification is required before trading.'); },
   async dologin(){ const em=document.getElementById('em').value.trim(), pw=document.getElementById('pw').value; ui.em=em;
     const j=await api('POST','/api/login',{email:em,password:pw}); TOKEN=j.token; sessionStorage.setItem('ms_token',TOKEN); ui.em='';
     await refresh(); await start(S.session.role); render(); if(S.session.role==='wholesaler') startOutcomePolling(); },
@@ -1125,9 +1438,30 @@ const SERVER={
     }
     ui.wtab=d.t; if(ui.view!=='requests') tab('requests'); else render();
   },
+  async openimport(){ui.importBatch=null;ui.importCfg=null;ui.importMatch=null;ui.importFilter=null;ui.importWids=[];go('import');},
+  async resetimport(){ui.importBatch=null;ui.importCfg=null;ui.importMatch=null;ui.importFilter=null;ui.importWids=[];render();},
+  async previewimport(){const b=ui.importBatch,start=Number(document.getElementById('preview-start').value)||1;ui.importBatch=await api('GET',`/api/imports/${b.id}?sheet=${encodeURIComponent(b.sheet_name)}&start=${start}`);render();},
+  async previewmove(d){const b=ui.importBatch,start=Math.max(1,(b.preview_start_row||1)+Number(d.dir)*35);ui.importBatch=await api('GET',`/api/imports/${b.id}?sheet=${encodeURIComponent(b.sheet_name)}&start=${start}`);render();},
+  async setheader(d){const b=ui.importBatch,c=importCfg(b),n=Number(d.row);c.header=n;c.start=n+1;c.end=(b.worksheets.find(x=>x.name===b.sheet_name)||{}).rows||c.start;await importDetect(c);render();toast(`Row ${n} is now the heading row`);},
+  async autodetect(){const c=importCfg(ui.importBatch);if(!c.header)return toast('Click the number of the heading row first');await importDetect(c);render();toast(Object.keys(c.map).length?'Columns detected. Please check them.':'No known headings found in that row. Choose the meanings yourself.');},
+  async configureimport(){const b=ui.importBatch,c=importCfg(b);await api('POST',`/api/imports/${b.id}/configure`,{sheet_name:b.sheet_name,header_row:c.header,data_start_row:c.start,data_end_row:c.end,column_map:c.map});ui.importBatch=await api('GET',`/api/imports/${b.id}?sheet=${encodeURIComponent(b.sheet_name)}&start=${b.preview_start_row||1}`);ui.importFilter=null;render();toast('Medicine rows built. Review them below.');},
+  async importfilter(d){ui.importFilter=d.f;render();},
+  async excludeimportrow(d){await importRowAction(d.row,{action:'exclude'});},
+  async includeimportrow(d){await importRowAction(d.row,{action:'include'});},
+  async matchimportrow(d){const r=ui.importBatch.rows.find(x=>String(x.id)===String(d.row));if(!r)return;ui.importMatch={row:d.row,q:r.data.medicine||'',results:[]};await importMatchSearch();},
+  async closematch(){ui.importMatch=null;render();},
+  async pickmatch(d){const url=`/api/imports/${ui.importBatch.id}/rows/${d.row}`;
+    try{await api('PUT',url,{action:'match',product_id:d.pid});}
+    catch(err){if(err.status===409){if(!confirm(err.message+'\n\nUse this medicine anyway?'))return;await api('PUT',url,{action:'match',product_id:d.pid,override:true});}else throw err;}
+    ui.importMatch=null;await importReload();render();toast('Medicine matched');},
+  async editimportrow(d){ui.importEditingRow=String(d.row);render();},
+  async cancelimportedit(){ui.importEditingRow=null;render();},
+  async saveimportrow(d){const r=ui.importBatch.rows.find(x=>String(x.id)===String(d.row));if(!r)return;const data={...r.data};document.querySelectorAll('[data-edit-field]').forEach(x=>data[x.dataset.editField]=x.value);await importRowAction(d.row,{action:'edit',data});ui.importEditingRow=null;render();toast('Medicine row updated');},
+  async commitimport(){const wids=[...document.querySelectorAll('.import-wh:checked')].map(x=>Number(x.value));if(!wids.length)return toast('Choose at least one wholesaler');if(!confirm(`Create a requisition using ${ui.importBatch.summary.matched||0} matched rows?`))return;await api('POST',`/api/imports/${ui.importBatch.id}/commit`,{wholesaler_ids:wids});await refresh();ui.importBatch=null;ui.importCfg=null;ui.view='orders';ui.back=[];render();toast('Requisition created from spreadsheet');},
   async remind(){ toast('Reminders need SMS/WhatsApp alerts (coming later)'); },
   async simulate(){ toast('Wholesalers reply from their own accounts'); },
   async reset(){ toast('No demo data to reset'); },
+  async saveworkdays(){const working_days=[...document.querySelectorAll('.workday-choice:checked')].map(x=>+x.value);const j=await api('PUT','/api/profile/workdays',{working_days});S.me.working_days=j.working_days;S.wholesalers[0].workingDays=j.working_days;render();toast('Working days saved');},
 };
 ['confirm','dispatch','wdeliver'].forEach(a=>SERVER[a]=async(d,o)=>{ await api('POST',`/api/orders/${o.po[S.session.wid].oid}/status`,{action:a==='wdeliver'?'deliver':a}); await refresh(); render(); toast('Order updated'); });
 SERVER.switch=SERVER.signout;
@@ -1149,6 +1483,19 @@ function startOutcomePolling(){
     }catch(_){}
   },30000);
 }
+async function importReload(){const b=ui.importBatch;ui.importBatch=await api('GET',`/api/imports/${b.id}?sheet=${encodeURIComponent(b.sheet_name)}&start=${b.preview_start_row||1}`);}
+async function importRowAction(row,body){await api('PUT',`/api/imports/${ui.importBatch.id}/rows/${row}`,body);await importReload();render();}
+async function importDetect(c){const b=ui.importBatch;const r=await api('POST',`/api/imports/${b.id}/detect`,{sheet_name:b.sheet_name,header_row:c.header});c.map=r.column_map;c.suggested=false;}
+async function importMatchSearch(){const m=ui.importMatch;if(!m)return;const f=await api('GET',`/api/imports/${ui.importBatch.id}/catalogue?q=${encodeURIComponent(m.q)}`);if(ui.importMatch===m){m.results=f.products;render();}}
+let importSearchTimer=null;
+document.addEventListener('input',e=>{if(e.target.id==='match-q'&&ui.importMatch){ui.importMatch.q=e.target.value;clearTimeout(importSearchTimer);importSearchTimer=setTimeout(()=>importMatchSearch().catch(err=>toast(err.message)),250);}});
+document.addEventListener('change',e=>{
+  const t=e.target,c=ui.importBatch&&ui.importCfg; if(!c)return;
+  if(t.dataset&&t.dataset.mapIndex!==undefined){const i=t.dataset.mapIndex,v=t.value;Object.keys(c.map).forEach(k=>{if(c.map[k]===v)delete c.map[k];});delete c.map[i];if(v)c.map[i]=v;c.suggested=false;render();}
+  else if(t.dataset&&t.dataset.cfg){c[t.dataset.cfg]=Math.max(0,Number(t.value)||0);render();}
+});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='reg-role'){const days=document.getElementById('reg-days');if(days)days.hidden=t.value!=='wholesaler';}if(t.dataset?.whfilter){const k=t.dataset.whfilter;if(k==='sort')ui.whSort=t.value;else if(k==='radius')ui.whRadius=t.value;else if(k==='today')ui.whToday=t.checked;else if(k==='fav')ui.whFavOnly=t.checked;render();}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='reg-password'){e.preventDefault();document.querySelector('[data-a="register"]')?.click();}});
 document.addEventListener('click', async e=>{
   const el=e.target.closest('[data-a]'); if(!el||!SERVER[el.dataset.a]) return;
   e.stopImmediatePropagation(); if(busy) return; busy=true;                // the original handler must not run for these
@@ -1156,9 +1503,15 @@ document.addEventListener('click', async e=>{
 }, true);
 document.addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.id==='pw'){ const b=document.querySelector('[data-a="dologin"]'); if(b) b.click(); } });
 
+document.addEventListener('change',async e=>{
+ if(e.target.id==='profile-photo'&&e.target.files?.[0]){const file=e.target.files[0];if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>2.5*1024*1024){toast('Choose a JPG, PNG or WebP image under 2.5 MB.');return;}try{const photo=await new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>ok(String(fr.result));fr.onerror=()=>no(new Error('Could not read this image'));fr.readAsDataURL(file);});sessionStorage.setItem(`ms-photo-${S.me.org_id}`,photo);render();toast('Profile photo updated for this session');}catch(err){toast(err.message);}}
+ if(e.target.id==='smartfile'&&e.target.files?.[0]){const file=e.target.files[0],ext=file.name.toLowerCase().split('.').pop();const limit=ext==='csv'?15*1024*1024:25*1024*1024;if(file.size>limit){toast(`File exceeds the ${ext==='csv'?'15 MB CSV':'25 MB Excel'} limit.`);return;}if(!['xlsx','csv'].includes(ext)){toast('Choose an .xlsx or .csv file.');return;}try{const content=await new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>ok(String(fr.result).split(',')[1]||'');fr.onerror=()=>no(new Error('Could not read this file'));fr.readAsDataURL(file);});const created=await api('POST','/api/imports',{purpose:'procurement',filename:file.name,content_base64:content});ui.importCfg=null;ui.importMatch=null;ui.importFilter=null;ui.importBatch=await api('GET',`/api/imports/${created.id}`);ui.importWids=[];render();}catch(err){toast(err.message);}}
+ if(e.target.id==='import-sheet'&&ui.importBatch){try{ui.importSwitched=true;ui.importCfg=null;ui.importMatch=null;ui.importFilter=null;ui.importBatch=await api('GET',`/api/imports/${ui.importBatch.id}?sheet=${encodeURIComponent(e.target.value)}`);render();}catch(err){toast(err.message);}}
+ if(e.target.classList.contains('import-wh'))ui.importWids=[...document.querySelectorAll('.import-wh:checked')].map(x=>String(x.value));
+});
 render();                                                                 // show the real login screen
 if(TOKEN) refresh().then(()=>start(S.session.role)).then(()=>{render(); if(S.session.role==='wholesaler') startOutcomePolling();}).catch(()=>{ clearSession(); render(); });
-window.__ms={refresh,api};
+window.__ms={refresh,api,importMatchSearch,importRowAction};
 })();
 </script>
 

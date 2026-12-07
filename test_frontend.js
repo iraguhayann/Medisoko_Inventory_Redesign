@@ -1,5 +1,5 @@
 // End-to-end test: runs the REAL index.html code (all screens) against the REAL server. Usage: node test_frontend.js
-const fs=require('fs'), vm=require('vm'), path=require('path'), {spawn}=require('child_process'), os=require('os');
+const fs=require('fs'), vm=require('vm'), path=require('path'), {spawn,execFileSync}=require('child_process'), os=require('os');
 const PORT=8765, BASE=`http://127.0.0.1:${PORT}`, DB=path.join(fs.mkdtempSync(path.join(os.tmpdir(),'ms-')),'t.db');
 const PYTHON=process.env.PYTHON || (process.platform==='win32'?'python':'python3');
 const env={...process.env, MEDISOKO_DB:DB, PORT:String(PORT)};
@@ -7,12 +7,12 @@ let n=0; const ok=(c,m)=>{ if(!c){ console.log('FAIL',m); process.exit(1);} n++;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 
 function newBrowser(){            // a tiny fake browser, just enough for index.html
-  const handlers=[], ids={}, store={};
+  const handlers=[], ids={}, store={}, lists={};
   const dummy=new Proxy(function(){}, {get:(t,k)=>typeof k==='symbol'?undefined:dummy, set:()=>true, apply:()=>dummy});
   const app=new Proxy({html:''}, {get:(t,k)=>k==='innerHTML'?t.html:(k in t?t[k]:dummy), set:(t,k,v)=>{t[k==='innerHTML'?'html':k]=v;return true;}});
   const mem=()=>({getItem:k=>store[k]??null,setItem:(k,v)=>{store[k]=String(v)},removeItem:k=>{delete store[k]}});
-  const document={addEventListener:(t,f,c)=>handlers.push({t,f,c:!!c}), querySelector:s=>s==='#app'?app:dummy, querySelectorAll:()=>[], getElementById:i=>(typeof i==='string'&&ids[i])||dummy, body:dummy, activeElement:{id:''}, documentElement:dummy};
-  const sb={document, localStorage:mem(), sessionStorage:mem(), navigator:{}, console, setTimeout, clearTimeout, scrollTo(){}, setInterval:(fn,ms)=>({fn,ms}), clearInterval(){}, fetch:(p,o)=>fetch(BASE+p,o), URL, Blob:function(){}, requestAnimationFrame:f=>f()};
+  const document={addEventListener:(t,f,c)=>handlers.push({t,f,c:!!c}), querySelector:s=>s==='#app'?app:dummy, querySelectorAll:s=>lists[s]||[], getElementById:i=>(typeof i==='string'&&ids[i])||dummy, body:dummy, activeElement:{id:''}, documentElement:dummy};
+  const sb={document, localStorage:mem(), sessionStorage:mem(), navigator:{}, console, confirm:()=>true, prompt:()=>null, alert(){}, setTimeout, clearTimeout, scrollTo(){}, setInterval:(fn,ms)=>({fn,ms}), clearInterval(){}, fetch:(p,o)=>fetch(BASE+p,o), URL, Blob:function(){}, requestAnimationFrame:f=>f()};
   sb.window=sb; vm.createContext(sb);
   const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
   [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].forEach(m=>vm.runInContext(m[1],sb));
@@ -21,12 +21,13 @@ function newBrowser(){            // a tiny fake browser, just enough for index.
     for(const h of handlers.filter(h=>h.t==='click'&&h.c)){ await h.f(ev); if(stopped) return; }
     for(const h of handlers.filter(h=>h.t==='click'&&!h.c)) h.f(ev); };
   const $=code=>vm.runInContext(code,sb);
-  return {$, click, html:()=>app.html, type:(id,v)=>{ids[id]={value:v}}, sb};
+  const fire=async(type,target)=>{ for(const h of handlers.filter(h=>h.t===type)) await h.f({target:{dataset:{},classList:{contains:()=>false},...target},key:'',stopImmediatePropagation(){},preventDefault(){}}); };
+  return {$, click, fire, setAll:(sel,arr)=>{lists[sel]=arr}, html:()=>app.html, type:(id,v)=>{ids[id]={value:v}}, sb};
 }
 
 (async()=>{
   const py=spawn(PYTHON,['-c','import seed,server;seed.run();server.init_db(server.connect())'],{cwd:__dirname,env}); await new Promise(r=>py.on('close',r));
-  const srv=spawn(PYTHON,['server.py'],{cwd:__dirname,env,stdio:'ignore'}); await sleep(1200);
+  const srv=spawn(PYTHON,['server.py'],{cwd:__dirname,env,stdio:'ignore'}); await sleep(2500);
   try{
     const b=newBrowser();
     ok(b.html().includes('id="em"'),'login screen shows email + password form');
@@ -101,6 +102,78 @@ function newBrowser(){            // a tiny fake browser, just enough for index.
     b.$(`ui.modal={type:'pay',id:'${oid}',w:'${w}',method:'Mobile Money'}`); await b.click('pay',{id:oid,w});
     ok(b.$(`S.orders[0].po['${w}'].paid`)===true,'payment recorded on the server');
     b.$(`ui.view='order'; ui.id='${oid}'; render();`); ok(b.html().length>500,'finished order screen renders');
+
+    // ===== Smart Import: a messy real-world workbook, driven through the real screens =====
+    const xlsx64=execFileSync(PYTHON,['-c',`
+import base64,io
+from openpyxl import Workbook
+wb=Workbook(); wb.active.title='Cover'; wb.active['B2']='Pharmacy July order sheet'
+ws=wb.create_sheet('Orders July')
+for i,h in enumerate(['Drug','Dosage','Qty needed','Current stock']): ws.cell(6,3+i,h)
+rows=[('Paracetamol','500 mg',10,40),('PCM 500mg tabs','',5,2),('Mystery tonic','',2,1),('Ibuprofen 200mg','',1,0),('Metformin 500mg','','ten',3),('Cetirizine','10 mg',4,9)]
+for r,(a,b2,c,d) in enumerate(rows,7):
+    ws.cell(r,3,a); ws.cell(r,4,b2 or None); ws.cell(r,5,c); ws.cell(r,6,d)
+b=io.BytesIO(); wb.save(b); print(base64.b64encode(b.getvalue()).decode())`]).toString().trim();
+    b.sb.__b64=xlsx64;
+    const imp=await b.$("__ms.api('POST','/api/imports',{purpose:'procurement',filename:'july.xlsx',content_base64:__b64})");
+    ok(imp.suggestion&&imp.suggestion.header_row===6&&imp.sheet_name==='Orders July','upload suggests the right worksheet and heading row (row 6, not row 1)');
+    b.sb.__impid=imp.id;
+    await b.$("(async()=>{ui.importCfg=null;ui.importBatch=await __ms.api('GET','/api/imports/'+__impid);ui.view='import';render();})()");
+    ok(b.$("importCfg(ui.importBatch).map['2']")==='medicine'&&b.$("importCfg(ui.importBatch).map['4']")==='quantity','columns C and E auto-mapped to medicine and quantity');
+    ok(b.$("importCfg(ui.importBatch).map['5']")===undefined,'"Current stock" is NOT mistaken for the quantity to order');
+    ok(b.html().includes('We found your table automatically')&&b.html().includes('data-map-index="2"'),'screen shows the suggestion banner and a meaning dropdown above each column');
+    // regression: scrolling the preview used to wipe the user's choices
+    b.type('preview-start','1'); await b.click('previewimport');
+    ok(b.$("ui.importCfg.map['2']")==='medicine'&&b.$("ui.importCfg.header")===6,'scrolling the preview keeps the chosen columns and heading row');
+    await b.fire('change',{dataset:{mapIndex:'5'},value:'quantity'});
+    ok(b.$("ui.importCfg.map['5']")==='quantity'&&b.$("ui.importCfg.map['4']")===undefined,'choosing a meaning for a column frees it from the previous column');
+    await b.fire('change',{dataset:{mapIndex:'4'},value:'quantity'});
+    ok(b.$("ui.importCfg.map['4']")==='quantity'&&b.$("ui.importCfg.map['5']")===undefined,'and it can be switched back');
+    await b.click('setheader',{row:'7'});
+    ok(b.$("ui.importCfg.header")===7&&b.$("ui.importCfg.start")===8,'clicking a row number makes it the heading row');
+    await b.click('setheader',{row:'6'});
+    ok(b.$("ui.importCfg.map['2']")==='medicine','columns are re-detected from the clicked heading row');
+    await b.fire('change',{id:'import-sheet',value:'Cover'});
+    ok(b.html().includes('could not recognise the headings')&&b.$("ui.importCfg.header")===0,'a worksheet without recognisable headings asks the user to choose');
+    await b.fire('change',{id:'import-sheet',value:'Orders July'});
+    ok(b.$("ui.importCfg.header")===6,'switching back to the data worksheet restores the suggestion');
+
+    await b.click('configureimport');
+    const sum=b.$("ui.importBatch.summary");
+    ok(sum.matched===2&&sum.unmatched===3&&sum.invalid===1,`rows staged: 2 matched, 3 need a match, 1 invalid (got ${JSON.stringify(sum)})`);
+    ok(b.$("ui.importBatch.rows[0].match.name")==='Paracetamol'&&b.html().includes('→'),'matched rows show which catalogue medicine they matched');
+    ok(b.html().includes('Needs attention (4)')&&b.html().includes('Did you mean'),'review opens on "Needs attention" with suggestions');
+    const rowOf=name=>b.$(`ui.importBatch.rows.find(r=>r.data.medicine==='${name}')`);
+    // 1) one-click suggestion
+    await b.click('pickmatch',{row:String(rowOf('PCM 500mg tabs').id),pid:'paracetamol-500'});
+    ok(rowOf('PCM 500mg tabs').state==='matched'&&rowOf('PCM 500mg tabs').match_method==='manual','one click on a suggestion matches the row (catalogue ids are text, not numbers)');
+    // 2) search the catalogue inline
+    await b.click('matchimportrow',{row:String(rowOf('Mystery tonic').id)});
+    b.$("ui.importMatch.q='amlodipine'"); await b.$('__ms.importMatchSearch()');
+    ok(b.$("ui.importMatch.results.some(p=>p.id==='amlodipine-5')")&&b.html().includes('Use this'),'inline catalogue search lists results with a "Use this" button');
+    await b.click('pickmatch',{row:String(rowOf('Mystery tonic').id),pid:'amlodipine-5'});
+    ok(rowOf('Mystery tonic').state==='matched','a medicine found by search can be chosen for an unrecognised row');
+    // 3) contradiction asks for confirmation, then records the override
+    await b.click('pickmatch',{row:String(rowOf('Ibuprofen 200mg').id),pid:'ibuprofen-400'});
+    ok(rowOf('Ibuprofen 200mg').match_method==='manual_override','a 200 mg row matched to a 400 mg product needs (and records) an explicit override');
+    // 4) fix an invalid quantity
+    await b.$(`__ms.importRowAction(${rowOf('Metformin 500mg').id},{action:'edit',data:{medicine:'Metformin',strength:'500 mg',quantity:'10'}})`);
+    ok(rowOf('Metformin').state==='matched','correcting an invalid quantity re-validates and matches the row');
+    // 5) "Paracetamol" and "PCM 500mg tabs" are now the same medicine twice: flagged, and the commit is refused
+    b.$("ui.importFilter='matched'"); b.$('render()');
+    ok(b.html().includes('Same medicine also on sheet row')&&b.html().includes('rows list the same medicine twice'),'duplicate medicines are flagged on screen');
+    b.setAll('.import-wh:checked',[{value:String(b.$('S.wholesalers[0].id'))}]);
+    await b.click('commitimport');
+    ok(b.$('ui.importBatch')!==null&&String(b.$('ui.toast')).includes('appears on sheet rows'),'the server refuses to create a requisition with a duplicate medicine');
+    await b.click('excludeimportrow',{row:String(rowOf('PCM 500mg tabs').id)});
+    // 6) exclude one more, then create the requisition
+    await b.click('excludeimportrow',{row:String(rowOf('Ibuprofen 200mg').id)});
+    ok(rowOf('Ibuprofen 200mg').state==='excluded','a row can be excluded');
+    const before=b.$('S.orders.length');
+    b.setAll('.import-wh:checked',[{value:String(b.$('S.wholesalers[0].id'))}]);
+    await b.click('commitimport');
+    ok(b.$('S.orders.length')===before+1&&b.$('S.orders[0].items.length')===4,'requisition created from the 4 confirmed rows (excluded rows left out)');
+    ok(b.$("ui.importBatch")===null,'import closes after commit');
     // browser holds no data after logout
     ok(b.sb.localStorage.getItem('medisoko-demo-v1')===null,'no data left in localStorage');
     console.log(`\nALL ${n} FRONTEND CHECKS PASSED`);

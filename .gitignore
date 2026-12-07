@@ -1,6 +1,11 @@
 __pycache__/
+.venv/
+venv/
 *.py[cod]
+*.log
+.env
+.env.*
 medisoko.db
 medisoko.db-shm
 medisoko.db-wal
-*.log
+*.db-journal
